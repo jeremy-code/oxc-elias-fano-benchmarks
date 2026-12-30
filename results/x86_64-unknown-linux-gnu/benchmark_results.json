@@ -1,0 +1,3215 @@
+{
+  "target_triple": "x86_64-unknown-linux-gnu",
+  "rustc_target_bmi2": false,
+  "rustc_target_popcnt": false,
+  "baseline_struct_size": 32,
+  "elias_fano_struct_size": 104,
+  "baseline_converter_size": 32,
+  "elias_fano_converter_size": 48,
+  "fixtures": [
+    {
+      "id": "oxc/checker.ts",
+      "group": "OxcExisting",
+      "description": "TypeScript compiler checker (sole file in bench_estree)",
+      "stats": {
+        "size_bytes": 2922154,
+        "total_chars": 2922152,
+        "non_ascii_chars": 1,
+        "non_ascii_bytes": 3,
+        "non_ascii_byte_pct": 0.00010266399375255377,
+        "utf16_delta_total": 2,
+        "two_byte_chars": 0,
+        "three_byte_chars": 1,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 260298,
+      "comment_span_count": 6191,
+      "lookup_sample_count": 4100,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 128.0,
+        "bytes_per_utf16_delta": 64.0
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 32,
+        "peak_heap_bytes": 32,
+        "alloc_count": 5,
+        "total_allocated_bytes": 48,
+        "total_retained_bytes": 136,
+        "bytes_per_non_ascii_char": 32.0,
+        "bytes_per_utf16_delta": 16.0
+      },
+      "memory_retained_ratio": 0.85,
+      "memory_peak_ratio": 0.25,
+      "build": {
+        "baseline_ns": 78403.67647058824,
+        "elias_fano_ns": 77953.05882352941,
+        "ratio": 0.9942525954477675,
+        "speedup": 1.0057806281608388
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.6534737923012613,
+        "elias_fano_ns": 0.5817021701555598,
+        "ratio": 0.8901690886593142,
+        "speedup": 1.1233820773378038
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 1.7274640143942424,
+        "elias_fano_ns": 2.2075254558370827,
+        "ratio": 1.2778995321712563,
+        "speedup": 0.782534131068127
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 0.9796718206782733,
+        "elias_fano_ns": 0.9682897341926787,
+        "ratio": 0.9883817353471347,
+        "speedup": 1.0117548354419812
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 1.0610239623448865,
+        "elias_fano_ns": 2.0483094676108053,
+        "ratio": 1.9305025525380182,
+        "speedup": 0.5179998330928426
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 1.0537371273712737,
+        "elias_fano_ns": 1.8313778646497265,
+        "ratio": 1.7379836176204684,
+        "speedup": 0.5753794166190896
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 268667.8275862069,
+        "elias_fano_ns": 267170.3793103448,
+        "ratio": 0.9944263952654264,
+        "speedup": 1.005604843919178
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 10448604.0,
+        "elias_fano_ns": 11881969.0,
+        "ratio": 1.1371824408313302,
+        "speedup": 0.8793663743778494
+      }
+    },
+    {
+      "id": "oxc/App.tsx",
+      "group": "OxcExisting",
+      "description": "Excalidraw App.tsx",
+      "stats": {
+        "size_bytes": 415342,
+        "total_chars": 415340,
+        "non_ascii_chars": 1,
+        "non_ascii_bytes": 3,
+        "non_ascii_byte_pct": 0.0007222963244747702,
+        "utf16_delta_total": 2,
+        "two_byte_chars": 0,
+        "three_byte_chars": 1,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 46680,
+      "comment_span_count": 628,
+      "lookup_sample_count": 4114,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 128.0,
+        "bytes_per_utf16_delta": 64.0
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 32,
+        "peak_heap_bytes": 32,
+        "alloc_count": 5,
+        "total_allocated_bytes": 48,
+        "total_retained_bytes": 136,
+        "bytes_per_non_ascii_char": 32.0,
+        "bytes_per_utf16_delta": 16.0
+      },
+      "memory_retained_ratio": 0.85,
+      "memory_peak_ratio": 0.25,
+      "build": {
+        "baseline_ns": 7410.3598790322585,
+        "elias_fano_ns": 6586.381144238518,
+        "ratio": 0.888807190440885,
+        "speedup": 1.1251034091026635
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.6717294451194816,
+        "elias_fano_ns": 0.6477754841606064,
+        "ratio": 0.964339867586697,
+        "speedup": 1.0369788013665182
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 2.104324841771969,
+        "elias_fano_ns": 2.834533531774592,
+        "ratio": 1.3470037873942233,
+        "speedup": 0.7423884100092238
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 1.1594573919682871,
+        "elias_fano_ns": 1.210645927353608,
+        "ratio": 1.0441486989861901,
+        "speedup": 0.9577179964606037
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 1.2734243120173863,
+        "elias_fano_ns": 2.2235057475699187,
+        "ratio": 1.746083945929533,
+        "speedup": 0.5727101508098724
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 1.214691814216646,
+        "elias_fano_ns": 1.9340258975922453,
+        "ratio": 1.592194723761679,
+        "speedup": 0.6280638825616915
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 48161.64331210191,
+        "elias_fano_ns": 48740.134146341465,
+        "ratio": 1.0120114430168166,
+        "speedup": 0.988131119366585
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 1927706.9,
+        "elias_fano_ns": 2067738.111111111,
+        "ratio": 1.0726413393608287,
+        "speedup": 0.9322780721801057
+      }
+    },
+    {
+      "id": "oxc/RadixUIAdoptionSection.jsx",
+      "group": "OxcExisting",
+      "description": "Small JSX component",
+      "stats": {
+        "size_bytes": 2520,
+        "total_chars": 2518,
+        "non_ascii_chars": 1,
+        "non_ascii_bytes": 3,
+        "non_ascii_byte_pct": 0.11904761904761905,
+        "utf16_delta_total": 2,
+        "two_byte_chars": 0,
+        "three_byte_chars": 1,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 334,
+      "comment_span_count": 0,
+      "lookup_sample_count": 2519,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 128.0,
+        "bytes_per_utf16_delta": 64.0
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 32,
+        "peak_heap_bytes": 32,
+        "alloc_count": 5,
+        "total_allocated_bytes": 48,
+        "total_retained_bytes": 136,
+        "bytes_per_non_ascii_char": 32.0,
+        "bytes_per_utf16_delta": 16.0
+      },
+      "memory_retained_ratio": 0.85,
+      "memory_peak_ratio": 0.25,
+      "build": {
+        "baseline_ns": 96.65903122643716,
+        "elias_fano_ns": 190.67413375253815,
+        "ratio": 1.9726468528932137,
+        "speedup": 0.5069331079373554
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.6296092338916872,
+        "elias_fano_ns": 0.5783769440171638,
+        "ratio": 0.9186284331348656,
+        "speedup": 1.088579412448023
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 1.649028320117861,
+        "elias_fano_ns": 2.3954933276330657,
+        "ratio": 1.452669610587314,
+        "speedup": 0.6883877742824814
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 0.9426647162849815,
+        "elias_fano_ns": 0.9638283260902615,
+        "ratio": 1.022450834787458,
+        "speedup": 0.9780421375545898
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 1.056499299821029,
+        "elias_fano_ns": 1.6873079737243877,
+        "ratio": 1.5970743889846568,
+        "speedup": 0.6261449102791962
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 1.036616611039072,
+        "elias_fano_ns": 1.7867838262183846,
+        "ratio": 1.7236689121037416,
+        "speedup": 0.5801578209004755
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 431.11220311220313,
+        "elias_fano_ns": 455.9485855410867,
+        "ratio": 1.0576100195020912,
+        "speedup": 0.9455281072987439
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 5374.318277865821,
+        "elias_fano_ns": 6142.54601722282,
+        "ratio": 1.1429442209481624,
+        "speedup": 0.8749333359159217
+      }
+    },
+    {
+      "id": "oxc/pdf.mjs",
+      "group": "OxcExisting",
+      "description": "pdfjs-dist build (class-heavy)",
+      "stats": {
+        "size_bytes": 567296,
+        "total_chars": 567293,
+        "non_ascii_chars": 2,
+        "non_ascii_bytes": 5,
+        "non_ascii_byte_pct": 0.0008813740974729241,
+        "utf16_delta_total": 3,
+        "two_byte_chars": 1,
+        "three_byte_chars": 1,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 92435,
+      "comment_span_count": 735,
+      "lookup_sample_count": 4112,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 64.0,
+        "bytes_per_utf16_delta": 42.666666666666664
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 32,
+        "peak_heap_bytes": 32,
+        "alloc_count": 5,
+        "total_allocated_bytes": 48,
+        "total_retained_bytes": 136,
+        "bytes_per_non_ascii_char": 16.0,
+        "bytes_per_utf16_delta": 10.666666666666666
+      },
+      "memory_retained_ratio": 0.85,
+      "memory_peak_ratio": 0.25,
+      "build": {
+        "baseline_ns": 10317.459016393443,
+        "elias_fano_ns": 8724.790532544379,
+        "ratio": 0.8456336505608146,
+        "speedup": 1.182545182936856
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.6495265759528432,
+        "elias_fano_ns": 0.5849969753001091,
+        "ratio": 0.9006513312283327,
+        "speedup": 1.1103075800001014
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 0.7061324667550348,
+        "elias_fano_ns": 0.7813448094740704,
+        "ratio": 1.1065130782962957,
+        "speedup": 0.9037398830745909
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 1.4348620568525723,
+        "elias_fano_ns": 0.5266127681284123,
+        "ratio": 0.36701281883748366,
+        "speedup": 2.724700470047637
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 1.6734308967117304,
+        "elias_fano_ns": 1.658146861479421,
+        "ratio": 0.9908666469213983,
+        "speedup": 1.0092175401270986
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 1.7555620731116715,
+        "elias_fano_ns": 1.6196647251199543,
+        "ratio": 0.9225904056181597,
+        "speedup": 1.083904616729646
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 87237.32183908045,
+        "elias_fano_ns": 99773.04838709677,
+        "ratio": 1.143696829335728,
+        "speedup": 0.8743575870371271
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 3883165.8,
+        "elias_fano_ns": 3701372.0,
+        "ratio": 0.9531841262095995,
+        "speedup": 1.049115246994898
+      }
+    },
+    {
+      "id": "oxc/antd.js",
+      "group": "OxcExisting",
+      "description": "Ant Design ES5 bundle (6.7 MB)",
+      "stats": {
+        "size_bytes": 6686316,
+        "total_chars": 6683629,
+        "non_ascii_chars": 1342,
+        "non_ascii_bytes": 4029,
+        "non_ascii_byte_pct": 0.06025739734705928,
+        "utf16_delta_total": 2683,
+        "two_byte_chars": 1,
+        "three_byte_chars": 1337,
+        "four_byte_chars": 4
+      },
+      "ast_span_count": 499859,
+      "comment_span_count": 49756,
+      "lookup_sample_count": 4099,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 16384,
+        "peak_heap_bytes": 16384,
+        "alloc_count": 8,
+        "total_allocated_bytes": 32640,
+        "total_retained_bytes": 16416,
+        "bytes_per_non_ascii_char": 12.208643815201192,
+        "bytes_per_utf16_delta": 6.10659709280656
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 4624,
+        "peak_heap_bytes": 5456,
+        "alloc_count": 11,
+        "total_allocated_bytes": 6656,
+        "total_retained_bytes": 4728,
+        "bytes_per_non_ascii_char": 3.4456035767511177,
+        "bytes_per_utf16_delta": 1.7234439060752889
+      },
+      "memory_retained_ratio": 0.2880116959064328,
+      "memory_peak_ratio": 0.3330078125,
+      "build": {
+        "baseline_ns": 201438.8,
+        "elias_fano_ns": 205646.38235294117,
+        "ratio": 1.0208876460391005,
+        "speedup": 0.9795397210259702
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.8237254220664808,
+        "elias_fano_ns": 1.4125585781752374,
+        "ratio": 1.7148415483299644,
+        "speedup": 0.5831442566655045
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 26.98572999423684,
+        "elias_fano_ns": 32.92205132278435,
+        "ratio": 1.2199800164685293,
+        "speedup": 0.8196855575509306
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 9.026266210841152,
+        "elias_fano_ns": 18.384716081852208,
+        "ratio": 2.036801890439585,
+        "speedup": 0.49096576583802115
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 10.438110567794903,
+        "elias_fano_ns": 44.7120832564754,
+        "ratio": 4.283541831260849,
+        "speedup": 0.23345167139540984
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 12.410514326628952,
+        "elias_fano_ns": 33.91484466354283,
+        "ratio": 2.7327509377087247,
+        "speedup": 0.365931628163103
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 596892.0833333334,
+        "elias_fano_ns": 593532.0833333334,
+        "ratio": 0.9943708417420514,
+        "speedup": 1.0056610250639357
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 18754939.0,
+        "elias_fano_ns": 18988546.0,
+        "ratio": 1.012455758987006,
+        "speedup": 0.9876974782587356
+      }
+    },
+    {
+      "id": "oxc/binder.ts",
+      "group": "OxcExisting",
+      "description": "TypeScript compiler binder (pure ASCII)",
+      "stats": {
+        "size_bytes": 193077,
+        "total_chars": 193077,
+        "non_ascii_chars": 0,
+        "non_ascii_bytes": 0,
+        "non_ascii_byte_pct": 0.0,
+        "utf16_delta_total": 0,
+        "two_byte_chars": 0,
+        "three_byte_chars": 0,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 17431,
+      "comment_span_count": 478,
+      "lookup_sample_count": 4110,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 0.0,
+        "bytes_per_utf16_delta": 0.0
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 0,
+        "peak_heap_bytes": 0,
+        "alloc_count": 0,
+        "total_allocated_bytes": 0,
+        "total_retained_bytes": 104,
+        "bytes_per_non_ascii_char": 0.0,
+        "bytes_per_utf16_delta": 0.0
+      },
+      "memory_retained_ratio": 0.65,
+      "memory_peak_ratio": 0.0,
+      "build": {
+        "baseline_ns": 3229.824862415021,
+        "elias_fano_ns": 2487.266777408638,
+        "ratio": 0.770093390001601,
+        "speedup": 1.2985438038858133
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.09509850213492284,
+        "elias_fano_ns": 0.09605197993850975,
+        "ratio": 1.0100262126340764,
+        "speedup": 0.9900733144262377
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 0.09637205025783814,
+        "elias_fano_ns": 0.10991960789970759,
+        "ratio": 1.1405755881048882,
+        "speedup": 0.8767503096059944
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 0.11397619671539891,
+        "elias_fano_ns": 0.3319443186643563,
+        "ratio": 2.9124003803463334,
+        "speedup": 0.3433593838087204
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 0.16273639848935187,
+        "elias_fano_ns": 1.383373149761224,
+        "ratio": 8.500699060583798,
+        "speedup": 0.11763738404019251
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 0.1355395445123498,
+        "elias_fano_ns": 1.4510268578284504,
+        "ratio": 10.705560971515872,
+        "speedup": 0.0934093974767586
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 0.26398,
+        "elias_fano_ns": 0.52712,
+        "ratio": 1.9968179407530875,
+        "speedup": 0.500796782516315
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 410853.2916666667,
+        "elias_fano_ns": 413967.8085106383,
+        "ratio": 1.0075806057956533,
+        "speedup": 0.9924764274420831
+      }
+    },
+    {
+      "id": "oxc/kitchen-sink.tsx",
+      "group": "OxcExisting",
+      "description": "oxc synthetic kitchen-sink TSX",
+      "stats": {
+        "size_bytes": 732898,
+        "total_chars": 732219,
+        "non_ascii_chars": 413,
+        "non_ascii_bytes": 1092,
+        "non_ascii_byte_pct": 0.1489975412676798,
+        "utf16_delta_total": 676,
+        "two_byte_chars": 150,
+        "three_byte_chars": 260,
+        "four_byte_chars": 3
+      },
+      "ast_span_count": 131838,
+      "comment_span_count": 770,
+      "lookup_sample_count": 4115,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 4096,
+        "peak_heap_bytes": 4096,
+        "alloc_count": 6,
+        "total_allocated_bytes": 8064,
+        "total_retained_bytes": 4128,
+        "bytes_per_non_ascii_char": 9.91767554479419,
+        "bytes_per_utf16_delta": 6.059171597633136
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 1072,
+        "peak_heap_bytes": 2048,
+        "alloc_count": 11,
+        "total_allocated_bytes": 3104,
+        "total_retained_bytes": 1176,
+        "bytes_per_non_ascii_char": 2.595641646489104,
+        "bytes_per_utf16_delta": 1.5857988165680474
+      },
+      "memory_retained_ratio": 0.28488372093023256,
+      "memory_peak_ratio": 0.5,
+      "build": {
+        "baseline_ns": 18744.117166212534,
+        "elias_fano_ns": 16921.89256198347,
+        "ratio": 0.9027841862024988,
+        "speedup": 1.1076844447247498
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.7019174799412858,
+        "elias_fano_ns": 1.173742506251067,
+        "ratio": 1.6721944385104193,
+        "speedup": 0.5980165804706263
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 26.200030858840094,
+        "elias_fano_ns": 36.65198417827874,
+        "ratio": 1.398929046143168,
+        "speedup": 0.7148325376165353
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 8.115200691970262,
+        "elias_fano_ns": 29.995245191315714,
+        "ratio": 3.696180332421732,
+        "speedup": 0.270549570113859
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 9.292457906613434,
+        "elias_fano_ns": 55.85505710814095,
+        "ratio": 6.010794740150391,
+        "speedup": 0.16636735127890587
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 8.609907080159118,
+        "elias_fano_ns": 39.30862191170514,
+        "ratio": 4.565510585159379,
+        "speedup": 0.21903355196472304
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 136691.36538461538,
+        "elias_fano_ns": 153091.56818181818,
+        "ratio": 1.119979800853234,
+        "speedup": 0.892873245783692
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 4824334.0,
+        "elias_fano_ns": 4892679.25,
+        "ratio": 1.0141667741080944,
+        "speedup": 0.9860311198613725
+      }
+    },
+    {
+      "id": "real/moment-locales.js",
+      "group": "RealWorld",
+      "description": "moment@2.29.1 all locales (mixed scripts)",
+      "stats": {
+        "size_bytes": 444378,
+        "total_chars": 409420,
+        "non_ascii_chars": 24523,
+        "non_ascii_bytes": 59481,
+        "non_ascii_byte_pct": 13.38522609130065,
+        "utf16_delta_total": 34958,
+        "two_byte_chars": 14088,
+        "three_byte_chars": 10435,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 37156,
+      "comment_span_count": 470,
+      "lookup_sample_count": 4137,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 262144,
+        "peak_heap_bytes": 262144,
+        "alloc_count": 12,
+        "total_allocated_bytes": 524160,
+        "total_retained_bytes": 262176,
+        "bytes_per_non_ascii_char": 10.689719854830159,
+        "bytes_per_utf16_delta": 7.498827164025402
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 27256,
+        "peak_heap_bytes": 32616,
+        "alloc_count": 14,
+        "total_allocated_bytes": 43624,
+        "total_retained_bytes": 27360,
+        "bytes_per_non_ascii_char": 1.1114463972597153,
+        "bytes_per_utf16_delta": 0.7796784713084273
+      },
+      "memory_retained_ratio": 0.10435737824972538,
+      "memory_peak_ratio": 0.124420166015625,
+      "build": {
+        "baseline_ns": 213421.8205128205,
+        "elias_fano_ns": 254534.15625,
+        "ratio": 1.1926341722622025,
+        "speedup": 0.8384800832120954
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 12.438583428295177,
+        "elias_fano_ns": 11.565882124202583,
+        "ratio": 0.9298391726740055,
+        "speedup": 1.0754547984080172
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 60.534479781760425,
+        "elias_fano_ns": 37.15897859425778,
+        "ratio": 0.6138481527919913,
+        "speedup": 1.6290673767635497
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 16.023379577344794,
+        "elias_fano_ns": 21.10114867169314,
+        "ratio": 1.3168975102810223,
+        "speedup": 0.7593605365588418
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 18.691349578812464,
+        "elias_fano_ns": 98.31669723727055,
+        "ratio": 5.260010617356235,
+        "speedup": 0.19011368469492101
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 17.159958907420837,
+        "elias_fano_ns": 77.54571912013537,
+        "ratio": 4.518992122213105,
+        "speedup": 0.22128828131487552
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 522185.14285714284,
+        "elias_fano_ns": 720579.5,
+        "ratio": 1.3799310644062752,
+        "speedup": 0.7246738810320622
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 1935381.3333333333,
+        "elias_fano_ns": 2148029.888888889,
+        "ratio": 1.1098742412635076,
+        "speedup": 0.9010029810779066
+      }
+    },
+    {
+      "id": "real/faker-en.js",
+      "group": "RealWorld",
+      "description": "@faker-js/faker en locale (sparse 0.2%)",
+      "stats": {
+        "size_bytes": 288142,
+        "total_chars": 287898,
+        "non_ascii_chars": 204,
+        "non_ascii_bytes": 448,
+        "non_ascii_byte_pct": 0.1554788958221988,
+        "utf16_delta_total": 244,
+        "two_byte_chars": 164,
+        "three_byte_chars": 40,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 17402,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4114,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 2048,
+        "peak_heap_bytes": 2048,
+        "alloc_count": 5,
+        "total_allocated_bytes": 3968,
+        "total_retained_bytes": 2080,
+        "bytes_per_non_ascii_char": 10.03921568627451,
+        "bytes_per_utf16_delta": 8.39344262295082
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 392,
+        "peak_heap_bytes": 1400,
+        "alloc_count": 11,
+        "total_allocated_bytes": 2424,
+        "total_retained_bytes": 496,
+        "bytes_per_non_ascii_char": 1.9215686274509804,
+        "bytes_per_utf16_delta": 1.6065573770491803
+      },
+      "memory_retained_ratio": 0.23846153846153847,
+      "memory_peak_ratio": 0.68359375,
+      "build": {
+        "baseline_ns": 9201.825059101655,
+        "elias_fano_ns": 7567.328092243187,
+        "ratio": 0.8223725232374676,
+        "speedup": 1.2159939343100363
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.7597289829278996,
+        "elias_fano_ns": 0.9516041987690146,
+        "ratio": 1.2525574516081408,
+        "speedup": 0.798366572899402
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 20.391741256541508,
+        "elias_fano_ns": 24.434842828445895,
+        "ratio": 1.1982715218401172,
+        "speedup": 0.8345353968392382
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 6.107658173044658,
+        "elias_fano_ns": 15.853322110884566,
+        "ratio": 2.5956465901859254,
+        "speedup": 0.38526046025717636
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 7.409418794570566,
+        "elias_fano_ns": 36.13227367842574,
+        "ratio": 4.876532786202144,
+        "speedup": 0.20506372946562354
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 7.73851626288571,
+        "elias_fano_ns": 32.46894034716463,
+        "ratio": 4.1957578486831135,
+        "speedup": 0.23833596600763352
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 27023.977358490567,
+        "elias_fano_ns": 32911.60732984293,
+        "ratio": 1.217866892546909,
+        "speedup": 0.8211077960323835
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 458787.0714285714,
+        "elias_fano_ns": 421287.29545454547,
+        "ratio": 0.9182632242507203,
+        "speedup": 1.0890123589736211
+      }
+    },
+    {
+      "id": "real/faker-fr.js",
+      "group": "RealWorld",
+      "description": "@faker-js/faker fr locale (accented Latin 4.9%)",
+      "stats": {
+        "size_bytes": 94303,
+        "total_chars": 91959,
+        "non_ascii_chars": 2296,
+        "non_ascii_bytes": 4640,
+        "non_ascii_byte_pct": 4.920310064366987,
+        "utf16_delta_total": 2344,
+        "two_byte_chars": 2248,
+        "three_byte_chars": 48,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 2951,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4181,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 32768,
+        "peak_heap_bytes": 32768,
+        "alloc_count": 9,
+        "total_allocated_bytes": 65408,
+        "total_retained_bytes": 32800,
+        "bytes_per_non_ascii_char": 14.27177700348432,
+        "bytes_per_utf16_delta": 13.979522184300341
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 2312,
+        "peak_heap_bytes": 6232,
+        "alloc_count": 13,
+        "total_allocated_bytes": 10488,
+        "total_retained_bytes": 2416,
+        "bytes_per_non_ascii_char": 1.0069686411149825,
+        "bytes_per_utf16_delta": 0.9863481228668942
+      },
+      "memory_retained_ratio": 0.07365853658536585,
+      "memory_peak_ratio": 0.190185546875,
+      "build": {
+        "baseline_ns": 39219.628099173555,
+        "elias_fano_ns": 19815.02493765586,
+        "ratio": 0.5052323517079298,
+        "speedup": 1.979287344960227
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 1.684549904774567,
+        "elias_fano_ns": 3.945524345404352,
+        "ratio": 2.3421831162267392,
+        "speedup": 0.4269520999754287
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 32.314761834673334,
+        "elias_fano_ns": 34.818703659411625,
+        "ratio": 1.077486005855429,
+        "speedup": 0.9280862995580978
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 10.394166467352308,
+        "elias_fano_ns": 29.609994950702916,
+        "ratio": 2.8487127894003637,
+        "speedup": 0.351035739271734
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 11.50301505866178,
+        "elias_fano_ns": 85.46324280837555,
+        "ratio": 7.429638435883091,
+        "speedup": 0.1345960518307698
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 13.673170251780682,
+        "elias_fano_ns": 65.34315731660864,
+        "ratio": 4.77893247237954,
+        "speedup": 0.20925175356204123
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 20636.102362204725,
+        "elias_fano_ns": 20386.043010752688,
+        "ratio": 0.987882433074667,
+        "speedup": 1.012266203466761
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 155511.0806451613,
+        "elias_fano_ns": 143496.94074074074,
+        "ratio": 0.9227441552423269,
+        "speedup": 1.0837240142012978
+      }
+    },
+    {
+      "id": "real/faker-cs_CZ.js",
+      "group": "RealWorld",
+      "description": "@faker-js/faker cs_CZ locale (accented Latin 21.4%)",
+      "stats": {
+        "size_bytes": 139369,
+        "total_chars": 124438,
+        "non_ascii_chars": 14931,
+        "non_ascii_bytes": 29862,
+        "non_ascii_byte_pct": 21.426572623754208,
+        "utf16_delta_total": 14931,
+        "two_byte_chars": 14931,
+        "three_byte_chars": 0,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 530,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4149,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 131072,
+        "peak_heap_bytes": 131072,
+        "alloc_count": 11,
+        "total_allocated_bytes": 262016,
+        "total_retained_bytes": 131104,
+        "bytes_per_non_ascii_char": 8.778514500033488,
+        "bytes_per_utf16_delta": 8.778514500033488
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 10648,
+        "peak_heap_bytes": 17824,
+        "alloc_count": 14,
+        "total_allocated_bytes": 27016,
+        "total_retained_bytes": 10752,
+        "bytes_per_non_ascii_char": 0.7131471435268903,
+        "bytes_per_utf16_delta": 0.7131471435268903
+      },
+      "memory_retained_ratio": 0.08201122772760557,
+      "memory_peak_ratio": 0.135986328125,
+      "build": {
+        "baseline_ns": 182084.1739130435,
+        "elias_fano_ns": 123012.46031746031,
+        "ratio": 0.675580187305056,
+        "speedup": 1.4802091872899366
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 9.236091798456224,
+        "elias_fano_ns": 22.11516769564492,
+        "ratio": 2.394429178296104,
+        "speedup": 0.41763607337578823
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 60.220564283471006,
+        "elias_fano_ns": 40.07463645858439,
+        "ratio": 0.6654643133190277,
+        "speedup": 1.502710182928463
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 16.940679448604016,
+        "elias_fano_ns": 33.746294957285556,
+        "ratio": 1.9920272418628637,
+        "speedup": 0.5020011669443035
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 19.977617096489112,
+        "elias_fano_ns": 95.76198375228617,
+        "ratio": 4.793463769466054,
+        "speedup": 0.208617410727064
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 15.987462396115081,
+        "elias_fano_ns": 75.17002651241263,
+        "ratio": 4.701810997264881,
+        "speedup": 0.21268400635025866
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 5518.371401151631,
+        "elias_fano_ns": 4807.766217870257,
+        "ratio": 0.8712291849125853,
+        "speedup": 1.1478036058908367
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 258693.18987341772,
+        "elias_fano_ns": 206928.01063829788,
+        "ratio": 0.7998974025545501,
+        "speedup": 1.2501603290702068
+      }
+    },
+    {
+      "id": "real/faker-zh_CN.js",
+      "group": "RealWorld",
+      "description": "@faker-js/faker zh_CN locale (CJK 3-byte 47.5%)",
+      "stats": {
+        "size_bytes": 68055,
+        "total_chars": 46517,
+        "non_ascii_chars": 10798,
+        "non_ascii_bytes": 32336,
+        "non_ascii_byte_pct": 47.51451032253324,
+        "utf16_delta_total": 21529,
+        "two_byte_chars": 67,
+        "three_byte_chars": 10722,
+        "four_byte_chars": 9
+      },
+      "ast_span_count": 10339,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4230,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 131072,
+        "peak_heap_bytes": 131072,
+        "alloc_count": 11,
+        "total_allocated_bytes": 262016,
+        "total_retained_bytes": 131104,
+        "bytes_per_non_ascii_char": 12.138544174847194,
+        "bytes_per_utf16_delta": 6.088160156068558
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 11384,
+        "peak_heap_bytes": 13736,
+        "alloc_count": 13,
+        "total_allocated_bytes": 19560,
+        "total_retained_bytes": 11488,
+        "bytes_per_non_ascii_char": 1.0542693091313207,
+        "bytes_per_utf16_delta": 0.5287751405081518
+      },
+      "memory_retained_ratio": 0.08762509153038808,
+      "memory_peak_ratio": 0.10479736328125,
+      "build": {
+        "baseline_ns": 57755.41525423729,
+        "elias_fano_ns": 60154.92805755396,
+        "ratio": 1.0415461094471246,
+        "speedup": 0.9601111183938096
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 5.544710401891253,
+        "elias_fano_ns": 13.150373415001074,
+        "ratio": 2.3716970701509665,
+        "speedup": 0.4216390080274234
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 53.58655958837436,
+        "elias_fano_ns": 42.82783031258209,
+        "ratio": 0.7992270942856652,
+        "speedup": 1.2512088330711335
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 13.516917257683215,
+        "elias_fano_ns": 24.760233306204707,
+        "ratio": 1.8317958772833818,
+        "speedup": 0.5459123543192135
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 17.10672492401216,
+        "elias_fano_ns": 94.61178092986603,
+        "ratio": 5.530677634095964,
+        "speedup": 0.18080967038019355
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 15.728999879793243,
+        "elias_fano_ns": 78.10356861420692,
+        "ratio": 4.965577545368612,
+        "speedup": 0.20138644314047593
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 147108.18367346938,
+        "elias_fano_ns": 198681.9,
+        "ratio": 1.3505835979934802,
+        "speedup": 0.7404206607319005
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 387403.8510638298,
+        "elias_fano_ns": 520519.34210526315,
+        "ratio": 1.3436091063005484,
+        "speedup": 0.7442640834382024
+      }
+    },
+    {
+      "id": "real/faker-ja.js",
+      "group": "RealWorld",
+      "description": "@faker-js/faker ja locale (CJK 3-byte 59.1%)",
+      "stats": {
+        "size_bytes": 50553,
+        "total_chars": 30641,
+        "non_ascii_chars": 9974,
+        "non_ascii_bytes": 29886,
+        "non_ascii_byte_pct": 59.11815322532787,
+        "utf16_delta_total": 19912,
+        "two_byte_chars": 36,
+        "three_byte_chars": 9938,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 5510,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4379,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 131072,
+        "peak_heap_bytes": 131072,
+        "alloc_count": 11,
+        "total_allocated_bytes": 262016,
+        "total_retained_bytes": 131104,
+        "bytes_per_non_ascii_char": 13.141367555644676,
+        "bytes_per_utf16_delta": 6.58256327842507
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 9560,
+        "peak_heap_bytes": 10192,
+        "alloc_count": 12,
+        "total_allocated_bytes": 13640,
+        "total_retained_bytes": 9664,
+        "bytes_per_non_ascii_char": 0.9584920794064568,
+        "bytes_per_utf16_delta": 0.48011249497790276
+      },
+      "memory_retained_ratio": 0.07371247254088358,
+      "memory_peak_ratio": 0.0777587890625,
+      "build": {
+        "baseline_ns": 47130.31176470588,
+        "elias_fano_ns": 48439.51111111111,
+        "ratio": 1.027778287420234,
+        "speedup": 0.9729724905067235
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 3.0121431833751995,
+        "elias_fano_ns": 11.53290257071086,
+        "ratio": 3.8288029049760794,
+        "speedup": 0.2611782389478331
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 47.40010276318794,
+        "elias_fano_ns": 37.13629253254168,
+        "ratio": 0.7834643886338285,
+        "speedup": 1.2763822000177405
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 12.939942200628392,
+        "elias_fano_ns": 25.751958923270152,
+        "ratio": 1.9901139065381281,
+        "speedup": 0.5024838009094337
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 17.416408352115333,
+        "elias_fano_ns": 85.74834437086092,
+        "ratio": 4.92342293756831,
+        "speedup": 0.20311072452652268
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 16.46878320458839,
+        "elias_fano_ns": 79.73255351720755,
+        "ratio": 4.841435613469801,
+        "speedup": 0.206550304462959
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 86662.53246753247,
+        "elias_fano_ns": 98751.12727272727,
+        "ratio": 1.1394904402282926,
+        "speedup": 0.8775852474897936
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 219886.39743589744,
+        "elias_fano_ns": 243133.20253164557,
+        "ratio": 1.1057218880605162,
+        "speedup": 0.9043865467419144
+      }
+    },
+    {
+      "id": "real/faker-ru.js",
+      "group": "RealWorld",
+      "description": "@faker-js/faker ru locale (Cyrillic 2-byte 84.7%)",
+      "stats": {
+        "size_bytes": 62893,
+        "total_chars": 36261,
+        "non_ascii_chars": 26631,
+        "non_ascii_bytes": 53263,
+        "non_ascii_byte_pct": 84.68828009476412,
+        "utf16_delta_total": 26632,
+        "two_byte_chars": 26630,
+        "three_byte_chars": 1,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 2483,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4534,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 262144,
+        "peak_heap_bytes": 262144,
+        "alloc_count": 12,
+        "total_allocated_bytes": 524160,
+        "total_retained_bytes": 262176,
+        "bytes_per_non_ascii_char": 9.843565769216326,
+        "bytes_per_utf16_delta": 9.843196155001502
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 12384,
+        "peak_heap_bytes": 12616,
+        "alloc_count": 12,
+        "total_allocated_bytes": 16464,
+        "total_retained_bytes": 12488,
+        "bytes_per_non_ascii_char": 0.46502196688070296,
+        "bytes_per_utf16_delta": 0.4650045058576149
+      },
+      "memory_retained_ratio": 0.04763212498474308,
+      "memory_peak_ratio": 0.048126220703125,
+      "build": {
+        "baseline_ns": 63139.07874015748,
+        "elias_fano_ns": 84436.1264367816,
+        "ratio": 1.3373037447104665,
+        "speedup": 0.7477732743629648
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 6.20101860770775,
+        "elias_fano_ns": 20.642785068372298,
+        "ratio": 3.328934546771671,
+        "speedup": 0.3003964139126071
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 66.11671486219346,
+        "elias_fano_ns": 32.603776298881876,
+        "ratio": 0.49312456565389956,
+        "speedup": 2.02788518287254
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 16.811896534823312,
+        "elias_fano_ns": 26.342602225532872,
+        "ratio": 1.5669024711737987,
+        "speedup": 0.6382018143419479
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 24.348616012351126,
+        "elias_fano_ns": 111.79741949713278,
+        "ratio": 4.591530764640677,
+        "speedup": 0.21779229003559947
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 18.85512857105789,
+        "elias_fano_ns": 79.74505667325137,
+        "ratio": 4.2293562927838035,
+        "speedup": 0.2364426004274495
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 93663.78873239437,
+        "elias_fano_ns": 77518.29333333333,
+        "ratio": 0.8276228666641905,
+        "speedup": 1.208279809897703
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 244444.85227272726,
+        "elias_fano_ns": 256253.94666666666,
+        "ratio": 1.0483098510119737,
+        "speedup": 0.9539164389561555
+      }
+    },
+    {
+      "id": "real/faker-th.js",
+      "group": "RealWorld",
+      "description": "@faker-js/faker th locale (Thai 3-byte 93.7%)",
+      "stats": {
+        "size_bytes": 62021,
+        "total_chars": 23277,
+        "non_ascii_chars": 19372,
+        "non_ascii_bytes": 58116,
+        "non_ascii_byte_pct": 93.70374550555456,
+        "utf16_delta_total": 38744,
+        "two_byte_chars": 0,
+        "three_byte_chars": 19372,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 473,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4657,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 262144,
+        "peak_heap_bytes": 262144,
+        "alloc_count": 12,
+        "total_allocated_bytes": 524160,
+        "total_retained_bytes": 262176,
+        "bytes_per_non_ascii_char": 13.532108197398307,
+        "bytes_per_utf16_delta": 6.766054098699153
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 15696,
+        "peak_heap_bytes": 15696,
+        "alloc_count": 11,
+        "total_allocated_bytes": 19776,
+        "total_retained_bytes": 15800,
+        "bytes_per_non_ascii_char": 0.8102415857939294,
+        "bytes_per_utf16_delta": 0.4051207928969647
+      },
+      "memory_retained_ratio": 0.060264860246551935,
+      "memory_peak_ratio": 0.05987548828125,
+      "build": {
+        "baseline_ns": 54863.51824817518,
+        "elias_fano_ns": 74269.9,
+        "ratio": 1.3537210585737507,
+        "speedup": 0.738704619882014
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 6.71082595140567,
+        "elias_fano_ns": 25.039914823563095,
+        "ratio": 3.731271680249457,
+        "speedup": 0.2680051429364544
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 69.22935008231336,
+        "elias_fano_ns": 34.145752465271464,
+        "ratio": 0.4932265350559023,
+        "speedup": 2.027465938925326
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 16.359831078662946,
+        "elias_fano_ns": 21.667710334341212,
+        "ratio": 1.3244458472802316,
+        "speedup": 0.7550327573252724
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 21.382750168019655,
+        "elias_fano_ns": 79.55188809472683,
+        "ratio": 3.720376821018363,
+        "speedup": 0.26878997695891305
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 16.457204208718057,
+        "elias_fano_ns": 57.2967160085061,
+        "ratio": 3.4815583061279436,
+        "speedup": 0.28722770439888506
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 10218.884403669725,
+        "elias_fano_ns": 7746.562724014337,
+        "ratio": 0.758063445872081,
+        "speedup": 1.3191507985846669
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 101760.27411167513,
+        "elias_fano_ns": 138770.954248366,
+        "ratio": 1.3637046033904558,
+        "speedup": 0.73329663734638
+      }
+    },
+    {
+      "id": "real/iconv-lite-sbcs-data-generated.js",
+      "group": "RealWorld",
+      "description": "iconv-lite@0.7.4 SBCS tables (mixed 2-/3-byte 71.9%)",
+      "stats": {
+        "size_bytes": 32034,
+        "total_chars": 18865,
+        "non_ascii_chars": 9874,
+        "non_ascii_bytes": 23043,
+        "non_ascii_byte_pct": 71.9329462446151,
+        "utf16_delta_total": 13169,
+        "two_byte_chars": 6579,
+        "three_byte_chars": 3295,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 1116,
+      "comment_span_count": 1,
+      "lookup_sample_count": 4718,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 131072,
+        "peak_heap_bytes": 131072,
+        "alloc_count": 11,
+        "total_allocated_bytes": 262016,
+        "total_retained_bytes": 131104,
+        "bytes_per_non_ascii_char": 13.274458172979543,
+        "bytes_per_utf16_delta": 9.953071607563217
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 6216,
+        "peak_heap_bytes": 6320,
+        "alloc_count": 11,
+        "total_allocated_bytes": 8248,
+        "total_retained_bytes": 6320,
+        "bytes_per_non_ascii_char": 0.6295321045169131,
+        "bytes_per_utf16_delta": 0.4720176171311413
+      },
+      "memory_retained_ratio": 0.04820600439345863,
+      "memory_peak_ratio": 0.0482177734375,
+      "build": {
+        "baseline_ns": 24568.981366459626,
+        "elias_fano_ns": 38121.19607843137,
+        "ratio": 1.5515985587612748,
+        "speedup": 0.6444966027800092
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 3.0660020057232122,
+        "elias_fano_ns": 12.679954137780255,
+        "ratio": 4.13566400612621,
+        "speedup": 0.24179913999751615
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 51.60421994010584,
+        "elias_fano_ns": 35.11975956783079,
+        "ratio": 0.6805598381022395,
+        "speedup": 1.4693785087120752
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 13.450176014154856,
+        "elias_fano_ns": 24.918016108520558,
+        "ratio": 1.8526163584994755,
+        "speedup": 0.5397771618566236
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 17.49567527757439,
+        "elias_fano_ns": 77.07671565164146,
+        "ratio": 4.405472462696932,
+        "speedup": 0.22699040987486332
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 16.356796358073613,
+        "elias_fano_ns": 60.07568178606754,
+        "ratio": 3.672826907600067,
+        "speedup": 0.2722698415029391
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 23937.873333333333,
+        "elias_fano_ns": 15225.569288389514,
+        "ratio": 0.6360451940059356,
+        "speedup": 1.5722153227851727
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 70444.50541516245,
+        "elias_fano_ns": 68936.71821305843,
+        "ratio": 0.9785960992526255,
+        "speedup": 1.0218720478895442
+      }
+    },
+    {
+      "id": "real/intl-displaynames-th.js",
+      "group": "RealWorld",
+      "description": "@formatjs/intl-displaynames th locale (Thai 3-byte 54.8%)",
+      "stats": {
+        "size_bytes": 112091,
+        "total_chars": 71107,
+        "non_ascii_chars": 20492,
+        "non_ascii_bytes": 61476,
+        "non_ascii_byte_pct": 54.844724375730436,
+        "utf16_delta_total": 40984,
+        "two_byte_chars": 0,
+        "three_byte_chars": 20492,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 6721,
+      "comment_span_count": 2,
+      "lookup_sample_count": 4184,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 262144,
+        "peak_heap_bytes": 262144,
+        "alloc_count": 12,
+        "total_allocated_bytes": 524160,
+        "total_retained_bytes": 262176,
+        "bytes_per_non_ascii_char": 12.792504391957838,
+        "bytes_per_utf16_delta": 6.396252195978919
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 20296,
+        "peak_heap_bytes": 21352,
+        "alloc_count": 13,
+        "total_allocated_bytes": 28472,
+        "total_retained_bytes": 20400,
+        "bytes_per_non_ascii_char": 0.9904352918211985,
+        "bytes_per_utf16_delta": 0.49521764591059925
+      },
+      "memory_retained_ratio": 0.07781032588795313,
+      "memory_peak_ratio": 0.081451416015625,
+      "build": {
+        "baseline_ns": 100010.92592592593,
+        "elias_fano_ns": 131325.77358490566,
+        "ratio": 1.3131142659570354,
+        "speedup": 0.7615483480191811
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 14.000380132932714,
+        "elias_fano_ns": 18.69001875275776,
+        "ratio": 1.3349650920401608,
+        "speedup": 0.7490832576541382
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 64.0360557224802,
+        "elias_fano_ns": 38.313640709195205,
+        "ratio": 0.5983135637716206,
+        "speedup": 1.6713644158361505
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 17.270489500519943,
+        "elias_fano_ns": 23.766889738687063,
+        "ratio": 1.3761561152028459,
+        "speedup": 0.7266617420455961
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 23.08333427061073,
+        "elias_fano_ns": 111.8439611217336,
+        "ratio": 4.845225555830175,
+        "speedup": 0.20638874051935882
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 19.305502443169747,
+        "elias_fano_ns": 82.65786328871893,
+        "ratio": 4.281570165399303,
+        "speedup": 0.2335591760427776
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 197068.2,
+        "elias_fano_ns": 172168.0,
+        "ratio": 0.8736467882692387,
+        "speedup": 1.1446273407369547
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 400752.3846153846,
+        "elias_fano_ns": 451852.44444444444,
+        "ratio": 1.1275103075883186,
+        "speedup": 0.886909851971947
+      }
+    },
+    {
+      "id": "real/intl-displaynames-ff-Adlm-BF.js",
+      "group": "RealWorld",
+      "description": "@formatjs/intl-displaynames ff-Adlm-BF locale (Adlam 4-byte 65.5%)",
+      "stats": {
+        "size_bytes": 108441,
+        "total_chars": 55145,
+        "non_ascii_chars": 17766,
+        "non_ascii_bytes": 71062,
+        "non_ascii_byte_pct": 65.53056500770003,
+        "utf16_delta_total": 35532,
+        "two_byte_chars": 0,
+        "three_byte_chars": 2,
+        "four_byte_chars": 17764
+      },
+      "ast_span_count": 4948,
+      "comment_span_count": 2,
+      "lookup_sample_count": 4243,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 262144,
+        "peak_heap_bytes": 262144,
+        "alloc_count": 12,
+        "total_allocated_bytes": 524160,
+        "total_retained_bytes": 262176,
+        "bytes_per_non_ascii_char": 14.7553754362265,
+        "bytes_per_utf16_delta": 7.37768771811325
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 18472,
+        "peak_heap_bytes": 19760,
+        "alloc_count": 13,
+        "total_allocated_bytes": 26648,
+        "total_retained_bytes": 18576,
+        "bytes_per_non_ascii_char": 1.0397388269728696,
+        "bytes_per_utf16_delta": 0.5198694134864348
+      },
+      "memory_retained_ratio": 0.07085316733797144,
+      "memory_peak_ratio": 0.07537841796875,
+      "build": {
+        "baseline_ns": 92996.42352941177,
+        "elias_fano_ns": 107393.16666666667,
+        "ratio": 1.1548096431117234,
+        "speedup": 0.865943582966127
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 12.489646813238611,
+        "elias_fano_ns": 18.84895670225577,
+        "ratio": 1.509166510799689,
+        "speedup": 0.6626174069222568
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 69.98712476322659,
+        "elias_fano_ns": 34.78700492688237,
+        "ratio": 0.4970486363680501,
+        "speedup": 2.011875552676356
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 17.483862560960134,
+        "elias_fano_ns": 21.757901166129468,
+        "ratio": 1.2444562001255302,
+        "speedup": 0.8035638376819759
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 21.330041175084222,
+        "elias_fano_ns": 101.69480615130804,
+        "ratio": 4.767679786295888,
+        "speedup": 0.2097456299129773
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 19.23375095680757,
+        "elias_fano_ns": 82.00943800484221,
+        "ratio": 4.263829670510312,
+        "speedup": 0.23453094454411358
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 166043.72093023255,
+        "elias_fano_ns": 110513.38181818182,
+        "ratio": 0.6655679672742145,
+        "speedup": 1.502476154457114
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 358181.9038461539,
+        "elias_fano_ns": 361452.48214285716,
+        "ratio": 1.0091310539744858,
+        "speedup": 0.9909515677487846
+      }
+    },
+    {
+      "id": "real/intl-displaynames-zh-Hant-HK.js",
+      "group": "RealWorld",
+      "description": "@formatjs/intl-displaynames zh-Hant-HK locale (CJK 3-byte 36.8%)",
+      "stats": {
+        "size_bytes": 81444,
+        "total_chars": 61436,
+        "non_ascii_chars": 10004,
+        "non_ascii_bytes": 30012,
+        "non_ascii_byte_pct": 36.84986002652129,
+        "utf16_delta_total": 20008,
+        "two_byte_chars": 0,
+        "three_byte_chars": 10004,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 6820,
+      "comment_span_count": 2,
+      "lookup_sample_count": 4390,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 131072,
+        "peak_heap_bytes": 131072,
+        "alloc_count": 11,
+        "total_allocated_bytes": 262016,
+        "total_retained_bytes": 131104,
+        "bytes_per_non_ascii_char": 13.101959216313475,
+        "bytes_per_utf16_delta": 6.550979608156737
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 11328,
+        "peak_heap_bytes": 14152,
+        "alloc_count": 13,
+        "total_allocated_bytes": 19504,
+        "total_retained_bytes": 11432,
+        "bytes_per_non_ascii_char": 1.1323470611755297,
+        "bytes_per_utf16_delta": 0.5661735305877649
+      },
+      "memory_retained_ratio": 0.0871979497193068,
+      "memory_peak_ratio": 0.10797119140625,
+      "build": {
+        "baseline_ns": 79338.73786407767,
+        "elias_fano_ns": 65975.41509433962,
+        "ratio": 0.8315662294422687,
+        "speedup": 1.2025500370195406
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 4.2531877416962445,
+        "elias_fano_ns": 14.777546697038725,
+        "ratio": 3.474463765651968,
+        "speedup": 0.28781419736934694
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 52.402175998081766,
+        "elias_fano_ns": 36.12252088078967,
+        "ratio": 0.689332459822126,
+        "speedup": 1.45067882086684
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 13.442328916551702,
+        "elias_fano_ns": 24.87840465343313,
+        "ratio": 1.8507510720705584,
+        "speedup": 0.5403211782993774
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 18.15313057932648,
+        "elias_fano_ns": 94.19349531764111,
+        "ratio": 5.188829271404706,
+        "speedup": 0.1927217003478865
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 15.79900794073191,
+        "elias_fano_ns": 87.5193432042521,
+        "ratio": 5.539546757148958,
+        "speedup": 0.18052018402217992
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 117438.61666666667,
+        "elias_fano_ns": 210757.5483870968,
+        "ratio": 1.7946187920903653,
+        "speedup": 0.5572214023431704
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 295662.0833333333,
+        "elias_fano_ns": 372215.9423076923,
+        "ratio": 1.258923491681046,
+        "speedup": 0.7943294462356055
+      }
+    },
+    {
+      "id": "real/niconicomments-BaseComment.ts",
+      "group": "RealWorld",
+      "description": "niconicomments@v0.5.0 BaseComment.ts (Japanese comments 8.9%)",
+      "stats": {
+        "size_bytes": 16633,
+        "total_chars": 15641,
+        "non_ascii_chars": 496,
+        "non_ascii_bytes": 1488,
+        "non_ascii_byte_pct": 8.946071063548368,
+        "utf16_delta_total": 992,
+        "two_byte_chars": 0,
+        "three_byte_chars": 496,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 2353,
+      "comment_span_count": 21,
+      "lookup_sample_count": 5215,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 4096,
+        "peak_heap_bytes": 4096,
+        "alloc_count": 6,
+        "total_allocated_bytes": 8064,
+        "total_retained_bytes": 4128,
+        "bytes_per_non_ascii_char": 8.258064516129032,
+        "bytes_per_utf16_delta": 4.129032258064516
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 800,
+        "peak_heap_bytes": 840,
+        "alloc_count": 8,
+        "total_allocated_bytes": 1040,
+        "total_retained_bytes": 904,
+        "bytes_per_non_ascii_char": 1.6129032258064515,
+        "bytes_per_utf16_delta": 0.8064516129032258
+      },
+      "memory_retained_ratio": 0.2189922480620155,
+      "memory_peak_ratio": 0.205078125,
+      "build": {
+        "baseline_ns": 2341.065130830489,
+        "elias_fano_ns": 2888.1374246987953,
+        "ratio": 1.2336852087811128,
+        "speedup": 0.810579548885088
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.7083790740030076,
+        "elias_fano_ns": 1.3185222427487937,
+        "ratio": 1.861322971185334,
+        "speedup": 0.5372522745814374
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 26.800682915342044,
+        "elias_fano_ns": 24.137578022580076,
+        "ratio": 0.9006329465120654,
+        "speedup": 1.1103302448269956
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 7.283890179891772,
+        "elias_fano_ns": 12.791573026526047,
+        "ratio": 1.7561457834494851,
+        "speedup": 0.5694288079180784
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 10.166848194311282,
+        "elias_fano_ns": 35.33139333005105,
+        "ratio": 3.4751569665238278,
+        "speedup": 0.28775678613455324
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 9.937124300250519,
+        "elias_fano_ns": 21.06755276533708,
+        "ratio": 2.1200854622303518,
+        "speedup": 0.47167909870387476
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 3407.25313283208,
+        "elias_fano_ns": 3806.212359550562,
+        "ratio": 1.1170911614620398,
+        "speedup": 0.8951820894287699
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 54986.29467084639,
+        "elias_fano_ns": 53635.41424802111,
+        "ratio": 0.9754324158244924,
+        "speedup": 1.0251863519982998
+      }
+    },
+    {
+      "id": "real/otak-lsp-extension.ts",
+      "group": "RealWorld",
+      "description": "otak-lsp@v1.0.37 extension.ts (Japanese comments & strings 24.0%)",
+      "stats": {
+        "size_bytes": 39629,
+        "total_chars": 33288,
+        "non_ascii_chars": 3171,
+        "non_ascii_bytes": 9512,
+        "non_ascii_byte_pct": 24.002624340760555,
+        "utf16_delta_total": 6341,
+        "two_byte_chars": 1,
+        "three_byte_chars": 3170,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 4141,
+      "comment_span_count": 59,
+      "lookup_sample_count": 4162,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 32768,
+        "peak_heap_bytes": 32768,
+        "alloc_count": 9,
+        "total_allocated_bytes": 65408,
+        "total_retained_bytes": 32800,
+        "bytes_per_non_ascii_char": 10.333648691264585,
+        "bytes_per_utf16_delta": 5.167639173631919
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 4120,
+        "peak_heap_bytes": 4632,
+        "alloc_count": 11,
+        "total_allocated_bytes": 6152,
+        "total_retained_bytes": 4224,
+        "bytes_per_non_ascii_char": 1.2992746767581205,
+        "bytes_per_utf16_delta": 0.6497397886768649
+      },
+      "memory_retained_ratio": 0.12878048780487805,
+      "memory_peak_ratio": 0.141357421875,
+      "build": {
+        "baseline_ns": 11198.093575418994,
+        "elias_fano_ns": 15511.435424354244,
+        "ratio": 1.3851853728391317,
+        "speedup": 0.7219250358891387
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 1.0871885201080382,
+        "elias_fano_ns": 3.4983326570715976,
+        "ratio": 3.217779246532105,
+        "speedup": 0.3107733388105257
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 34.13881660667495,
+        "elias_fano_ns": 36.14579965925473,
+        "ratio": 1.0587888876085811,
+        "speedup": 0.9444753450885154
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 11.597439376003564,
+        "elias_fano_ns": 23.617611725132146,
+        "ratio": 2.0364505439019327,
+        "speedup": 0.4910504716131992
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 13.468020498748071,
+        "elias_fano_ns": 60.469926317475576,
+        "ratio": 4.48988968520627,
+        "speedup": 0.22272262129176543
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 12.67789798860438,
+        "elias_fano_ns": 38.25816914944738,
+        "ratio": 3.017706025386544,
+        "speedup": 0.3313775402863863
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 25702.597345132745,
+        "elias_fano_ns": 21846.21989528796,
+        "ratio": 0.8499615662159894,
+        "speedup": 1.176523786189508
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 132458.24183006535,
+        "elias_fano_ns": 148864.24305555556,
+        "ratio": 1.1238579117374814,
+        "speedup": 0.8897921966434373
+      }
+    },
+    {
+      "id": "synth/ascii-small-4kb.js",
+      "group": "Synthetic",
+      "description": "Pure ASCII JS (4 KB control)",
+      "stats": {
+        "size_bytes": 4040,
+        "total_chars": 4040,
+        "non_ascii_chars": 0,
+        "non_ascii_bytes": 0,
+        "non_ascii_byte_pct": 0.0,
+        "utf16_delta_total": 0,
+        "two_byte_chars": 0,
+        "three_byte_chars": 0,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 678,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4041,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 0.0,
+        "bytes_per_utf16_delta": 0.0
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 0,
+        "peak_heap_bytes": 0,
+        "alloc_count": 0,
+        "total_allocated_bytes": 0,
+        "total_retained_bytes": 104,
+        "bytes_per_non_ascii_char": 0.0,
+        "bytes_per_utf16_delta": 0.0
+      },
+      "memory_retained_ratio": 0.65,
+      "memory_peak_ratio": 0.0,
+      "build": {
+        "baseline_ns": 85.34653666463538,
+        "elias_fano_ns": 53.86086,
+        "ratio": 0.6310843076344544,
+        "speedup": 1.5845743395971652
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.09613843339851055,
+        "elias_fano_ns": 0.0940948015379964,
+        "ratio": 0.9787428212810277,
+        "speedup": 1.0217188604164165
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 0.11509518883890421,
+        "elias_fano_ns": 0.1142223216314597,
+        "ratio": 0.9924161277612895,
+        "speedup": 1.0076418268774192
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 0.11583517609138154,
+        "elias_fano_ns": 0.3119674927735393,
+        "ratio": 2.6932016965850716,
+        "speedup": 0.3713052762694977
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 0.15496318755021532,
+        "elias_fano_ns": 1.4558844662249053,
+        "ratio": 9.395034325511217,
+        "speedup": 0.10643920664394023
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 0.14271010020869054,
+        "elias_fano_ns": 1.5056308072189903,
+        "ratio": 10.550275033212419,
+        "speedup": 0.09478425887969606
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 0.2643228723946823,
+        "elias_fano_ns": 0.52741222971402,
+        "ratio": 1.9953333017904609,
+        "speedup": 0.5011694031782439
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 7699.508267716536,
+        "elias_fano_ns": 7549.703414996288,
+        "ratio": 0.9805435818091958,
+        "speedup": 1.019842481814939
+      }
+    },
+    {
+      "id": "synth/ascii-large-2mb.js",
+      "group": "Synthetic",
+      "description": "Pure ASCII JS (2 MB control)",
+      "stats": {
+        "size_bytes": 2097104,
+        "total_chars": 2097104,
+        "non_ascii_chars": 0,
+        "non_ascii_bytes": 0,
+        "non_ascii_byte_pct": 0.0,
+        "utf16_delta_total": 0,
+        "two_byte_chars": 0,
+        "three_byte_chars": 0,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 309070,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4105,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 0.0,
+        "bytes_per_utf16_delta": 0.0
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 0,
+        "peak_heap_bytes": 0,
+        "alloc_count": 0,
+        "total_allocated_bytes": 0,
+        "total_retained_bytes": 104,
+        "bytes_per_non_ascii_char": 0.0,
+        "bytes_per_utf16_delta": 0.0
+      },
+      "memory_retained_ratio": 0.65,
+      "memory_peak_ratio": 0.0,
+      "build": {
+        "baseline_ns": 41734.53157894737,
+        "elias_fano_ns": 38157.7523364486,
+        "ratio": 0.9142968878006278,
+        "speedup": 1.093736633409673
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.09972321507884052,
+        "elias_fano_ns": 0.09925227233654448,
+        "ratio": 0.9952775014130489,
+        "speedup": 1.0047449064007237
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 0.10775162339367901,
+        "elias_fano_ns": 0.097647592328585,
+        "ratio": 0.9062285026725013,
+        "speedup": 1.1034744515880521
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 0.11459712462392121,
+        "elias_fano_ns": 0.3159622610392372,
+        "ratio": 2.7571569712254598,
+        "speedup": 0.3626924438602184
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 0.1624448871651865,
+        "elias_fano_ns": 1.5679222961366688,
+        "ratio": 9.652026133283496,
+        "speedup": 0.10360518985248675
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 0.14693592457923993,
+        "elias_fano_ns": 1.4282920608121938,
+        "ratio": 9.72050956838633,
+        "speedup": 0.10287526522809717
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 0.27856,
+        "elias_fano_ns": 0.5564224932454612,
+        "ratio": 1.997496026871989,
+        "speedup": 0.5006267779996368
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 4144224.75,
+        "elias_fano_ns": 4005778.6,
+        "ratio": 0.966592991849682,
+        "speedup": 1.0345616080728974
+      }
+    },
+    {
+      "id": "synth/latin-sparse-small-4kb.js",
+      "group": "Synthetic",
+      "description": "Accented Latin sparse (~1% bytes, 4 KB)",
+      "stats": {
+        "size_bytes": 4055,
+        "total_chars": 4046,
+        "non_ascii_chars": 9,
+        "non_ascii_bytes": 18,
+        "non_ascii_byte_pct": 0.44389642416769426,
+        "utf16_delta_total": 9,
+        "two_byte_chars": 9,
+        "three_byte_chars": 0,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 685,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4047,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 14.222222222222221,
+        "bytes_per_utf16_delta": 14.222222222222221
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 40,
+        "peak_heap_bytes": 88,
+        "alloc_count": 7,
+        "total_allocated_bytes": 152,
+        "total_retained_bytes": 144,
+        "bytes_per_non_ascii_char": 4.444444444444445,
+        "bytes_per_utf16_delta": 4.444444444444445
+      },
+      "memory_retained_ratio": 0.9,
+      "memory_peak_ratio": 0.6875,
+      "build": {
+        "baseline_ns": 283.34304990472265,
+        "elias_fano_ns": 411.5091701936642,
+        "ratio": 1.452335500489738,
+        "speedup": 0.6885461380395871
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.6285412606520752,
+        "elias_fano_ns": 0.6124560988349556,
+        "ratio": 0.9744087415988695,
+        "speedup": 1.0262633711178935
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 5.532509568857317,
+        "elias_fano_ns": 17.597346125553482,
+        "ratio": 3.1807167988663836,
+        "speedup": 0.314394541619173
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 2.771664696572035,
+        "elias_fano_ns": 17.927207288049626,
+        "ratio": 6.4680288745683425,
+        "speedup": 0.1546066072666902
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 3.9136559894918914,
+        "elias_fano_ns": 29.40719051148999,
+        "ratio": 7.513994738027017,
+        "speedup": 0.13308500136940135
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 3.4739545106123315,
+        "elias_fano_ns": 17.41269767729182,
+        "ratio": 5.012356271246222,
+        "speedup": 0.1995069675586668
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 1023.6985478217326,
+        "elias_fano_ns": 1282.0945136007376,
+        "ratio": 1.2524141177388894,
+        "speedup": 0.7984579428131979
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 10268.757763975154,
+        "elias_fano_ns": 11034.786347055759,
+        "ratio": 1.074597979686305,
+        "speedup": 0.9305805695744176
+      }
+    },
+    {
+      "id": "synth/latin-sparse-large-2mb.js",
+      "group": "Synthetic",
+      "description": "Accented Latin sparse (~1% bytes, 2 MB)",
+      "stats": {
+        "size_bytes": 2097095,
+        "total_chars": 2093396,
+        "non_ascii_chars": 3699,
+        "non_ascii_bytes": 7398,
+        "non_ascii_byte_pct": 0.3527737179288492,
+        "utf16_delta_total": 3699,
+        "two_byte_chars": 3699,
+        "three_byte_chars": 0,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 310687,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4098,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 32768,
+        "peak_heap_bytes": 32768,
+        "alloc_count": 9,
+        "total_allocated_bytes": 65408,
+        "total_retained_bytes": 32800,
+        "bytes_per_non_ascii_char": 8.858610435252771,
+        "bytes_per_utf16_delta": 8.858610435252771
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 5392,
+        "peak_heap_bytes": 21528,
+        "alloc_count": 15,
+        "total_allocated_bytes": 38144,
+        "total_retained_bytes": 5496,
+        "bytes_per_non_ascii_char": 1.457691267910246,
+        "bytes_per_utf16_delta": 1.457691267910246
+      },
+      "memory_retained_ratio": 0.1675609756097561,
+      "memory_peak_ratio": 0.656982421875,
+      "build": {
+        "baseline_ns": 110169.52112676056,
+        "elias_fano_ns": 131692.84745762713,
+        "ratio": 1.19536552497221,
+        "speedup": 0.8365641965651035
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 2.878459742435895,
+        "elias_fano_ns": 9.685854156113606,
+        "ratio": 3.3649434151602753,
+        "speedup": 0.2971818175291275
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 41.28159523492613,
+        "elias_fano_ns": 42.79818814055637,
+        "ratio": 1.0367377495225072,
+        "speedup": 0.96456408620268
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 11.087545260869183,
+        "elias_fano_ns": 28.8274280136652,
+        "ratio": 2.59998289390571,
+        "speedup": 0.38461791511935445
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 12.695446411405415,
+        "elias_fano_ns": 86.08047828208882,
+        "ratio": 6.780421537974064,
+        "speedup": 0.14748345577033137
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 11.956352111366753,
+        "elias_fano_ns": 66.29477794045876,
+        "ratio": 5.544732818418182,
+        "speedup": 0.18035134112833284
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 546373.625,
+        "elias_fano_ns": 594976.9285714285,
+        "ratio": 1.0889561672590409,
+        "speedup": 0.9183106079623496
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 5393591.333333333,
+        "elias_fano_ns": 5853186.333333333,
+        "ratio": 1.0852113131300147,
+        "speedup": 0.9214795200722296
+      }
+    },
+    {
+      "id": "synth/latin-dense-small-4kb.js",
+      "group": "Synthetic",
+      "description": "Accented Latin dense (~50% bytes, 4 KB)",
+      "stats": {
+        "size_bytes": 4034,
+        "total_chars": 2394,
+        "non_ascii_chars": 1640,
+        "non_ascii_bytes": 3280,
+        "non_ascii_byte_pct": 81.3088745661874,
+        "utf16_delta_total": 1640,
+        "two_byte_chars": 1640,
+        "three_byte_chars": 0,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 88,
+      "comment_span_count": 0,
+      "lookup_sample_count": 2395,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 16384,
+        "peak_heap_bytes": 16384,
+        "alloc_count": 8,
+        "total_allocated_bytes": 32640,
+        "total_retained_bytes": 16416,
+        "bytes_per_non_ascii_char": 9.990243902439024,
+        "bytes_per_utf16_delta": 9.990243902439024
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 792,
+        "peak_heap_bytes": 800,
+        "alloc_count": 8,
+        "total_allocated_bytes": 1032,
+        "total_retained_bytes": 896,
+        "bytes_per_non_ascii_char": 0.48292682926829267,
+        "bytes_per_utf16_delta": 0.48292682926829267
+      },
+      "memory_retained_ratio": 0.05458089668615984,
+      "memory_peak_ratio": 0.048828125,
+      "build": {
+        "baseline_ns": 3854.360547428032,
+        "elias_fano_ns": 5011.198547215497,
+        "ratio": 1.3001374639327419,
+        "speedup": 0.7691494382256578
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 2.7446843981519864,
+        "elias_fano_ns": 6.056633070507905,
+        "ratio": 2.2066774141995613,
+        "speedup": 0.4531699982812099
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 33.72855949895616,
+        "elias_fano_ns": 29.2735868502418,
+        "ratio": 0.8679169014362373,
+        "speedup": 1.1521840378326431
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 9.354792284106876,
+        "elias_fano_ns": 19.559196987772143,
+        "ratio": 2.090821088673644,
+        "speedup": 0.47828099946819025
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 10.89759220598469,
+        "elias_fano_ns": 68.36447554025841,
+        "ratio": 6.273356008193656,
+        "speedup": 0.15940431225230897
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 10.657741344416566,
+        "elias_fano_ns": 56.972348052152675,
+        "ratio": 5.3456305807233395,
+        "speedup": 0.18706866942995634
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 3170.6476360392508,
+        "elias_fano_ns": 2152.634712021647,
+        "ratio": 0.6789258722898335,
+        "speedup": 1.4729148509649075
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 9942.74841772152,
+        "elias_fano_ns": 10356.74077922078,
+        "ratio": 1.0416376181017895,
+        "speedup": 0.9600267719039688
+      }
+    },
+    {
+      "id": "synth/latin-dense-large-2mb.js",
+      "group": "Synthetic",
+      "description": "Accented Latin dense (~50% bytes, 2 MB)",
+      "stats": {
+        "size_bytes": 2097100,
+        "total_chars": 1286260,
+        "non_ascii_chars": 810840,
+        "non_ascii_bytes": 1621680,
+        "non_ascii_byte_pct": 77.32964570120643,
+        "utf16_delta_total": 810840,
+        "two_byte_chars": 810840,
+        "three_byte_chars": 0,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 40548,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4098,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 8388608,
+        "peak_heap_bytes": 8388608,
+        "alloc_count": 17,
+        "total_allocated_bytes": 16777088,
+        "total_retained_bytes": 8388640,
+        "bytes_per_non_ascii_char": 10.345577425879336,
+        "bytes_per_utf16_delta": 10.345577425879336
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 391896,
+        "peak_heap_bytes": 399320,
+        "alloc_count": 17,
+        "total_allocated_bytes": 522952,
+        "total_retained_bytes": 392000,
+        "bytes_per_non_ascii_char": 0.483321000443984,
+        "bytes_per_utf16_delta": 0.483321000443984
+      },
+      "memory_retained_ratio": 0.046729863243624714,
+      "memory_peak_ratio": 0.04760265350341797,
+      "build": {
+        "baseline_ns": 1950230.0,
+        "elias_fano_ns": 2339180.3333333335,
+        "ratio": 1.1994381859233698,
+        "speedup": 0.8337236647423933
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 429.62268179599806,
+        "elias_fano_ns": 28.570141189968574,
+        "ratio": 0.0665005419884577,
+        "speedup": 15.037471426527123
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 486.4045876037091,
+        "elias_fano_ns": 47.722380255176745,
+        "ratio": 0.098112520875436,
+        "speedup": 10.19237902642012
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 49.71164367727518,
+        "elias_fano_ns": 31.494701247995536,
+        "ratio": 0.6335477750938417,
+        "speedup": 1.5784129300302236
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 66.24934787364737,
+        "elias_fano_ns": 175.5243045387994,
+        "ratio": 2.6494495443723363,
+        "speedup": 0.3774368914192338
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 87.2607776150968,
+        "elias_fano_ns": 135.08802203165308,
+        "ratio": 1.5480955559153966,
+        "speedup": 0.6459549581283405
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 3936472.0,
+        "elias_fano_ns": 943905.75,
+        "ratio": 0.23978469807482436,
+        "speedup": 4.170407903543336
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 6814100.5,
+        "elias_fano_ns": 4276329.5,
+        "ratio": 0.6275706529423802,
+        "speedup": 1.5934460850128598
+      }
+    },
+    {
+      "id": "synth/cjk-sparse-small-4kb.js",
+      "group": "Synthetic",
+      "description": "CJK 3-byte sparse (~1% bytes, 4 KB)",
+      "stats": {
+        "size_bytes": 4070,
+        "total_chars": 4058,
+        "non_ascii_chars": 6,
+        "non_ascii_bytes": 18,
+        "non_ascii_byte_pct": 0.4422604422604423,
+        "utf16_delta_total": 12,
+        "two_byte_chars": 0,
+        "three_byte_chars": 6,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 685,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4059,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 21.333333333333332,
+        "bytes_per_utf16_delta": 10.666666666666666
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 40,
+        "peak_heap_bytes": 56,
+        "alloc_count": 6,
+        "total_allocated_bytes": 88,
+        "total_retained_bytes": 144,
+        "bytes_per_non_ascii_char": 6.666666666666667,
+        "bytes_per_utf16_delta": 3.3333333333333335
+      },
+      "memory_retained_ratio": 0.9,
+      "memory_peak_ratio": 0.4375,
+      "build": {
+        "baseline_ns": 217.43725335438043,
+        "elias_fano_ns": 315.2875686943339,
+        "ratio": 1.450016332668057,
+        "speedup": 0.6896474042881857
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.6446200520181466,
+        "elias_fano_ns": 0.5823843779367452,
+        "ratio": 0.9034537106213857,
+        "speedup": 1.1068635705887033
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 4.461947149115759,
+        "elias_fano_ns": 17.67866318737399,
+        "ratio": 3.962096052813498,
+        "speedup": 0.25239166003809943
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 2.1420133538777604,
+        "elias_fano_ns": 12.727942949028709,
+        "ratio": 5.942046498443568,
+        "speedup": 0.1682921869194284
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 2.897487986112881,
+        "elias_fano_ns": 29.269743933234786,
+        "ratio": 10.10176541663648,
+        "speedup": 0.09899259770506169
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 2.590832338393314,
+        "elias_fano_ns": 18.587320512999298,
+        "ratio": 7.17426606019828,
+        "speedup": 0.13938708037994932
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 929.269893742621,
+        "elias_fano_ns": 1245.2773354564756,
+        "ratio": 1.3400599156840638,
+        "speedup": 0.7462352901508343
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 9709.49256198347,
+        "elias_fano_ns": 10647.104199066875,
+        "ratio": 1.0965664921310643,
+        "speedup": 0.9119374038655903
+      }
+    },
+    {
+      "id": "synth/cjk-sparse-large-2mb.js",
+      "group": "Synthetic",
+      "description": "CJK 3-byte sparse (~1% bytes, 2 MB)",
+      "stats": {
+        "size_bytes": 2097130,
+        "total_chars": 2092212,
+        "non_ascii_chars": 2459,
+        "non_ascii_bytes": 7377,
+        "non_ascii_byte_pct": 0.35176646178348503,
+        "utf16_delta_total": 4918,
+        "two_byte_chars": 0,
+        "three_byte_chars": 2459,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 309791,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4104,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 32768,
+        "peak_heap_bytes": 32768,
+        "alloc_count": 9,
+        "total_allocated_bytes": 65408,
+        "total_retained_bytes": 32800,
+        "bytes_per_non_ascii_char": 13.325742171614477,
+        "bytes_per_utf16_delta": 6.662871085807239
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 6976,
+        "peak_heap_bytes": 22944,
+        "alloc_count": 15,
+        "total_allocated_bytes": 39728,
+        "total_retained_bytes": 7080,
+        "bytes_per_non_ascii_char": 2.8369255795038635,
+        "bytes_per_utf16_delta": 1.4184627897519317
+      },
+      "memory_retained_ratio": 0.21585365853658536,
+      "memory_peak_ratio": 0.7001953125,
+      "build": {
+        "baseline_ns": 90666.0505050505,
+        "elias_fano_ns": 105480.02597402598,
+        "ratio": 1.1633905457054212,
+        "speedup": 0.8595565811424491
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 2.15591787960209,
+        "elias_fano_ns": 11.513635477582845,
+        "ratio": 5.340479610340203,
+        "speedup": 0.1872490998867979
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 39.685247397453445,
+        "elias_fano_ns": 35.34775115295013,
+        "ratio": 0.8907025524859989,
+        "speedup": 1.1227092559788292
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 12.010540963841846,
+        "elias_fano_ns": 26.250258893762183,
+        "ratio": 2.1856017120951927,
+        "speedup": 0.45753990512816983
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 12.310608811425805,
+        "elias_fano_ns": 83.62302631578947,
+        "ratio": 6.792761235185762,
+        "speedup": 0.1472155380377731
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 11.280316874889243,
+        "elias_fano_ns": 64.18935997400911,
+        "ratio": 5.690386244104456,
+        "speedup": 0.1757349953240966
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 459136.82352941175,
+        "elias_fano_ns": 505836.375,
+        "ratio": 1.1017116229354162,
+        "speedup": 0.9076785423535659
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 5039730.0,
+        "elias_fano_ns": 5106592.333333333,
+        "ratio": 1.0132670467134812,
+        "speedup": 0.9869066631975126
+      }
+    },
+    {
+      "id": "synth/cjk-dense-small-4kb.js",
+      "group": "Synthetic",
+      "description": "CJK 3-byte dense (~60% bytes, 4 KB)",
+      "stats": {
+        "size_bytes": 4066,
+        "total_chars": 1690,
+        "non_ascii_chars": 1188,
+        "non_ascii_bytes": 3564,
+        "non_ascii_byte_pct": 87.65371372356124,
+        "utf16_delta_total": 2376,
+        "two_byte_chars": 0,
+        "three_byte_chars": 1188,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 60,
+      "comment_span_count": 0,
+      "lookup_sample_count": 1691,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 16384,
+        "peak_heap_bytes": 16384,
+        "alloc_count": 8,
+        "total_allocated_bytes": 32640,
+        "total_retained_bytes": 16416,
+        "bytes_per_non_ascii_char": 13.79124579124579,
+        "bytes_per_utf16_delta": 6.895622895622895
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 1016,
+        "peak_heap_bytes": 1016,
+        "alloc_count": 7,
+        "total_allocated_bytes": 1256,
+        "total_retained_bytes": 1120,
+        "bytes_per_non_ascii_char": 0.8552188552188552,
+        "bytes_per_utf16_delta": 0.4276094276094276
+      },
+      "memory_retained_ratio": 0.0682261208576998,
+      "memory_peak_ratio": 0.06201171875,
+      "build": {
+        "baseline_ns": 3748.251984126984,
+        "elias_fano_ns": 4381.659842519685,
+        "ratio": 1.1689875336757087,
+        "speedup": 0.8554411156598458
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 3.0413557206485713,
+        "elias_fano_ns": 6.040461929624277,
+        "ratio": 1.9861083294578064,
+        "speedup": 0.503497208670885
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 28.744664265362076,
+        "elias_fano_ns": 22.115766687102255,
+        "ratio": 0.7693868497797074,
+        "speedup": 1.2997362773828567
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 8.899437764661315,
+        "elias_fano_ns": 13.680913861245722,
+        "ratio": 1.537278446462216,
+        "speedup": 0.650500241059991
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 10.260540727799754,
+        "elias_fano_ns": 35.89659225310467,
+        "ratio": 3.4985088218447387,
+        "speedup": 0.2858360664280695
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 10.363555138456793,
+        "elias_fano_ns": 30.146418226102295,
+        "ratio": 2.908887715011599,
+        "speedup": 0.3437740119150706
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 1762.8346774193549,
+        "elias_fano_ns": 1175.2902902902904,
+        "ratio": 0.6667047712102072,
+        "speedup": 1.499914269677106
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 7305.971815911524,
+        "elias_fano_ns": 8286.877790834313,
+        "ratio": 1.1342608484728198,
+        "speedup": 0.8816314178051813
+      }
+    },
+    {
+      "id": "synth/cjk-dense-large-2mb.js",
+      "group": "Synthetic",
+      "description": "CJK 3-byte dense (~60% bytes, 2 MB)",
+      "stats": {
+        "size_bytes": 2097100,
+        "total_chars": 907868,
+        "non_ascii_chars": 594616,
+        "non_ascii_bytes": 1783848,
+        "non_ascii_byte_pct": 85.06261027132706,
+        "utf16_delta_total": 1189232,
+        "two_byte_chars": 0,
+        "three_byte_chars": 594616,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 27034,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4109,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 8388608,
+        "peak_heap_bytes": 8388608,
+        "alloc_count": 17,
+        "total_allocated_bytes": 16777088,
+        "total_retained_bytes": 8388640,
+        "bytes_per_non_ascii_char": 14.107605580744547,
+        "bytes_per_utf16_delta": 7.0538027903722735
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 513496,
+        "peak_heap_bytes": 513496,
+        "alloc_count": 16,
+        "total_allocated_bytes": 644552,
+        "total_retained_bytes": 513600,
+        "bytes_per_non_ascii_char": 0.863575820361376,
+        "bytes_per_utf16_delta": 0.431787910180688
+      },
+      "memory_retained_ratio": 0.06122565755593279,
+      "memory_peak_ratio": 0.06121349334716797,
+      "build": {
+        "baseline_ns": 1886062.0,
+        "elias_fano_ns": 1731683.0,
+        "ratio": 0.9181474416005412,
+        "speedup": 1.0891496884822454
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 316.12367161515374,
+        "elias_fano_ns": 20.097913038531196,
+        "ratio": 0.06357610910896361,
+        "speedup": 15.729178995306112
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 380.4142613774641,
+        "elias_fano_ns": 41.238456603022186,
+        "ratio": 0.10840407626596192,
+        "speedup": 9.224745364247827
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 38.70270700338843,
+        "elias_fano_ns": 24.403334530859475,
+        "ratio": 0.6305330148798882,
+        "speedup": 1.585959777523295
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 52.047399539031964,
+        "elias_fano_ns": 112.91165733755172,
+        "ratio": 2.169400552910924,
+        "speedup": 0.4609568291379799
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 73.23515921897524,
+        "elias_fano_ns": 103.17802385008518,
+        "ratio": 1.4088591456677237,
+        "speedup": 0.7097941643598825
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 2778260.5,
+        "elias_fano_ns": 555117.5,
+        "ratio": 0.1998075774391926,
+        "speedup": 5.004815196782663
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 5155105.75,
+        "elias_fano_ns": 2959453.5,
+        "ratio": 0.5740820156793098,
+        "speedup": 1.741911386680007
+      }
+    },
+    {
+      "id": "synth/emoji-sparse-100kb.js",
+      "group": "Synthetic",
+      "description": "Emoji 4-byte sparse (~1% bytes, 100 KB)",
+      "stats": {
+        "size_bytes": 102363,
+        "total_chars": 102078,
+        "non_ascii_chars": 95,
+        "non_ascii_bytes": 380,
+        "non_ascii_byte_pct": 0.3712278850756621,
+        "utf16_delta_total": 190,
+        "two_byte_chars": 0,
+        "three_byte_chars": 0,
+        "four_byte_chars": 95
+      },
+      "ast_span_count": 15931,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4255,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 1024,
+        "peak_heap_bytes": 1024,
+        "alloc_count": 4,
+        "total_allocated_bytes": 1920,
+        "total_retained_bytes": 1056,
+        "bytes_per_non_ascii_char": 10.778947368421052,
+        "bytes_per_utf16_delta": 5.389473684210526
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 288,
+        "peak_heap_bytes": 784,
+        "alloc_count": 10,
+        "total_allocated_bytes": 1296,
+        "total_retained_bytes": 392,
+        "bytes_per_non_ascii_char": 3.031578947368421,
+        "bytes_per_utf16_delta": 1.5157894736842106
+      },
+      "memory_retained_ratio": 0.3712121212121212,
+      "memory_peak_ratio": 0.765625,
+      "build": {
+        "baseline_ns": 3509.389012952211,
+        "elias_fano_ns": 3803.687003968254,
+        "ratio": 1.083860179059622,
+        "speedup": 0.9226282313163485
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.6559613659690839,
+        "elias_fano_ns": 0.7826003251613735,
+        "ratio": 1.1930585637542839,
+        "speedup": 0.8381818213962838
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 20.096506532107554,
+        "elias_fano_ns": 29.75923694277071,
+        "ratio": 1.4808164242489268,
+        "speedup": 0.6753031527910032
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 6.004570967822587,
+        "elias_fano_ns": 31.27073030477286,
+        "ratio": 5.207820920486587,
+        "speedup": 0.1920188914457846
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 7.28514447770862,
+        "elias_fano_ns": 62.268869565217386,
+        "ratio": 8.54737606862159,
+        "speedup": 0.11699496921296305
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 6.196860574511936,
+        "elias_fano_ns": 41.1433607520564,
+        "ratio": 6.639387841204875,
+        "speedup": 0.15061629534486212
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 19319.53709198813,
+        "elias_fano_ns": 24625.196721311477,
+        "ratio": 1.274626643695496,
+        "speedup": 0.7845434621551003
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 218653.93406593407,
+        "elias_fano_ns": 239133.30555555556,
+        "ratio": 1.0936611160330005,
+        "speedup": 0.9143600200647763
+      }
+    },
+    {
+      "id": "synth/emoji-dense-100kb.js",
+      "group": "Synthetic",
+      "description": "Emoji 4-byte dense (~60% bytes, 100 KB)",
+      "stats": {
+        "size_bytes": 102344,
+        "total_chars": 42674,
+        "non_ascii_chars": 21879,
+        "non_ascii_bytes": 81549,
+        "non_ascii_byte_pct": 79.68127100758227,
+        "utf16_delta_total": 43758,
+        "two_byte_chars": 0,
+        "three_byte_chars": 5967,
+        "four_byte_chars": 15912
+      },
+      "ast_span_count": 1995,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4269,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 262144,
+        "peak_heap_bytes": 262144,
+        "alloc_count": 12,
+        "total_allocated_bytes": 524160,
+        "total_retained_bytes": 262176,
+        "bytes_per_non_ascii_char": 11.981534805064216,
+        "bytes_per_utf16_delta": 5.990767402532108
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 20312,
+        "peak_heap_bytes": 21440,
+        "alloc_count": 13,
+        "total_allocated_bytes": 28488,
+        "total_retained_bytes": 20416,
+        "bytes_per_non_ascii_char": 0.9283788107317519,
+        "bytes_per_utf16_delta": 0.46418940536587594
+      },
+      "memory_retained_ratio": 0.07787135359453191,
+      "memory_peak_ratio": 0.081787109375,
+      "build": {
+        "baseline_ns": 81305.39423076923,
+        "elias_fano_ns": 102628.92753623189,
+        "ratio": 1.2622646812945773,
+        "speedup": 0.7922268719222985
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 12.639553580999797,
+        "elias_fano_ns": 24.166368534253287,
+        "ratio": 1.9119637714563738,
+        "speedup": 0.5230224625220193
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 74.04355040212384,
+        "elias_fano_ns": 37.29220627112405,
+        "ratio": 0.5036523244576123,
+        "speedup": 1.985496644092547
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 18.30732576345995,
+        "elias_fano_ns": 24.75951533561535,
+        "ratio": 1.3524375791156504,
+        "speedup": 0.7394056594123132
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 21.5060158861986,
+        "elias_fano_ns": 100.33014171937222,
+        "ratio": 4.665212852546933,
+        "speedup": 0.21435249185984273
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 17.31426756791349,
+        "elias_fano_ns": 85.75223705785898,
+        "ratio": 4.952692149494881,
+        "speedup": 0.20191038930251068
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 93042.69892473119,
+        "elias_fano_ns": 44154.62893081761,
+        "ratio": 0.4745630709459257,
+        "speedup": 2.1072014685144884
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 246065.88764044945,
+        "elias_fano_ns": 215477.46153846153,
+        "ratio": 0.8756900991222172,
+        "speedup": 1.1419564992254563
+      }
+    },
+    {
+      "id": "synth/clustered-tail-500kb.js",
+      "group": "Synthetic",
+      "description": "95% ASCII + dense CJK cluster at tail (500 KB)",
+      "stats": {
+        "size_bytes": 512115,
+        "total_chars": 498315,
+        "non_ascii_chars": 6900,
+        "non_ascii_bytes": 20700,
+        "non_ascii_byte_pct": 4.042060865235348,
+        "utf16_delta_total": 13800,
+        "two_byte_chars": 0,
+        "three_byte_chars": 6900,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 10416,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4120,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 65536,
+        "peak_heap_bytes": 65536,
+        "alloc_count": 10,
+        "total_allocated_bytes": 130944,
+        "total_retained_bytes": 65568,
+        "bytes_per_non_ascii_char": 9.497971014492753,
+        "bytes_per_utf16_delta": 4.748985507246377
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 13296,
+        "peak_heap_bytes": 13384,
+        "alloc_count": 11,
+        "total_allocated_bytes": 15328,
+        "total_retained_bytes": 13400,
+        "bytes_per_non_ascii_char": 1.9269565217391305,
+        "bytes_per_utf16_delta": 0.9634782608695652
+      },
+      "memory_retained_ratio": 0.20436798438262568,
+      "memory_peak_ratio": 0.2042236328125,
+      "build": {
+        "baseline_ns": 29200.33734939759,
+        "elias_fano_ns": 37405.971563981046,
+        "ratio": 1.2810116238178577,
+        "speedup": 0.7806330414236633
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 1.9028105213170112,
+        "elias_fano_ns": 1.6320109458011642,
+        "ratio": 0.8576844239181441,
+        "speedup": 1.1659299995582504
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 2.2582306770899003,
+        "elias_fano_ns": 2.331266922973357,
+        "ratio": 1.0323422432546068,
+        "speedup": 0.9686710066686381
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 10.886905758285904,
+        "elias_fano_ns": 1.8459251996747812,
+        "ratio": 0.1695546228339368,
+        "speedup": 5.897804396518332
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 14.597634786201198,
+        "elias_fano_ns": 3.3891581926103163,
+        "ratio": 0.23217173482200062,
+        "speedup": 4.307156513977342
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 14.338409786929041,
+        "elias_fano_ns": 3.4426958931179654,
+        "ratio": 0.24010304798627966,
+        "speedup": 4.1648784069461025
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 32004.334645669293,
+        "elias_fano_ns": 32225.87634408602,
+        "ratio": 1.0069222404049167,
+        "speedup": 0.9931253475917534
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 359571.90566037735,
+        "elias_fano_ns": 337128.58928571426,
+        "ratio": 0.9375832315557455,
+        "speedup": 1.0665719760587926
+      }
+    },
+    {
+      "id": "synth/clustered-head-500kb.js",
+      "group": "Synthetic",
+      "description": "Dense CJK cluster at head + 95% ASCII (500 KB)",
+      "stats": {
+        "size_bytes": 512115,
+        "total_chars": 498315,
+        "non_ascii_chars": 6900,
+        "non_ascii_bytes": 20700,
+        "non_ascii_byte_pct": 4.042060865235348,
+        "utf16_delta_total": 13800,
+        "two_byte_chars": 0,
+        "three_byte_chars": 6900,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 10416,
+      "comment_span_count": 0,
+      "lookup_sample_count": 4120,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 65536,
+        "peak_heap_bytes": 65536,
+        "alloc_count": 10,
+        "total_allocated_bytes": 130944,
+        "total_retained_bytes": 65568,
+        "bytes_per_non_ascii_char": 9.497971014492753,
+        "bytes_per_utf16_delta": 4.748985507246377
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 6176,
+        "peak_heap_bytes": 6176,
+        "alloc_count": 10,
+        "total_allocated_bytes": 8208,
+        "total_retained_bytes": 6280,
+        "bytes_per_non_ascii_char": 0.8950724637681159,
+        "bytes_per_utf16_delta": 0.44753623188405794
+      },
+      "memory_retained_ratio": 0.09577842850170815,
+      "memory_peak_ratio": 0.09423828125,
+      "build": {
+        "baseline_ns": 29819.830188679247,
+        "elias_fano_ns": 29246.335968379448,
+        "ratio": 0.9807680252814612,
+        "speedup": 1.0196090963640658
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 1.7627466164944596,
+        "elias_fano_ns": 1.036091757091186,
+        "ratio": 0.5877712357500603,
+        "speedup": 1.7013421875330303
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 2.3212337320486296,
+        "elias_fano_ns": 1.1605346579363287,
+        "ratio": 0.4999645843127079,
+        "speedup": 2.0001416727840464
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 10.998825465907823,
+        "elias_fano_ns": 2.611815237638293,
+        "ratio": 0.2374631041954368,
+        "speedup": 4.211180525868054
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 14.425943181077734,
+        "elias_fano_ns": 3.1516442589304243,
+        "ratio": 0.21847058590001817,
+        "speedup": 4.577275223940876
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 16.45397777421167,
+        "elias_fano_ns": 3.3602406325849516,
+        "ratio": 0.20422056469843172,
+        "speedup": 4.896666510920089
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 32917.33971291866,
+        "elias_fano_ns": 21196.83282674772,
+        "ratio": 0.6439412483393626,
+        "speedup": 1.5529367043637363
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 343031.81666666665,
+        "elias_fano_ns": 304497.3787878788,
+        "ratio": 0.8876651202409226,
+        "speedup": 1.1265509674736216
+      }
+    },
+    {
+      "id": "synth/single-char-early-500kb.js",
+      "group": "Synthetic",
+      "description": "Single CJK char near start of 500 KB ASCII file",
+      "stats": {
+        "size_bytes": 511961,
+        "total_chars": 511959,
+        "non_ascii_chars": 1,
+        "non_ascii_bytes": 3,
+        "non_ascii_byte_pct": 0.0005859821353579667,
+        "utf16_delta_total": 2,
+        "two_byte_chars": 0,
+        "three_byte_chars": 1,
+        "four_byte_chars": 0
+      },
+      "ast_span_count": 98398,
+      "comment_span_count": 1,
+      "lookup_sample_count": 4130,
+      "memory_baseline": {
+        "stack_bytes": 32,
+        "live_heap_bytes": 128,
+        "peak_heap_bytes": 128,
+        "alloc_count": 1,
+        "total_allocated_bytes": 128,
+        "total_retained_bytes": 160,
+        "bytes_per_non_ascii_char": 128.0,
+        "bytes_per_utf16_delta": 64.0
+      },
+      "memory_elias_fano": {
+        "stack_bytes": 104,
+        "live_heap_bytes": 32,
+        "peak_heap_bytes": 32,
+        "alloc_count": 5,
+        "total_allocated_bytes": 48,
+        "total_retained_bytes": 136,
+        "bytes_per_non_ascii_char": 32.0,
+        "bytes_per_utf16_delta": 16.0
+      },
+      "memory_retained_ratio": 0.85,
+      "memory_peak_ratio": 0.25,
+      "build": {
+        "baseline_ns": 9424.689740420272,
+        "elias_fano_ns": 6940.983208955224,
+        "ratio": 0.736468085435957,
+        "speedup": 1.3578320904537822
+      },
+      "ascending_lookup_per_op": {
+        "baseline_ns": 0.6325680711608103,
+        "elias_fano_ns": 0.5837268260997074,
+        "ratio": 0.9227889498572454,
+        "speedup": 1.0836714073729417
+      },
+      "random_converter_per_op": {
+        "baseline_ns": 0.5981529637890453,
+        "elias_fano_ns": 0.5870549425548857,
+        "ratio": 0.9814461819868645,
+        "speedup": 1.0189045699638617
+      },
+      "random_stateless_per_op": {
+        "baseline_ns": 1.118291571153023,
+        "elias_fano_ns": 2.5947063907427856,
+        "ratio": 2.320241391131558,
+        "speedup": 0.43098963919108013
+      },
+      "reverse_random_per_op": {
+        "baseline_ns": 1.2599131722212797,
+        "elias_fano_ns": 2.145864693794674,
+        "ratio": 1.7031845853404524,
+        "speedup": 0.5871354218486591
+      },
+      "reverse_ascending_per_op": {
+        "baseline_ns": 1.1121004246233854,
+        "elias_fano_ns": 2.2669519409963144,
+        "ratio": 2.0384417547219456,
+        "speedup": 0.49057079883864796
+      },
+      "ast_spans_convert_total": {
+        "baseline_ns": 95752.80722891567,
+        "elias_fano_ns": 96018.16091954023,
+        "ratio": 1.002771236669753,
+        "speedup": 0.9972364218593301
+      },
+      "e2e_parse_and_convert_total": {
+        "baseline_ns": 1474416.0,
+        "elias_fano_ns": 1566129.8461538462,
+        "ratio": 1.0622035071200029,
+        "speedup": 0.94143918118981
+      }
+    }
+  ]
+}

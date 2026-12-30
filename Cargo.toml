@@ -1,0 +1,37 @@
+[package]
+name = "oxc-elias-fano-benchmarks"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.99.0"
+description = "Comprehensive memory & performance benchmarks comparing oxc's main Vec<Translation> UTF-8->UTF-16 converter against dev/elias-fano NonAsciiIndex"
+license = "MIT"
+
+[dependencies]
+oxc_allocator = "0.165.1"
+oxc_ast = "0.165.1"
+oxc_ast_visit = "0.165.1"
+oxc_parser = "0.165.1"
+oxc_span = "0.165.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+[dev-dependencies]
+criterion = { version = "0.5", features = ["html_reports"] }
+
+[[bin]]
+name = "bench-report"
+path = "src/bin/bench_report.rs"
+
+[[bench]]
+name = "utf8_to_utf16"
+harness = false
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+
+[profile.bench]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
