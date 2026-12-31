@@ -1,4 +1,4 @@
-//! `dev/elias-fano` `Utf8ToUtf16` from `jeremy-code/oxc` commit `4ef0c624cb20`.
+//! `dev/elias-fano` `Utf8ToUtf16` from `jeremy-code/oxc` commit `8ebcf3752b7f`.
 
 pub mod bit_vec;
 pub mod converter;

@@ -374,7 +374,7 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
                 conv.convert_span(&mut comment.span);
             }
         }
-        black_box(parsed.program.body.len());
+        black_box(&parsed.program);
     });
 
     let e2e_ef = bench_median_ns(batch_e2e, e2e_samples, || {
@@ -389,7 +389,7 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
                 conv.convert_span(&mut comment.span);
             }
         }
-        black_box(parsed.program.body.len());
+        black_box(&parsed.program);
     });
 
     let memory_retained_ratio = if mem_base.total_retained_bytes > 0 {
