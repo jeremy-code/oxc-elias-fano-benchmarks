@@ -13,11 +13,12 @@ use oxc_ast_visit::VisitMut;
 use oxc_parser::Parser;
 use serde::Serialize;
 
+use oxc_elias_fano_benchmarks::ast_visitor::AstOffsetVisitor;
 use oxc_elias_fano_benchmarks::alloc_tracker::{TrackingAllocator, measure_alloc};
 use oxc_elias_fano_benchmarks::fixtures::{Fixture, FixtureGroup, FixtureStats, load_all_fixtures};
 use oxc_elias_fano_benchmarks::impls::{baseline, elias_fano};
 use oxc_elias_fano_benchmarks::workload::{
-    BaselineProgramConverter, EliasFanoProgramConverter, build_workload, verify_equivalence,
+    build_workload, verify_equivalence,
 };
 
 #[global_allocator]
@@ -327,10 +328,10 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
     let ast_base = bench_median_ns(batch_short, samples, || {
         let mut acc = 0u64;
         if let Some(mut conv) = base_idx.converter() {
-            for &sp in &workload.ast_spans {
-                let mut s = sp;
-                conv.convert_span(&mut s);
-                acc = acc.wrapping_add(u64::from(s.start) ^ u64::from(s.end));
+            for &off in &workload.ast_offsets {
+                let mut v = off;
+                conv.convert_offset(&mut v);
+                acc = acc.wrapping_add(u64::from(v));
             }
             conv.reset();
             for &sp in &workload.comment_spans {
@@ -345,10 +346,10 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
     let ast_ef = bench_median_ns(batch_short, samples, || {
         let mut acc = 0u64;
         if let Some(mut conv) = ef_idx.converter() {
-            for &sp in &workload.ast_spans {
-                let mut s = sp;
-                conv.convert_span(&mut s);
-                acc = acc.wrapping_add(u64::from(s.start) ^ u64::from(s.end));
+            for &off in &workload.ast_offsets {
+                let mut v = off;
+                conv.convert_offset(&mut v);
+                acc = acc.wrapping_add(u64::from(v));
             }
             conv.reset();
             for &sp in &workload.comment_spans {
@@ -366,7 +367,7 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
         let mut parsed = Parser::new(&allocator, &fixture.source, fixture.source_type).parse();
         let table = baseline::Utf8ToUtf16::new(&fixture.source);
         if let Some(mut conv) = table.converter() {
-            let mut visitor = BaselineProgramConverter { converter: &mut conv };
+            let mut visitor = AstOffsetVisitor(&mut conv);
             visitor.visit_program(&mut parsed.program);
             conv.reset();
             for comment in &mut parsed.program.comments {
@@ -381,7 +382,7 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
         let mut parsed = Parser::new(&allocator, &fixture.source, fixture.source_type).parse();
         let table = elias_fano::Utf8ToUtf16::new(&fixture.source);
         if let Some(mut conv) = table.converter() {
-            let mut visitor = EliasFanoProgramConverter { converter: &mut conv };
+            let mut visitor = AstOffsetVisitor(&mut conv);
             visitor.visit_program(&mut parsed.program);
             conv.reset();
             for comment in &mut parsed.program.comments {
@@ -407,7 +408,7 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
         group: fixture.group,
         description: fixture.description.clone(),
         stats: fixture.stats.clone(),
-        ast_span_count: workload.ast_spans.len(),
+        ast_span_count: workload.ast_offsets.len() / 2,
         comment_span_count: workload.comment_spans.len(),
         lookup_sample_count: workload.ascending_utf8_offsets.len(),
         memory_baseline: mem_base,

@@ -138,17 +138,17 @@ fn bench_ast_spans(c: &mut Criterion) {
         let base_idx = baseline::Utf8ToUtf16::new(&f.source);
         let ef_idx = elias_fano::Utf8ToUtf16::new(&f.source);
         group.throughput(Throughput::Elements(
-            (wl.ast_spans.len() + wl.comment_spans.len()) as u64,
+            (wl.ast_offsets.len() / 2 + wl.comment_spans.len()) as u64,
         ));
 
         group.bench_function(BenchmarkId::new("main_vec", &f.id), |b| {
             b.iter(|| {
                 let mut acc = 0u64;
                 if let Some(mut conv) = base_idx.converter() {
-                    for &sp in &wl.ast_spans {
-                        let mut s = sp;
-                        conv.convert_span(&mut s);
-                        acc = acc.wrapping_add(u64::from(s.start) ^ u64::from(s.end));
+                    for &off in &wl.ast_offsets {
+                        let mut v = off;
+                        conv.convert_offset(&mut v);
+                        acc = acc.wrapping_add(u64::from(v));
                     }
                     conv.reset();
                     for &sp in &wl.comment_spans {
@@ -165,10 +165,10 @@ fn bench_ast_spans(c: &mut Criterion) {
             b.iter(|| {
                 let mut acc = 0u64;
                 if let Some(mut conv) = ef_idx.converter() {
-                    for &sp in &wl.ast_spans {
-                        let mut s = sp;
-                        conv.convert_span(&mut s);
-                        acc = acc.wrapping_add(u64::from(s.start) ^ u64::from(s.end));
+                    for &off in &wl.ast_offsets {
+                        let mut v = off;
+                        conv.convert_offset(&mut v);
+                        acc = acc.wrapping_add(u64::from(v));
                     }
                     conv.reset();
                     for &sp in &wl.comment_spans {

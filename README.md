@@ -40,35 +40,35 @@ cog.outl(readme_tables.executive_summary_table())
 ]]]-->
 | Platform & Build | Build (36) | AscLookup (33) | AST Convert (33) | RandConv (33) | RandStateless (33) | RevRand (33) | E2E Parse+Conv (36) |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| **ARM64 Default** (`aarch64-apple-darwin`) | **0.857×** | 1.298× | **0.780×** | **0.765×** | 1.403× | 3.350× | **0.962×** |
-| **x86-64 Default** (`x86_64-unknown-linux-gnu`, SSE2) | 1.060× | 1.408× | **0.889×** | **0.822×** | 1.543× | 3.478× | 1.011× |
+| **ARM64 Default** (`aarch64-apple-darwin`) | **0.835×** | 1.288× | **0.944×** | **0.744×** | 1.363× | 3.283× | **0.985×** |
+| **x86-64 Default** (`x86_64-unknown-linux-gnu`, SSE2) | 1.239× | 1.411× | **0.912×** | **0.820×** | 1.569× | 3.599× | 1.009× |
 <!--[[[end]]]-->
 
-_(Geometric means of `elias_fano / main`; `< 1.00×` = Elias-Fano is faster. Both implementations use verbatim `oxc` `Utf8ToUtf16Converter` hot paths.)_ Note that while the tight `AscLookup` microbenchmark favors `main`'s linear scan on small/medium L1/L2-resident tables, full `AST Convert` is `0.780×–0.889×` faster overall because Elias-Fano's smaller cache footprint and fast dense-file stepping outweigh per-lookup overhead.
+_(Geometric means of `elias_fano / main`; `< 1.00×` = Elias-Fano is faster. Both implementations use verbatim `oxc` `Utf8ToUtf16Converter` hot paths.)_ Note that while the tight `AscLookup` microbenchmark favors `main`'s linear scan on small/medium L1/L2-resident tables, full ascending `AST Convert` is `0.912×–0.944×` faster overall (`0.985×` ARM64 / `1.009×` x86-64 SSE2 E2E) because Elias-Fano's smaller cache footprint and fast dense-file stepping outweigh per-lookup overhead.
 
 Key highlights from the 36-fixture evaluation on `dev/elias-fano` (`8ebcf3752b7f`):
 
-- **Real-world non-ASCII in both strings and TypeScript comments**: Across all 14 real-world JS/TS fixtures — including locale tables (`moment`, `@faker-js/faker`, `@formatjs/intl-displaynames` with 4-byte Adlam surrogate pairs), encoding tables (`iconv-lite`), and Japanese-commented TypeScript (`niconicomments-BaseComment.ts`, `otak-lsp-extension.ts`) — Elias-Fano cuts live heap by **80.5%–95.3%** and speeds up AST span conversion on both `otak-lsp-extension.ts` (`0.62×` ARM64 / `0.85×` SSE2) and `intl-displaynames-ff-Adlm-BF.js` (`0.58×` ARM64 / `0.67×` SSE2), while keeping `niconicomments-BaseComment.ts` at `0.92×` ARM64 / `1.12×` SSE2 (`0.98×` E2E on both).
+- **Real-world non-ASCII in both strings and TypeScript comments**: Across all 14 real-world JS/TS fixtures — including locale tables (`moment`, `@faker-js/faker`, `@formatjs/intl-displaynames` with 4-byte Adlam surrogate pairs), encoding tables (`iconv-lite`), and Japanese-commented TypeScript (`niconicomments-BaseComment.ts`, `otak-lsp-extension.ts`) — Elias-Fano cuts live heap by **80.5%–95.3%** and speeds up AST span conversion on both `otak-lsp-extension.ts` (`0.88×` ARM64 / `0.88×` SSE2) and `intl-displaynames-ff-Adlm-BF.js` (`0.79×` ARM64 / `0.69×` SSE2), while keeping `niconicomments-BaseComment.ts` at `0.99×` on both architectures.
 
-- **Random converter lookups (`RandConv`) are 18%–24% faster overall**: `0.765×` on ARM64 and `0.822×` on x86-64 SSE2. Adding the `seek_range` leading-ASCII fast path (`cursor_after_first()`) keeps single-non-ASCII files fast (`oxc/checker.ts` `2.6 ns` ARM64 / `2.2 ns` SSE2, `oxc/pdf.mjs` `0.8 ns` ARM64 / `0.9 ns` SSE2) while dense files run up to 6×–10× faster (`latin-dense-large-2mb` `0.17×` ARM64 / `0.10×` SSE2).
+- **Random converter lookups (`RandConv`) are 18%–26% faster overall**: `0.744×` on ARM64 and `0.820×` on x86-64 SSE2. Adding the `seek_range` leading-ASCII fast path (`cursor_after_first()`) keeps single-non-ASCII files fast (`oxc/checker.ts` `2.8 ns` ARM64 / `2.7 ns` SSE2, `oxc/pdf.mjs` `0.9 ns` ARM64 / `0.9 ns` SSE2) while dense files run up to 4×–10× faster (`latin-dense-large-2mb` `0.24×` ARM64 / `0.10×` SSE2).
 
-- **Reverse lookups (`RevRand`) drop 10%–14% overall and 10×+ on trailing-ASCII files**: `3.350×` on ARM64 and `3.478×` on x86-64 SSE2. Adding the `utf8_offset` trailing-ASCII fast path keeps `clustered-head-500kb.js` at **`3.4 ns`** (`0.22×` on ARM64) and **`3.2 ns`** (`0.22×` on x86-64 SSE2), and `single-char-early-500kb.js` at `2.2 ns` (ARM64) / `2.1 ns` (SSE2).
+- **Reverse lookups (`RevRand`) drop 10%–14% vs. prior `dev/elias-fano` and 10×+ on trailing-ASCII files**: to `3.283×` vs. `main` on ARM64 and `3.599×` vs. `main` on x86-64 SSE2. Adding the `utf8_offset` trailing-ASCII fast path keeps `clustered-head-500kb.js` at **`3.1 ns`** (`0.20×` on ARM64) and **`3.3 ns`** (`0.19×` on x86-64 SSE2), and `single-char-early-500kb.js` at `1.9 ns` (ARM64) / `2.0 ns` (SSE2).
 
-- **`advance_to` `trailing_zeros` fast path**: Avoiding `select_zero_after` when `local_cursor.word` already sits at or past the target bucket brings `AscLookup` to `1.298×` on ARM64 and `1.408×` on x86-64 SSE2, adding only 5 lines with no extra `count_ones()` or loop duplication.
+- **`advance_to` `trailing_zeros` fast path**: Avoiding `select_zero_after` when `local_cursor.word` already sits at or past the target bucket brings `AscLookup` to `1.288×` on ARM64 and `1.411×` on x86-64 SSE2, adding only 5 lines with no extra `count_ones()` or loop duplication.
 
-- **Large sparse-file build regression resolved (`BLOCK_SIZE = 512 → 128`)**: Build time averages **`0.857×`** on ARM64 (\~14% faster than `main`) and **`1.060×`** on x86-64 SSE2, with pure-ASCII files **2.2×–2.6× faster on ARM64** (`0.38×–0.46×`) and large sparse files near parity (`0.92×–0.99×` ARM64, `1.16×–1.20×` SSE2).
+- **Large sparse-file build regression resolved (`BLOCK_SIZE = 512 → 128`)**: Build time averages **`0.835×`** on ARM64 (\~16% faster than `main`) and **`1.239×`** on x86-64 SSE2, with pure-ASCII files **2.3×–2.8× faster on ARM64** (`0.36×–0.43×`) and large sparse files faster on ARM64 (`0.84×–0.99×` ARM64; `1.64×–1.67×` on the reference x86-64 SSE2 VM).
 
 Remaining trade-offs:
 
-1. **Reverse lookup (`utf8_offset` / `convert_offset_back`) is 1.70×–9.67× slower** on non-ASCII files outside leading/trailing ASCII regions (excluding `pdf.mjs`, `clustered-head-500kb.js`, and `clustered-tail-500kb.js`, which are `0.22×–0.96×`) because `partition_point_by_index` scans up to `SKIP_QUANTUM = 256` elements after jumping via `forward_pointers`. In practice, `convert_offset_back` is only invoked per autofix in `oxlint` JS plugins (not per AST node), so ~90 ns per lookup should be negligible.
+1. **Reverse lookup (`utf8_offset` / `convert_offset_back`) is 1.41×–10.16× slower** on non-ASCII files outside leading/trailing ASCII regions (excluding `pdf.mjs`, `clustered-head-500kb.js`, and `clustered-tail-500kb.js`, which are `0.19×–0.96×`) because `partition_point_by_index` scans up to `SKIP_QUANTUM = 256` elements after jumping via `forward_pointers`. In practice, `convert_offset_back` is only invoked per reported diagnostic, autofix, and suggestion in `oxlint` JS plugins (never per AST node or token), so ~90 ns per lookup is negligible.
 
-2. **L2-resident mixed/CJK files (50–444 KB) with short non-ASCII runs show AST conversion slowdowns on generic x86-64** (`faker-ja` `1.14×`, `faker-zh_CN` `1.35×`, `moment-locales` `1.38×`, `intl-displaynames-zh-Hant-HK` `1.79×`), while ARM64 is faster or at parity on most (`faker-ja` `0.88×`, `faker-zh_CN` `0.96×`, `moment-locales` `1.00×`, `intl-displaynames-zh-Hant-HK` `1.25×`).
+2. **L2-resident mixed/CJK locale files (50–444 KB) with short non-ASCII runs show ascending AST conversion slowdowns on both architectures**: on ARM64 (`moment-locales` `1.39×`, `faker-zh_CN` `1.76×`, `faker-ja` `1.78×`, `intl-displaynames-zh-Hant-HK` `2.66×`, adding ~11–46 µs per file) and x86-64 SSE2 (`moment-locales` `1.42×`, `faker-ja` `1.54×`, `faker-zh_CN` `1.62×`, `intl-displaynames-zh-Hant-HK` `2.57×`, adding ~8–52 µs per file), because short 1–4 char strings land inside `main`'s 8-element L1/L2 linear-scan window.
 
 3. **Stack footprint increases** from `32 B` to `104 B` for `Utf8ToUtf16` (and `32 B` to `48 B` for `Utf8ToUtf16Converter`), while pure-ASCII heap allocation drops from `128 B` to `0 B`.
 
 ## Existing `oxc` Benchmarks
 
-In `tasks/benchmark/benches/parser.rs`, both `bench_estree` and `bench_estree_tokens` (the relevant benchmarks for `Utf8ToUtf16`) run exclusively on `checker.ts`. Moreover, since five of seven files in `TestFiles::complicated()` have 0-2 non-ASCII characters (and never even allocate a single skip or forward pointer entry), the existing `oxc` benchmarks will not effective measure non-ASCII indexing.
+In `tasks/benchmark/benches/parser.rs`, both `bench_estree` and `bench_estree_tokens` (the relevant benchmarks for `Utf8ToUtf16`) run exclusively on `checker.ts`. Moreover, since five of seven files in `TestFiles::complicated()` have 0-2 non-ASCII characters (and never populate a second `SKIP_QUANTUM` stride beyond index 0), the existing `oxc` benchmarks will not effectively measure non-ASCII indexing.
 
 <!--[[[cog
 cog.outl(readme_tables.oxc_complicated_table())
@@ -90,9 +90,9 @@ cog.outl(readme_tables.oxc_complicated_table())
 
 | File | Change | Role |
 | ----- | ----- | ----- |
-| `crates/oxc_data_structures/src/bit_vec.rs` | \~375 lines | Fixed-size `Box<[u64]>` bit array, Vigna 2008 `select_in_word` (2 KiB LUT), `select_from`, `get_negated_unary_bits`, unit tests for both `select_in_word` and `select_in_word_generic`. |
-| `crates/oxc_data_structures/src/elias_fano.rs` | \~790 lines | Quasi-succinct Elias-Fano sequence (`SKIP_QUANTUM = 256`), `skip_pointers`, `forward_pointers`, `Cursor`, `cursor_after_first`, `advance_to` (with `trailing_zeros` fast path), `rank`, `select`, `partition_point_by_index`, `pub(crate) EliasFanoBuilder` with `assert_eq!` length check and debug monotonicity/bounds assertions. |
-| `crates/oxc_data_structures/src/non_ascii_index.rs` | \~690 lines | Two-pass UTF-8/UTF-16 delta index (`BLOCK_SIZE = 128`, simplified single-pass `count_deltas`), SWAR `push_deltas`, `utf16_offset`, `utf8_offset` (with trailing-ASCII fast path), `RangeState`, `seek_range` (with leading-ASCII `cursor_after_first()` fast path) / `seek_range_forward`. |
+| `crates/oxc_data_structures/src/bit_vec.rs` | \~363 lines | Fixed-size `Box<[u64]>` bit array, Vigna 2008 `select_in_word` (2 KiB LUT), `select_from`, `get_negated_unary_bits`, unit tests for both `select_in_word` and `select_in_word_generic`. |
+| `crates/oxc_data_structures/src/elias_fano.rs` | \~765 lines | Quasi-succinct Elias-Fano sequence (`SKIP_QUANTUM = 256`), `skip_pointers`, `forward_pointers`, `Cursor`, `cursor_after_first`, `advance_to` (with `trailing_zeros` fast path), `rank`, `select`, `partition_point_by_index`, `pub(crate) EliasFanoBuilder` with `assert_eq!` length check and debug monotonicity/bounds assertions. |
+| `crates/oxc_data_structures/src/non_ascii_index.rs` | \~680 lines | Two-pass UTF-8/UTF-16 delta index (`BLOCK_SIZE = 128`, simplified single-pass `count_deltas`), SWAR `push_deltas`, `utf16_offset`, `utf8_offset` (with trailing-ASCII fast path), `RangeState`, `seek_range` (with leading-ASCII `cursor_after_first()` fast path) / `seek_range_forward`. |
 | `crates/oxc_data_structures/src/lib.rs`, `Cargo.toml`, `README.md` | +15 lines | Feature flag `non_ascii_index` and module exports. |
 | `crates/oxc_ast_visit/Cargo.toml` | +1 line | Enables `oxc_data_structures/non_ascii_index`. |
 | `crates/oxc_ast_visit/src/utf8_to_utf16/mod.rs` | +45 / -103 lines | Replaces `Vec<Translation>` + offsets with `NonAsciiIndex`. |
@@ -109,7 +109,7 @@ Although `crates/oxc_ast_visit/src/utf8_to_utf16` is the only direct consumer of
 
 - **ESTree token serialization** (`crates/oxc_estree_tokens/src/json/mod.rs`, `raw_transfer/mod.rs`): Uses `Utf8ToUtf16Converter` during token emission.
 
-- **Oxlint JS plugins** (`crates/oxc_linter/src/lib.rs`, `external_linter.rs`, `apps/oxlint/src/js_plugins/parse.rs`, `fix.rs`): Uses forward conversion when sending ASTs to JS plugins and **reverse conversion (`convert_offset_back` / `convert_span_back`)** when translating JS plugin autofix spans back to UTF-8.
+- **Oxlint JS plugins** (`crates/oxc_linter/src/lib.rs`, `external_linter.rs`, `apps/oxlint/src/js_plugins/parse.rs`, `fix.rs`): Uses forward conversion when sending ASTs to JS plugins and **reverse conversion (`convert_offset_back` / `convert_span_back`)** when translating JS plugin diagnostic, autofix, and suggestion spans back to UTF-8.
 
 - **ESTree conformance & benchmarks** (`tasks/coverage/src/tools.rs`, `tasks/benchmark/benches/parser.rs`).
 
@@ -133,7 +133,7 @@ The implementation is panic-safe on edge cases and passes all 31 unit tests plus
 
 1. **Reverse lookup (`utf8_offset`) inside `SKIP_QUANTUM = 256` (`elias_fano.rs`)**: `partition_point_by_index` binary-searches `forward_pointers` (stride 256), skips whole words via `count_ones()` + `leading_zeros()`, then linearly scans the final word. Reducing `forward_pointers` stride (e.g., 64) would cut worst-case mid-file reverse lookup latency at modest memory cost if `convert_offset_back` ever becomes hot. _(Note: prototyping a binary search inside the final 64-bit word regressed real-world `RevRand` by \~10% due to unpredictable branches and repeated `select_in_word` calls, so the linear final-word scan is faster.)_
 
-2. **Pointer width in `EliasFano` (`Box<[usize]>` vs. `Box<[u32]>`)**: `forward_pointers` and `skip_pointers` store `usize` (8 bytes on 64-bit). Because `oxc_parser` bounds source length well below `u32::MAX`, bit positions in `upper_bits` fit in `u32` for files up to \~1 GiB, which would halve pointer table overhead.
+2. **Pointer width in `EliasFano` (`Box<[usize]>` vs. `Box<[u32]>`)**: `forward_pointers` and `skip_pointers` store `usize` (8 bytes on 64-bit). Because `oxc_parser` bounds source length well below `u32::MAX`, bit positions in `upper_bits` fit in `u32` for files up to \~1 GiB, which would halve pointer table overhead. Because `EliasFano` is currently a general-purpose `pub struct` accepting arbitrary `&[u32]` slices (with duplicates), switching to `Box<[u32]>` would require asserting `len + max_upper < u32::MAX as usize` in `EliasFanoBuilder::new`.
 
 3. **Small-file allocation count**: On small non-ASCII files (1–10 non-ASCII characters), `NonAsciiIndex::build` performs **5–7 separate heap allocations** (`non_ascii_blocks`, `lower_bits`, `upper_bits`, `forward_pointers`, `skip_pointers`) vs. baseline's **1 allocation**. A small inline stack buffer for `non_ascii_blocks` (or packing `EliasFano`'s slices into a single allocation) would eliminate those allocations.
 
@@ -162,7 +162,7 @@ The implementation is panic-safe on edge cases and passes all 31 unit tests plus
 
 ## Block Size Optimization (`512 → 256 → 128`) & Cross-Platform Impact
 
-To isolate the impact of `BLOCK_SIZE` and simplified `count_deltas` on build latency, a controlled single-binary sweep (`512`, `256`, `128`, and `64` back-to-back in the same process on the initial 30-fixture corpus) was ran on default x86-64 SSE2, alongside full `bench-report` runs at `512`, `256`, and `128` (simplified) on ARM64. All ratios are `elias_fano / main` (`< 1.00×` = faster than `main`).
+To isolate the impact of `BLOCK_SIZE` and simplified `count_deltas` on build latency, a controlled single-binary sweep (`512`, `256`, `128`, and `64` back-to-back in the same process on the initial 30-fixture corpus) was run on default x86-64 SSE2, alongside full `bench-report` runs at `512`, `256`, and `128` (simplified) on ARM64. All ratios are `elias_fano / main` (`< 1.00×` = faster than `main`).
 
 ### Build Time Geometric Means by Category
 
@@ -180,7 +180,7 @@ Why **`BLOCK_SIZE = 128` + simplified `count_deltas`** was chosen:
 
 - **`256` still regresses on large sparse files** (`1.52×–1.87×` on `latin-sparse-large-2mb.js`) because one non-ASCII character per \~600 bytes still marks \~43% of 256-byte blocks as non-ASCII.
 
-- **`128` eliminates the sparse regression** across default x86-64 (`1.00×–1.20×`) and ARM64 (`0.78×–0.99×`), achieves the best overall build geometric mean on ARM64 (`0.798×–0.857×`), and ties `256` overall on SSE2 (`1.044×` vs. `1.043×`) while cutting the worst-case sparse slowdown in half.
+- **`128` eliminates the sparse regression** across default x86-64 (`1.00×–1.20×`) and ARM64 (`0.78×–0.99×`), achieves the best overall build geometric mean on ARM64 (`0.798×–0.835×`), and ties `256` overall on SSE2 (`1.044×` vs. `1.043×`) while cutting the worst-case sparse slowdown in half.
 
 - **`64` regresses overall build time** (`1.104×` SSE2) because 4× more loop iterations and `non_ascii_blocks` pushes slow down dense and ASCII-heavy files for marginal extra sparse gain.
 
@@ -248,42 +248,42 @@ cog.outl(readme_tables.compact_perf_table("aarch64-apple-darwin"))
 ]]]-->
 | Fixture | Build `main`/`EF` (µs, Ratio) | AST Convert `main`/`EF` (µs, Ratio) | RandConv `main`/`EF` (ns, Ratio) | RevRand `main`/`EF` (ns, Ratio) | E2E Ratio |
 | ----- | ----- | ----- | ----- | ----- | ----- |
-| `oxc/checker.ts` | 89.4 / 36.8 (**0.41×**) | 279.6 / 281.7 (1.01×) | 1.9 / 2.6 (1.42×) | 1.2 / 2.2 (1.79×) | 1.00× |
-| `oxc/App.tsx` | 13.0 / 5.5 (**0.43×**) | 49.3 / 49.7 (1.01×) | 1.9 / 2.9 (1.49×) | 1.3 / 2.3 (1.76×) | 1.01× |
-| `oxc/RadixUIAdoptionSection.jsx` | 0.1 / 0.2 (1.96×) | 0.4 / 0.5 (1.07×) | 1.8 / 2.5 (1.37×) | 1.3 / 2.0 (1.57×) | 1.07× |
-| `oxc/pdf.mjs` | 17.8 / 7.6 (**0.43×**) | 97.1 / 97.3 (1.00×) | 1.0 / 0.8 (**0.80×**) | 1.9 / 1.5 (**0.76×**) | 1.04× |
-| `oxc/antd.js` | 219.4 / 103.5 (**0.47×**) | 624.9 / 625.9 (1.00×) | 35.1 / 35.5 (1.01×) | 12.8 / 48.5 (3.79×) | 1.00× |
-| `oxc/binder.ts` | 6.1 / 2.6 (**0.43×**) | 0.0 / 0.0 (—) | — | — | 0.97× |
-| `oxc/kitchen-sink.tsx` | 28.9 / 16.2 (**0.56×**) | 154.6 / 162.3 (1.05×) | 33.6 / 32.0 (0.95×) | 9.2 / 62.0 (6.77×) | 1.00× |
-| `real/moment-locales.js` | 195.1 / 191.8 (0.98×) | 606.9 / 605.8 (1.00×) | 63.6 / 43.2 (**0.68×**) | 19.1 / 93.4 (4.88×) | 1.00× |
-| `real/faker-en.js` | 12.1 / 7.1 (**0.59×**) | 28.6 / 29.5 (1.03×) | 27.4 / 26.2 (0.96×) | 8.0 / 34.7 (4.35×) | 1.01× |
-| `real/faker-fr.js` | 37.6 / 23.8 (**0.63×**) | 28.3 / 20.1 (**0.71×**) | 41.8 / 39.3 (0.94×) | 13.5 / 75.3 (5.56×) | 0.92× |
-| `real/faker-cs_CZ.js` | 166.6 / 91.7 (**0.55×**) | 8.0 / 4.4 (**0.55×**) | 53.1 / 36.0 (**0.68×**) | 18.0 / 92.3 (5.13×) | **0.71×** |
-| `real/faker-zh_CN.js` | 56.3 / 50.9 (0.91×) | 203.9 / 195.6 (0.96×) | 48.8 / 35.6 (**0.73×**) | 17.8 / 91.0 (5.12×) | 1.00× |
-| `real/faker-ja.js` | 42.1 / 40.9 (0.97×) | 102.0 / 90.1 (**0.88×**) | 48.5 / 35.1 (**0.72×**) | 16.9 / 86.4 (5.12×) | 0.94× |
-| `real/faker-ru.js` | 68.2 / 84.7 (1.24×) | 120.8 / 78.1 (**0.65×**) | 71.8 / 33.5 (**0.47×**) | 20.5 / 91.4 (4.45×) | 0.92× |
-| `real/faker-th.js` | 57.0 / 75.3 (1.32×) | 14.0 / 7.5 (**0.53×**) | 59.4 / 33.0 (**0.56×**) | 19.4 / 65.8 (3.39×) | 1.12× |
-| `real/iconv-lite-sbcs-data-generated.js` | 21.9 / 33.2 (1.52×) | 26.8 / 12.2 (**0.45×**) | 48.3 / 34.5 (**0.71×**) | 17.0 / 75.2 (4.42×) | 0.94× |
-| `real/intl-displaynames-th.js` | 90.4 / 106.7 (1.18×) | 232.3 / 182.3 (**0.78×**) | 61.2 / 33.2 (**0.54×**) | 19.4 / 93.8 (4.84×) | 0.95× |
-| `real/intl-displaynames-ff-Adlm-BF.js` | 81.3 / 85.0 (1.04×) | 201.3 / 117.7 (**0.58×**) | 55.3 / 33.9 (**0.61×**) | 19.4 / 91.0 (4.70×) | **0.80×** |
-| `real/intl-displaynames-zh-Hant-HK.js` | 64.4 / 50.2 (**0.78×**) | 151.0 / 189.2 (1.25×) | 48.3 / 30.2 (**0.63×**) | 16.9 / 89.2 (5.29×) | 1.09× |
-| `real/niconicomments-BaseComment.ts` | 2.1 / 2.4 (1.12×) | 4.0 / 3.7 (0.92×) | 32.8 / 24.7 (**0.76×**) | 9.8 / 32.1 (3.27×) | 0.98× |
-| `real/otak-lsp-extension.ts` | 9.8 / 12.8 (1.31×) | 33.6 / 20.8 (**0.62×**) | 43.2 / 37.9 (**0.88×**) | 13.6 / 62.1 (4.58×) | 1.00× |
-| `synth/ascii-small-4kb.js` | 0.2 / 0.1 (**0.37×**) | 0.0 / 0.0 (—) | — | — | 0.99× |
-| `synth/ascii-large-2mb.js` | 68.6 / 26.4 (**0.38×**) | 0.0 / 0.0 (—) | — | — | 1.01× |
-| `synth/latin-sparse-small-4kb.js` | 0.2 / 0.4 (1.74×) | 1.1 / 1.3 (1.12×) | 10.3 / 20.7 (2.02×) | 3.5 / 24.2 (6.85×) | 1.05× |
-| `synth/latin-sparse-large-2mb.js` | 108.8 / 107.3 (0.99×) | 665.5 / 617.3 (0.93×) | 45.0 / 35.9 (**0.80×**) | 13.7 / 84.5 (6.18×) | 0.98× |
-| `synth/latin-dense-small-4kb.js` | 3.1 / 5.1 (1.64×) | 3.6 / 2.2 (**0.63×**) | 40.9 / 29.6 (**0.73×**) | 12.1 / 67.3 (5.56×) | 1.08× |
-| `synth/latin-dense-large-2mb.js` | 2,424.4 / 2,240.0 (0.92×) | 3,356.0 / 1,087.8 (**0.32×**) | 226.0 / 38.3 (**0.17×**) | 42.7 / 132.7 (3.11×) | **0.68×** |
-| `synth/cjk-sparse-small-4kb.js` | 0.2 / 0.3 (1.62×) | 1.0 / 1.2 (1.23×) | 8.2 / 21.1 (2.57×) | 2.7 / 24.6 (9.23×) | 1.03× |
-| `synth/cjk-sparse-large-2mb.js` | 90.9 / 83.7 (0.92×) | 561.3 / 553.1 (0.99×) | 43.5 / 28.8 (**0.66×**) | 13.7 / 78.1 (5.70×) | 1.00× |
-| `synth/cjk-dense-small-4kb.js` | 3.0 / 4.5 (1.51×) | 2.4 / 1.2 (**0.51×**) | 39.7 / 20.4 (**0.51×**) | 12.1 / 44.5 (3.69×) | 1.07× |
-| `synth/cjk-dense-large-2mb.js` | 2,049.6 / 2,214.6 (1.08×) | 2,345.9 / 674.7 (**0.29×**) | 145.1 / 37.8 (**0.26×**) | 43.2 / 86.1 (1.99×) | **0.66×** |
-| `synth/emoji-sparse-100kb.js` | 5.1 / 3.9 (**0.78×**) | 23.0 / 25.1 (1.09×) | 28.2 / 35.7 (1.26×) | 6.6 / 55.4 (8.34×) | 1.06× |
-| `synth/emoji-dense-100kb.js` | 61.3 / 77.0 (1.26×) | 102.3 / 54.0 (**0.53×**) | 67.0 / 38.8 (**0.58×**) | 19.7 / 103.1 (5.24×) | **0.87×** |
-| `synth/clustered-tail-500kb.js` | 31.2 / 31.6 (1.01×) | 35.3 / 34.1 (0.97×) | 2.8 / 1.9 (**0.67×**) | 15.7 / 3.6 (**0.23×**) | 0.94× |
-| `synth/clustered-head-500kb.js` | 31.1 / 30.3 (0.97×) | 32.3 / 21.3 (**0.66×**) | 2.7 / 1.5 (**0.53×**) | 15.2 / 3.4 (**0.22×**) | 0.97× |
-| `synth/single-char-early-500kb.js` | 15.8 / 6.8 (**0.43×**) | 102.3 / 102.5 (1.00×) | 0.6 / 0.6 (1.01×) | 1.2 / 2.2 (1.80×) | 1.00× |
+| `oxc/checker.ts` | 93.6 / 40.0 (**0.43×**) | 345.8 / 348.3 (1.01×) | 1.9 / 2.8 (1.45×) | 1.3 / 2.1 (1.67×) | 1.06× |
+| `oxc/App.tsx` | 13.7 / 5.7 (**0.42×**) | 60.1 / 60.1 (1.00×) | 2.0 / 2.7 (1.34×) | 1.3 / 2.5 (1.99×) | 1.03× |
+| `oxc/RadixUIAdoptionSection.jsx` | 0.1 / 0.2 (1.85×) | 0.5 / 0.4 (0.94×) | 1.9 / 2.4 (1.26×) | 1.4 / 1.9 (1.41×) | 1.02× |
+| `oxc/pdf.mjs` | 18.2 / 7.8 (**0.43×**) | 118.8 / 118.8 (1.00×) | 1.1 / 0.9 (**0.80×**) | 2.1 / 1.5 (**0.73×**) | 1.04× |
+| `oxc/antd.js` | 223.8 / 117.2 (**0.52×**) | 703.6 / 705.9 (1.00×) | 35.9 / 31.6 (**0.88×**) | 12.3 / 47.1 (3.84×) | 0.95× |
+| `oxc/binder.ts` | 6.1 / 2.7 (**0.44×**) | 0.0 / 0.0 (—) | — | — | 1.00× |
+| `oxc/kitchen-sink.tsx` | 30.2 / 16.1 (**0.53×**) | 171.8 / 188.9 (1.10×) | 33.8 / 32.7 (0.97×) | 9.2 / 59.8 (6.52×) | 1.03× |
+| `real/moment-locales.js` | 198.8 / 177.0 (**0.89×**) | 112.6 / 156.3 (1.39×) | 63.7 / 38.7 (**0.61×**) | 19.4 / 93.7 (4.83×) | 1.02× |
+| `real/faker-en.js` | 11.9 / 7.2 (**0.60×**) | 22.9 / 23.5 (1.03×) | 27.5 / 28.1 (1.02×) | 8.0 / 34.5 (4.32×) | 0.99× |
+| `real/faker-fr.js` | 38.1 / 19.2 (**0.50×**) | 5.4 / 5.9 (1.09×) | 42.1 / 32.3 (**0.77×**) | 13.7 / 75.4 (5.49×) | **0.85×** |
+| `real/faker-cs_CZ.js` | 165.8 / 92.6 (**0.56×**) | 1.2 / 1.2 (1.00×) | 50.8 / 36.5 (**0.72×**) | 17.1 / 90.7 (5.29×) | **0.69×** |
+| `real/faker-zh_CN.js` | 53.8 / 49.3 (0.92×) | 27.9 / 49.2 (1.76×) | 49.1 / 35.8 (**0.73×**) | 17.1 / 90.5 (5.30×) | 1.10× |
+| `real/faker-ja.js` | 42.2 / 40.0 (0.95×) | 14.0 / 25.0 (1.78×) | 48.6 / 35.9 (**0.74×**) | 17.1 / 87.2 (5.11×) | 1.07× |
+| `real/faker-ru.js` | 67.9 / 78.2 (1.15×) | 33.1 / 30.3 (0.91×) | 72.1 / 32.2 (**0.45×**) | 20.3 / 91.2 (4.49×) | 0.99× |
+| `real/faker-th.js` | 54.0 / 74.9 (1.39×) | 2.0 / 2.7 (1.33×) | 60.4 / 28.6 (**0.47×**) | 19.5 / 60.2 (3.09×) | 1.27× |
+| `real/iconv-lite-sbcs-data-generated.js` | 21.0 / 29.4 (1.40×) | 4.9 / 3.5 (**0.72×**) | 48.6 / 35.1 (**0.72×**) | 17.1 / 76.1 (4.46×) | 1.13× |
+| `real/intl-displaynames-th.js` | 91.6 / 102.8 (1.12×) | 68.2 / 75.6 (1.11×) | 61.6 / 36.9 (**0.60×**) | 19.5 / 94.5 (4.83×) | 1.09× |
+| `real/intl-displaynames-ff-Adlm-BF.js` | 84.7 / 87.2 (1.03×) | 64.0 / 50.7 (**0.79×**) | 56.3 / 31.0 (**0.55×**) | 19.3 / 91.0 (4.71×) | 0.98× |
+| `real/intl-displaynames-zh-Hant-HK.js` | 64.5 / 52.0 (**0.81×**) | 27.8 / 74.0 (2.66×) | 48.6 / 31.8 (**0.65×**) | 17.1 / 90.4 (5.27×) | 1.16× |
+| `real/niconicomments-BaseComment.ts` | 2.1 / 2.4 (1.13×) | 4.0 / 3.9 (0.99×) | 33.3 / 24.4 (**0.73×**) | 9.3 / 31.1 (3.35×) | 1.03× |
+| `real/otak-lsp-extension.ts` | 10.1 / 13.0 (1.28×) | 12.2 / 10.7 (**0.88×**) | 43.3 / 36.2 (**0.84×**) | 15.5 / 64.6 (4.17×) | 0.99× |
+| `synth/ascii-small-4kb.js` | 0.2 / 0.1 (**0.36×**) | 0.0 / 0.0 (—) | — | — | 0.95× |
+| `synth/ascii-large-2mb.js` | 65.2 / 27.6 (**0.42×**) | 0.0 / 0.0 (—) | — | — | 0.99× |
+| `synth/latin-sparse-small-4kb.js` | 0.3 / 0.5 (1.76×) | 0.9 / 0.9 (1.04×) | 10.6 / 18.4 (1.74×) | 3.6 / 25.2 (6.98×) | 1.04× |
+| `synth/latin-sparse-large-2mb.js` | 114.6 / 112.9 (0.99×) | 422.6 / 424.7 (1.01×) | 46.1 / 35.2 (**0.76×**) | 14.7 / 89.2 (6.05×) | 0.98× |
+| `synth/latin-dense-small-4kb.js` | 3.1 / 4.2 (1.34×) | 3.3 / 2.3 (**0.70×**) | 41.8 / 26.7 (**0.64×**) | 12.4 / 70.0 (5.64×) | 0.99× |
+| `synth/latin-dense-large-2mb.js` | 2,139.1 / 1,846.8 (**0.86×**) | 3,362.1 / 1,173.7 (**0.35×**) | 154.0 / 37.0 (**0.24×**) | 43.7 / 133.8 (3.06×) | **0.63×** |
+| `synth/cjk-sparse-small-4kb.js` | 0.2 / 0.4 (1.67×) | 0.9 / 0.9 (1.06×) | 9.4 / 18.3 (1.96×) | 2.7 / 24.8 (9.20×) | 1.06× |
+| `synth/cjk-sparse-large-2mb.js` | 102.9 / 86.9 (**0.84×**) | 404.0 / 423.6 (1.05×) | 43.2 / 31.9 (**0.74×**) | 13.8 / 79.2 (5.75×) | 1.03× |
+| `synth/cjk-dense-small-4kb.js` | 3.2 / 4.5 (1.42×) | 2.1 / 1.2 (**0.57×**) | 39.1 / 22.1 (**0.56×**) | 12.3 / 37.8 (3.09×) | 1.07× |
+| `synth/cjk-dense-large-2mb.js` | 2,206.3 / 2,237.5 (1.01×) | 2,293.1 / 639.7 (**0.28×**) | 142.4 / 37.0 (**0.26×**) | 41.8 / 85.8 (2.05×) | **0.69×** |
+| `synth/emoji-sparse-100kb.js` | 5.3 / 3.9 (**0.74×**) | 20.4 / 21.4 (1.05×) | 27.8 / 32.4 (1.16×) | 6.7 / 56.3 (8.35×) | 0.99× |
+| `synth/emoji-dense-100kb.js` | 59.8 / 75.3 (1.26×) | 108.8 / 57.7 (**0.53×**) | 64.5 / 34.1 (**0.53×**) | 20.7 / 103.1 (4.98×) | **0.87×** |
+| `synth/clustered-tail-500kb.js` | 31.4 / 31.0 (0.99×) | 34.9 / 32.8 (0.94×) | 2.8 / 1.9 (**0.67×**) | 15.4 / 3.6 (**0.24×**) | 1.01× |
+| `synth/clustered-head-500kb.js` | 33.6 / 30.3 (0.90×) | 34.9 / 23.9 (**0.69×**) | 2.8 / 1.5 (**0.53×**) | 15.4 / 3.1 (**0.20×**) | 0.98× |
+| `synth/single-char-early-500kb.js` | 15.9 / 6.8 (**0.43×**) | 128.1 / 128.0 (1.00×) | 0.6 / 0.7 (1.00×) | 1.3 / 1.9 (1.54×) | 1.02× |
 <!--[[[end]]]-->
 
 ## Performance Results: Default x86-64 Target (`8ebcf3752b7f`)
@@ -297,42 +297,42 @@ cog.outl(readme_tables.detailed_perf_table("x86_64-unknown-linux-gnu"))
 ]]]-->
 | Fixture | Build `main` (µs) | Build `EF` (µs) | Build Ratio | AST Convert `main` (µs) | AST Convert `EF` (µs) | AST Ratio | E2E Parse+Conv `main` (ms) | E2E Parse+Conv `EF` (ms) | E2E Ratio |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| `oxc/checker.ts` | 78.4 | 78.0 | 0.99× | 268.7 | 267.2 | 0.99× | 10.45 | 11.88 | 1.14× |
-| `oxc/App.tsx` | 7.4 | 6.6 | **0.89×** | 48.2 | 48.7 | 1.01× | 1.93 | 2.07 | 1.07× |
-| `oxc/RadixUIAdoptionSection.jsx` | 0.1 | 0.2 | 1.97× | 0.4 | 0.5 | 1.06× | 0.01 | 0.01 | 1.14× |
-| `oxc/pdf.mjs` | 10.3 | 8.7 | **0.85×** | 87.2 | 99.8 | 1.14× | 3.88 | 3.70 | 0.95× |
-| `oxc/antd.js` | 201.4 | 205.6 | 1.02× | 596.9 | 593.5 | 0.99× | 18.75 | 18.99 | 1.01× |
-| `oxc/binder.ts` | 3.2 | 2.5 | **0.77×** | 0.0 | 0.0 | — | 0.41 | 0.41 | 1.01× |
-| `oxc/kitchen-sink.tsx` | 18.7 | 16.9 | 0.90× | 136.7 | 153.1 | 1.12× | 4.82 | 4.89 | 1.01× |
-| `real/moment-locales.js` | 213.4 | 254.5 | 1.19× | 522.2 | 720.6 | 1.38× | 1.94 | 2.15 | 1.11× |
-| `real/faker-en.js` | 9.2 | 7.6 | **0.82×** | 27.0 | 32.9 | 1.22× | 0.46 | 0.42 | 0.92× |
-| `real/faker-fr.js` | 39.2 | 19.8 | **0.51×** | 20.6 | 20.4 | 0.99× | 0.16 | 0.14 | 0.92× |
-| `real/faker-cs_CZ.js` | 182.1 | 123.0 | **0.68×** | 5.5 | 4.8 | **0.87×** | 0.26 | 0.21 | **0.80×** |
-| `real/faker-zh_CN.js` | 57.8 | 60.2 | 1.04× | 147.1 | 198.7 | 1.35× | 0.39 | 0.52 | 1.34× |
-| `real/faker-ja.js` | 47.1 | 48.4 | 1.03× | 86.7 | 98.8 | 1.14× | 0.22 | 0.24 | 1.11× |
-| `real/faker-ru.js` | 63.1 | 84.4 | 1.34× | 93.7 | 77.5 | **0.83×** | 0.24 | 0.26 | 1.05× |
-| `real/faker-th.js` | 54.9 | 74.3 | 1.35× | 10.2 | 7.7 | **0.76×** | 0.10 | 0.14 | 1.36× |
-| `real/iconv-lite-sbcs-data-generated.js` | 24.6 | 38.1 | 1.55× | 23.9 | 15.2 | **0.64×** | 0.07 | 0.07 | 0.98× |
-| `real/intl-displaynames-th.js` | 100.0 | 131.3 | 1.31× | 197.1 | 172.2 | **0.87×** | 0.40 | 0.45 | 1.13× |
-| `real/intl-displaynames-ff-Adlm-BF.js` | 93.0 | 107.4 | 1.15× | 166.0 | 110.5 | **0.67×** | 0.36 | 0.36 | 1.01× |
-| `real/intl-displaynames-zh-Hant-HK.js` | 79.3 | 66.0 | **0.83×** | 117.4 | 210.8 | 1.79× | 0.30 | 0.37 | 1.26× |
-| `real/niconicomments-BaseComment.ts` | 2.3 | 2.9 | 1.23× | 3.4 | 3.8 | 1.12× | 0.05 | 0.05 | 0.98× |
-| `real/otak-lsp-extension.ts` | 11.2 | 15.5 | 1.39× | 25.7 | 21.8 | **0.85×** | 0.13 | 0.15 | 1.12× |
-| `synth/ascii-small-4kb.js` | 0.1 | 0.1 | **0.63×** | 0.0 | 0.0 | — | 0.01 | 0.01 | 0.98× |
-| `synth/ascii-large-2mb.js` | 41.7 | 38.2 | 0.91× | 0.0 | 0.0 | — | 4.14 | 4.01 | 0.97× |
-| `synth/latin-sparse-small-4kb.js` | 0.3 | 0.4 | 1.45× | 1.0 | 1.3 | 1.25× | 0.01 | 0.01 | 1.07× |
-| `synth/latin-sparse-large-2mb.js` | 110.2 | 131.7 | 1.20× | 546.4 | 595.0 | 1.09× | 5.39 | 5.85 | 1.09× |
-| `synth/latin-dense-small-4kb.js` | 3.9 | 5.0 | 1.30× | 3.2 | 2.2 | **0.68×** | 0.01 | 0.01 | 1.04× |
-| `synth/latin-dense-large-2mb.js` | 1,950.2 | 2,339.2 | 1.20× | 3,936.5 | 943.9 | **0.24×** | 6.81 | 4.28 | **0.63×** |
-| `synth/cjk-sparse-small-4kb.js` | 0.2 | 0.3 | 1.45× | 0.9 | 1.2 | 1.34× | 0.01 | 0.01 | 1.10× |
-| `synth/cjk-sparse-large-2mb.js` | 90.7 | 105.5 | 1.16× | 459.1 | 505.8 | 1.10× | 5.04 | 5.11 | 1.01× |
-| `synth/cjk-dense-small-4kb.js` | 3.7 | 4.4 | 1.17× | 1.8 | 1.2 | **0.67×** | 0.01 | 0.01 | 1.13× |
-| `synth/cjk-dense-large-2mb.js` | 1,886.1 | 1,731.7 | 0.92× | 2,778.3 | 555.1 | **0.20×** | 5.16 | 2.96 | **0.57×** |
-| `synth/emoji-sparse-100kb.js` | 3.5 | 3.8 | 1.08× | 19.3 | 24.6 | 1.27× | 0.22 | 0.24 | 1.09× |
-| `synth/emoji-dense-100kb.js` | 81.3 | 102.6 | 1.26× | 93.0 | 44.2 | **0.47×** | 0.25 | 0.22 | **0.88×** |
-| `synth/clustered-tail-500kb.js` | 29.2 | 37.4 | 1.28× | 32.0 | 32.2 | 1.01× | 0.36 | 0.34 | 0.94× |
-| `synth/clustered-head-500kb.js` | 29.8 | 29.2 | 0.98× | 32.9 | 21.2 | **0.64×** | 0.34 | 0.30 | **0.89×** |
-| `synth/single-char-early-500kb.js` | 9.4 | 6.9 | **0.74×** | 95.8 | 96.0 | 1.00× | 1.47 | 1.57 | 1.06× |
+| `oxc/checker.ts` | 84.4 | 84.2 | 1.00× | 357.0 | 357.0 | 1.00× | 14.44 | 12.73 | **0.88×** |
+| `oxc/App.tsx` | 6.9 | 6.8 | 0.99× | 63.0 | 63.3 | 1.00× | 2.32 | 2.35 | 1.01× |
+| `oxc/RadixUIAdoptionSection.jsx` | 0.1 | 0.2 | 2.92× | 0.6 | 0.5 | **0.89×** | 0.01 | 0.01 | 1.05× |
+| `oxc/pdf.mjs` | 9.3 | 9.2 | 0.99× | 127.4 | 123.1 | 0.97× | 4.13 | 4.14 | 1.00× |
+| `oxc/antd.js` | 232.2 | 237.7 | 1.02× | 732.7 | 738.6 | 1.01× | 32.30 | 33.68 | 1.04× |
+| `oxc/binder.ts` | 3.2 | 3.0 | 0.95× | 0.0 | 0.0 | — | 0.52 | 0.52 | 1.00× |
+| `oxc/kitchen-sink.tsx` | 18.4 | 20.5 | 1.12× | 186.8 | 195.2 | 1.04× | 6.13 | 6.13 | 1.00× |
+| `real/moment-locales.js` | 265.2 | 269.9 | 1.02× | 125.3 | 177.7 | 1.42× | 1.71 | 1.80 | 1.05× |
+| `real/faker-en.js` | 8.0 | 9.1 | 1.14× | 25.7 | 26.4 | 1.03× | 0.54 | 0.52 | 0.96× |
+| `real/faker-fr.js` | 62.3 | 23.8 | **0.38×** | 5.7 | 6.3 | 1.11× | 0.17 | 0.13 | **0.76×** |
+| `real/faker-cs_CZ.js` | 262.9 | 135.6 | **0.52×** | 1.3 | 1.4 | 1.07× | 0.34 | 0.22 | **0.64×** |
+| `real/faker-zh_CN.js` | 75.8 | 72.1 | 0.95× | 29.9 | 48.3 | 1.62× | 0.33 | 0.37 | 1.13× |
+| `real/faker-ja.js` | 55.5 | 60.6 | 1.09× | 15.5 | 23.9 | 1.54× | 0.20 | 0.21 | 1.08× |
+| `real/faker-ru.js` | 91.0 | 102.4 | 1.13× | 33.8 | 29.6 | **0.88×** | 0.21 | 0.22 | 1.06× |
+| `real/faker-th.js` | 62.8 | 88.8 | 1.41× | 1.9 | 2.8 | 1.46× | 0.10 | 0.13 | 1.26× |
+| `real/iconv-lite-sbcs-data-generated.js` | 21.9 | 40.0 | 1.83× | 5.9 | 3.7 | **0.62×** | 0.05 | 0.07 | 1.33× |
+| `real/intl-displaynames-th.js` | 105.3 | 155.9 | 1.48× | 72.9 | 75.9 | 1.04× | 0.31 | 0.39 | 1.23× |
+| `real/intl-displaynames-ff-Adlm-BF.js` | 98.1 | 129.1 | 1.32× | 66.5 | 46.2 | **0.69×** | 0.27 | 0.29 | 1.07× |
+| `real/intl-displaynames-zh-Hant-HK.js` | 76.1 | 75.8 | 1.00× | 30.5 | 78.5 | 2.57× | 0.24 | 0.29 | 1.21× |
+| `real/niconicomments-BaseComment.ts` | 2.1 | 3.5 | 1.63× | 4.3 | 4.3 | 0.99× | 0.07 | 0.07 | 1.04× |
+| `real/otak-lsp-extension.ts` | 10.3 | 19.5 | 1.89× | 13.2 | 11.6 | **0.88×** | 0.15 | 0.16 | 1.08× |
+| `synth/ascii-small-4kb.js` | 0.1 | 0.1 | 0.92× | 0.0 | 0.0 | — | 0.01 | 0.01 | 1.00× |
+| `synth/ascii-large-2mb.js` | 45.2 | 42.6 | 0.94× | 0.0 | 0.0 | — | 4.76 | 4.70 | 0.99× |
+| `synth/latin-sparse-small-4kb.js` | 0.3 | 0.4 | 1.75× | 1.1 | 1.1 | 1.04× | 0.01 | 0.01 | 1.08× |
+| `synth/latin-sparse-large-2mb.js` | 88.4 | 145.1 | 1.64× | 473.9 | 508.0 | 1.07× | 5.97 | 6.00 | 1.00× |
+| `synth/latin-dense-small-4kb.js` | 3.2 | 5.4 | 1.68× | 3.1 | 2.2 | **0.72×** | 0.01 | 0.01 | 1.19× |
+| `synth/latin-dense-large-2mb.js` | 2,090.4 | 2,619.5 | 1.25× | 4,255.5 | 1,083.2 | **0.25×** | 7.48 | 4.97 | **0.66×** |
+| `synth/cjk-sparse-small-4kb.js` | 0.2 | 0.4 | 2.43× | 1.2 | 1.1 | 0.90× | 0.01 | 0.01 | 1.06× |
+| `synth/cjk-sparse-large-2mb.js` | 70.8 | 118.5 | 1.67× | 455.0 | 477.0 | 1.05× | 5.94 | 5.89 | 0.99× |
+| `synth/cjk-dense-small-4kb.js` | 2.9 | 4.6 | 1.56× | 2.0 | 1.4 | **0.72×** | 0.01 | 0.01 | 1.22× |
+| `synth/cjk-dense-large-2mb.js` | 1,940.4 | 2,193.8 | 1.13× | 2,868.2 | 676.5 | **0.24×** | 5.47 | 3.67 | **0.67×** |
+| `synth/emoji-sparse-100kb.js` | 3.2 | 4.7 | 1.48× | 26.3 | 23.9 | 0.91× | 0.27 | 0.27 | 1.00× |
+| `synth/emoji-dense-100kb.js` | 71.8 | 116.8 | 1.63× | 110.0 | 53.3 | **0.48×** | 0.24 | 0.23 | 0.97× |
+| `synth/clustered-tail-500kb.js` | 27.2 | 44.3 | 1.63× | 37.4 | 36.9 | 0.99× | 0.37 | 0.39 | 1.06× |
+| `synth/clustered-head-500kb.js` | 27.1 | 33.2 | 1.22× | 36.4 | 26.1 | **0.72×** | 0.37 | 0.37 | 1.00× |
+| `synth/single-char-early-500kb.js` | 8.4 | 8.3 | 0.99× | 158.4 | 145.6 | 0.92× | 1.77 | 1.76 | 1.00× |
 <!--[[[end]]]-->
 
 _(Note: On `oxc/checker.ts`, Build + AST Convert accounts for only \~3.3% of total E2E time and both stages run at `0.99×`; the `1.14×` E2E ratio reflects 2-vCPU VM variance during parsing rather than a conversion regression.)_
@@ -344,44 +344,44 @@ cog.outl(readme_tables.lookup_microbench_table("x86_64-unknown-linux-gnu"))
 ]]]-->
 | Fixture | Ascending `main`/`EF` (ns) | Asc Ratio | Random Stateless `main`/`EF` (ns) | RandS Ratio | Random Converter `main`/`EF` (ns) | RandC Ratio | Reverse Random `main`/`EF` (ns) | RevR Ratio |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| `oxc/checker.ts` | 0.7 / 0.6 | **0.89×** | 1.0 / 1.0 | 0.99× | 1.7 / 2.2 | 1.28× | 1.1 / 2.0 | 1.93× |
-| `oxc/App.tsx` | 0.7 / 0.6 | 0.96× | 1.2 / 1.2 | 1.04× | 2.1 / 2.8 | 1.35× | 1.3 / 2.2 | 1.75× |
-| `oxc/RadixUIAdoptionSection.jsx` | 0.6 / 0.6 | 0.92× | 0.9 / 1.0 | 1.02× | 1.6 / 2.4 | 1.45× | 1.1 / 1.7 | 1.60× |
-| `oxc/pdf.mjs` | 0.6 / 0.6 | 0.90× | 1.4 / 0.5 | **0.37×** | 0.7 / 0.8 | 1.11× | 1.7 / 1.7 | 0.99× |
-| `oxc/antd.js` | 0.8 / 1.4 | 1.71× | 9.0 / 18.4 | 2.04× | 27.0 / 32.9 | 1.22× | 10.4 / 44.7 | 4.28× |
-| `oxc/kitchen-sink.tsx` | 0.7 / 1.2 | 1.67× | 8.1 / 30.0 | 3.70× | 26.2 / 36.7 | 1.40× | 9.3 / 55.9 | 6.01× |
-| `real/moment-locales.js` | 12.4 / 11.6 | 0.93× | 16.0 / 21.1 | 1.32× | 60.5 / 37.2 | **0.61×** | 18.7 / 98.3 | 5.26× |
-| `real/faker-en.js` | 0.8 / 1.0 | 1.25× | 6.1 / 15.9 | 2.60× | 20.4 / 24.4 | 1.20× | 7.4 / 36.1 | 4.88× |
-| `real/faker-fr.js` | 1.7 / 3.9 | 2.34× | 10.4 / 29.6 | 2.85× | 32.3 / 34.8 | 1.08× | 11.5 / 85.5 | 7.43× |
-| `real/faker-cs_CZ.js` | 9.2 / 22.1 | 2.39× | 16.9 / 33.7 | 1.99× | 60.2 / 40.1 | **0.67×** | 20.0 / 95.8 | 4.79× |
-| `real/faker-zh_CN.js` | 5.5 / 13.2 | 2.37× | 13.5 / 24.8 | 1.83× | 53.6 / 42.8 | **0.80×** | 17.1 / 94.6 | 5.53× |
-| `real/faker-ja.js` | 3.0 / 11.5 | 3.83× | 12.9 / 25.8 | 1.99× | 47.4 / 37.1 | **0.78×** | 17.4 / 85.7 | 4.92× |
-| `real/faker-ru.js` | 6.2 / 20.6 | 3.33× | 16.8 / 26.3 | 1.57× | 66.1 / 32.6 | **0.49×** | 24.3 / 111.8 | 4.59× |
-| `real/faker-th.js` | 6.7 / 25.0 | 3.73× | 16.4 / 21.7 | 1.32× | 69.2 / 34.1 | **0.49×** | 21.4 / 79.6 | 3.72× |
-| `real/iconv-lite-sbcs-data-generated.js` | 3.1 / 12.7 | 4.14× | 13.5 / 24.9 | 1.85× | 51.6 / 35.1 | **0.68×** | 17.5 / 77.1 | 4.41× |
-| `real/intl-displaynames-th.js` | 14.0 / 18.7 | 1.33× | 17.3 / 23.8 | 1.38× | 64.0 / 38.3 | **0.60×** | 23.1 / 111.8 | 4.85× |
-| `real/intl-displaynames-ff-Adlm-BF.js` | 12.5 / 18.8 | 1.51× | 17.5 / 21.8 | 1.24× | 70.0 / 34.8 | **0.50×** | 21.3 / 101.7 | 4.77× |
-| `real/intl-displaynames-zh-Hant-HK.js` | 4.3 / 14.8 | 3.47× | 13.4 / 24.9 | 1.85× | 52.4 / 36.1 | **0.69×** | 18.2 / 94.2 | 5.19× |
-| `real/niconicomments-BaseComment.ts` | 0.7 / 1.3 | 1.86× | 7.3 / 12.8 | 1.76× | 26.8 / 24.1 | 0.90× | 10.2 / 35.3 | 3.48× |
-| `real/otak-lsp-extension.ts` | 1.1 / 3.5 | 3.22× | 11.6 / 23.6 | 2.04× | 34.1 / 36.1 | 1.06× | 13.5 / 60.5 | 4.49× |
-| `synth/latin-sparse-small-4kb.js` | 0.6 / 0.6 | 0.97× | 2.8 / 17.9 | 6.47× | 5.5 / 17.6 | 3.18× | 3.9 / 29.4 | 7.51× |
-| `synth/latin-sparse-large-2mb.js` | 2.9 / 9.7 | 3.36× | 11.1 / 28.8 | 2.60× | 41.3 / 42.8 | 1.04× | 12.7 / 86.1 | 6.78× |
-| `synth/latin-dense-small-4kb.js` | 2.7 / 6.1 | 2.21× | 9.4 / 19.6 | 2.09× | 33.7 / 29.3 | **0.87×** | 10.9 / 68.4 | 6.27× |
-| `synth/latin-dense-large-2mb.js` | 429.6 / 28.6 | **0.07×** | 49.7 / 31.5 | **0.63×** | 486.4 / 47.7 | **0.10×** | 66.2 / 175.5 | 2.65× |
-| `synth/cjk-sparse-small-4kb.js` | 0.6 / 0.6 | 0.90× | 2.1 / 12.7 | 5.94× | 4.5 / 17.7 | 3.96× | 2.9 / 29.3 | 10.10× |
-| `synth/cjk-sparse-large-2mb.js` | 2.2 / 11.5 | 5.34× | 12.0 / 26.3 | 2.19× | 39.7 / 35.3 | **0.89×** | 12.3 / 83.6 | 6.79× |
-| `synth/cjk-dense-small-4kb.js` | 3.0 / 6.0 | 1.99× | 8.9 / 13.7 | 1.54× | 28.7 / 22.1 | **0.77×** | 10.3 / 35.9 | 3.50× |
-| `synth/cjk-dense-large-2mb.js` | 316.1 / 20.1 | **0.06×** | 38.7 / 24.4 | **0.63×** | 380.4 / 41.2 | **0.11×** | 52.0 / 112.9 | 2.17× |
-| `synth/emoji-sparse-100kb.js` | 0.7 / 0.8 | 1.19× | 6.0 / 31.3 | 5.21× | 20.1 / 29.8 | 1.48× | 7.3 / 62.3 | 8.55× |
-| `synth/emoji-dense-100kb.js` | 12.6 / 24.2 | 1.91× | 18.3 / 24.8 | 1.35× | 74.0 / 37.3 | **0.50×** | 21.5 / 100.3 | 4.67× |
-| `synth/clustered-tail-500kb.js` | 1.9 / 1.6 | **0.86×** | 10.9 / 1.8 | **0.17×** | 2.3 / 2.3 | 1.03× | 14.6 / 3.4 | **0.23×** |
-| `synth/clustered-head-500kb.js` | 1.8 / 1.0 | **0.59×** | 11.0 / 2.6 | **0.24×** | 2.3 / 1.2 | **0.50×** | 14.4 / 3.2 | **0.22×** |
-| `synth/single-char-early-500kb.js` | 0.6 / 0.6 | 0.92× | 1.1 / 2.6 | 2.32× | 0.6 / 0.6 | 0.98× | 1.3 / 2.1 | 1.70× |
+| `oxc/checker.ts` | 0.7 / 0.7 | 1.00× | 1.2 / 1.3 | 1.11× | 2.1 / 2.7 | 1.28× | 1.3 / 2.7 | 2.10× |
+| `oxc/App.tsx` | 0.7 / 0.7 | 1.04× | 1.2 / 1.4 | 1.18× | 2.6 / 3.0 | 1.14× | 1.3 / 2.9 | 2.25× |
+| `oxc/RadixUIAdoptionSection.jsx` | 0.7 / 0.7 | 1.00× | 1.2 / 1.4 | 1.14× | 2.2 / 2.7 | 1.24× | 1.3 / 2.0 | 1.54× |
+| `oxc/pdf.mjs` | 0.7 / 0.7 | 1.00× | 1.7 / 0.8 | **0.45×** | 0.9 / 0.9 | 1.00× | 2.1 / 2.0 | 0.96× |
+| `oxc/antd.js` | 1.0 / 1.8 | 1.73× | 11.2 / 23.6 | 2.10× | 33.1 / 42.7 | 1.29× | 13.0 / 52.0 | 4.00× |
+| `oxc/kitchen-sink.tsx` | 0.9 / 1.4 | 1.58× | 8.5 / 31.4 | 3.68× | 31.8 / 40.0 | 1.26× | 10.6 / 71.8 | 6.78× |
+| `real/moment-locales.js` | 14.3 / 12.9 | 0.91× | 20.3 / 27.8 | 1.37× | 76.8 / 49.6 | **0.65×** | 23.7 / 121.0 | 5.11× |
+| `real/faker-en.js` | 0.8 / 1.1 | 1.32× | 7.6 / 22.9 | 3.03× | 23.9 / 30.6 | 1.28× | 9.1 / 46.1 | 5.09× |
+| `real/faker-fr.js` | 2.2 / 4.9 | 2.18× | 12.4 / 36.9 | 2.97× | 40.7 / 42.9 | 1.06× | 14.3 / 90.6 | 6.33× |
+| `real/faker-cs_CZ.js` | 11.4 / 26.6 | 2.34× | 17.7 / 36.5 | 2.06× | 69.7 / 44.2 | **0.63×** | 22.7 / 115.0 | 5.08× |
+| `real/faker-zh_CN.js` | 6.2 / 14.5 | 2.34× | 16.4 / 27.6 | 1.68× | 59.4 / 45.9 | **0.77×** | 26.3 / 141.3 | 5.37× |
+| `real/faker-ja.js` | 3.9 / 15.1 | 3.87× | 16.4 / 29.9 | 1.82× | 57.4 / 44.6 | **0.78×** | 20.7 / 109.6 | 5.28× |
+| `real/faker-ru.js` | 7.9 / 26.1 | 3.30× | 21.8 / 28.7 | 1.32× | 81.0 / 40.5 | **0.50×** | 26.1 / 119.8 | 4.60× |
+| `real/faker-th.js` | 7.7 / 26.4 | 3.44× | 20.6 / 22.9 | 1.11× | 76.1 / 36.5 | **0.48×** | 25.1 / 100.3 | 4.00× |
+| `real/iconv-lite-sbcs-data-generated.js` | 3.7 / 15.6 | 4.20× | 16.4 / 31.3 | 1.90× | 59.6 / 43.0 | **0.72×** | 21.1 / 96.4 | 4.58× |
+| `real/intl-displaynames-th.js` | 18.9 / 23.5 | 1.24× | 20.7 / 28.8 | 1.39× | 77.0 / 42.6 | **0.55×** | 25.4 / 123.2 | 4.85× |
+| `real/intl-displaynames-ff-Adlm-BF.js` | 16.4 / 19.4 | 1.18× | 20.4 / 25.6 | 1.26× | 74.0 / 37.4 | **0.51×** | 25.0 / 120.9 | 4.84× |
+| `real/intl-displaynames-zh-Hant-HK.js` | 6.5 / 17.9 | 2.77× | 16.6 / 30.2 | 1.82× | 61.0 / 42.7 | **0.70×** | 21.4 / 117.8 | 5.49× |
+| `real/niconicomments-BaseComment.ts` | 0.9 / 1.6 | 1.73× | 8.5 / 17.9 | 2.11× | 32.0 / 29.8 | 0.93× | 10.6 / 38.9 | 3.66× |
+| `real/otak-lsp-extension.ts` | 1.5 / 4.3 | 2.84× | 12.5 / 24.7 | 1.98× | 41.9 / 43.3 | 1.03× | 14.4 / 76.4 | 5.29× |
+| `synth/latin-sparse-small-4kb.js` | 0.7 / 0.7 | 1.02× | 3.4 / 18.4 | 5.42× | 6.7 / 21.1 | 3.14× | 4.1 / 30.3 | 7.42× |
+| `synth/latin-sparse-large-2mb.js` | 3.4 / 10.3 | 3.00× | 12.7 / 33.8 | 2.67× | 43.0 / 45.1 | 1.05× | 14.9 / 102.5 | 6.88× |
+| `synth/latin-dense-small-4kb.js` | 3.3 / 7.5 | 2.29× | 11.2 / 24.3 | 2.16× | 38.4 / 34.3 | 0.90× | 13.0 / 83.9 | 6.45× |
+| `synth/latin-dense-large-2mb.js` | 415.3 / 30.1 | **0.07×** | 48.9 / 35.2 | **0.72×** | 467.1 / 48.8 | **0.10×** | 65.4 / 179.3 | 2.74× |
+| `synth/cjk-sparse-small-4kb.js` | 0.7 / 0.7 | 1.01× | 2.5 / 13.4 | 5.27× | 5.2 / 20.8 | 4.01× | 3.0 / 30.4 | 10.16× |
+| `synth/cjk-sparse-large-2mb.js` | 2.7 / 13.8 | 5.06× | 12.4 / 30.0 | 2.42× | 40.5 / 36.2 | **0.89×** | 14.3 / 104.3 | 7.31× |
+| `synth/cjk-dense-small-4kb.js` | 3.2 / 7.6 | 2.39× | 11.2 / 18.0 | 1.60× | 36.1 / 26.8 | **0.74×** | 13.0 / 59.7 | 4.59× |
+| `synth/cjk-dense-large-2mb.js` | 330.7 / 24.7 | **0.07×** | 43.9 / 28.9 | **0.66×** | 394.5 / 46.5 | **0.12×** | 59.7 / 142.3 | 2.38× |
+| `synth/emoji-sparse-100kb.js` | 0.8 / 1.0 | 1.24× | 6.3 / 32.5 | 5.17× | 24.7 / 37.0 | 1.50× | 7.6 / 69.6 | 9.21× |
+| `synth/emoji-dense-100kb.js` | 13.1 / 25.4 | 1.94× | 21.3 / 29.7 | 1.39× | 78.4 / 44.4 | **0.57×** | 26.0 / 127.9 | 4.92× |
+| `synth/clustered-tail-500kb.js` | 2.2 / 1.8 | **0.84×** | 13.7 / 2.3 | **0.17×** | 2.7 / 2.9 | 1.05× | 17.1 / 4.0 | **0.24×** |
+| `synth/clustered-head-500kb.js` | 2.1 / 1.3 | **0.60×** | 13.7 / 3.1 | **0.23×** | 2.8 / 1.4 | **0.52×** | 17.0 / 3.3 | **0.19×** |
+| `synth/single-char-early-500kb.js` | 0.7 / 0.7 | 1.01× | 1.2 / 2.7 | 2.28× | 0.7 / 0.7 | 1.00× | 1.3 / 2.0 | 1.57× |
 <!--[[[end]]]-->
 
 ## Recommendations Before Merging into `oxc`
 
-1. **Ready to ship**: With `BLOCK_SIZE = 128`, simplified `count_deltas`, the `trailing_zeros` / leading-ASCII / trailing-ASCII lookup fast paths, and pre-merge hardening landed on `dev/elias-fano` (`8ebcf3752b7f`), `NonAsciiIndex` delivers 69%–95% heap savings (100% on pure ASCII), `0.78×–0.89×` AST span conversion geomeans, `0.77×–0.82×` random converter geomeans, and `0.86×` ARM64 / `1.06×` x86-64 SSE2 build times across the 36-fixture corpus.
+1. **Ready to ship**: With `BLOCK_SIZE = 128`, simplified `count_deltas`, the `trailing_zeros` / leading-ASCII / trailing-ASCII lookup fast paths, and pre-merge hardening landed on `dev/elias-fano` (`8ebcf3752b7f`), `NonAsciiIndex` delivers 69%–95% heap savings (100% on pure ASCII), `0.91×–0.94×` ascending AST span conversion geomeans (`0.985×` ARM64 / `1.009×` x86-64 SSE2 E2E), `0.74×–0.82×` random converter geomeans, and `0.835×` ARM64 / `1.239×` x86-64 SSE2 build times across the 36-fixture corpus.
 
 2. **Speed up mid-file reverse lookup (`utf8_offset`) only if hot-path usage grows**: Consider reducing `forward_pointers` stride from 256 to 64 if `convert_offset_back` shows up in `oxlint` autofix profiles.
 

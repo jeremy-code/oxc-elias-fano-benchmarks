@@ -2,17 +2,18 @@
 //! and strict equivalence verification between `baseline` (`Vec<Translation>`) and `elias_fano` (`NonAsciiIndex`).
 
 use oxc_allocator::Allocator;
-use oxc_ast_visit::{Visit, VisitMut};
+use oxc_ast_visit::VisitMut;
 use oxc_parser::Parser;
 use oxc_span::Span;
 
+use crate::ast_visitor::{AstOffsetVisitor, OffsetConverter};
 use crate::fixtures::Fixture;
 use crate::impls::{baseline, elias_fano};
 
 /// Extracted workloads for a single fixture.
 pub struct FixtureWorkload {
-    /// Real AST spans in exact `oxc_ast_visit` traversal order.
-    pub ast_spans: Vec<Span>,
+    /// Real AST offsets in exact `oxc` `Utf8ToUtf16::convert_program` ascending traversal order.
+    pub ast_offsets: Vec<u32>,
     /// Real comment spans in source order.
     pub comment_spans: Vec<Span>,
     /// Valid UTF-8 character boundary offsets in ascending order (capped to a representative sample).
@@ -25,36 +26,33 @@ pub struct FixtureWorkload {
     pub random_utf16_offsets: Vec<u32>,
 }
 
-struct SpanCollector {
-    spans: Vec<Span>,
+struct OffsetRecorder {
+    offsets: Vec<u32>,
+    last_offset: u32,
 }
 
-impl<'a> Visit<'a> for SpanCollector {
-    fn visit_span(&mut self, span: &Span) {
-        self.spans.push(*span);
+impl OffsetConverter for OffsetRecorder {
+    #[inline]
+    fn convert_offset(&mut self, offset: &mut u32) {
+        assert!(
+            *offset >= self.last_offset,
+            "AST offset traversal was not monotonically ascending: {} < {}",
+            *offset,
+            self.last_offset
+        );
+        self.last_offset = *offset;
+        self.offsets.push(*offset);
     }
 }
 
-/// Generic `VisitMut` adapter to convert an `oxc_ast::ast::Program` using either converter.
-pub struct BaselineProgramConverter<'a, 't> {
-    pub converter: &'a mut baseline::Utf8ToUtf16Converter<'t>,
-}
+/// `VisitMut` adapter to convert an `oxc_ast::ast::Program` using `baseline` (`main`)
+/// in `oxc`'s exact ascending pre-`start` / post-`end` traversal order.
+pub type BaselineProgramConverter<'a, 't> = AstOffsetVisitor<'a, baseline::Utf8ToUtf16Converter<'t>>;
 
-impl<'a> VisitMut<'a> for BaselineProgramConverter<'_, '_> {
-    fn visit_span(&mut self, span: &mut Span) {
-        self.converter.convert_span(span);
-    }
-}
-
-pub struct EliasFanoProgramConverter<'a, 't> {
-    pub converter: &'a mut elias_fano::Utf8ToUtf16Converter<'t>,
-}
-
-impl<'a> VisitMut<'a> for EliasFanoProgramConverter<'_, '_> {
-    fn visit_span(&mut self, span: &mut Span) {
-        self.converter.convert_span(span);
-    }
-}
+/// `VisitMut` adapter to convert an `oxc_ast::ast::Program` using `elias_fano` (`dev/elias-fano`)
+/// in `oxc`'s exact ascending pre-`start` / post-`end` traversal order.
+pub type EliasFanoProgramConverter<'a, 't> =
+    AstOffsetVisitor<'a, elias_fano::Utf8ToUtf16Converter<'t>>;
 
 /// Deterministic xorshift64* PRNG for reproducible shuffles without extra dependencies.
 struct Rng(u64);
@@ -84,11 +82,11 @@ impl Rng {
 /// Extract AST/comment spans and deterministic lookup patterns for a fixture.
 pub fn build_workload(fixture: &Fixture) -> FixtureWorkload {
     let allocator = Allocator::default();
-    let parsed = Parser::new(&allocator, &fixture.source, fixture.source_type).parse();
+    let mut parsed = Parser::new(&allocator, &fixture.source, fixture.source_type).parse();
 
-    let mut collector = SpanCollector { spans: Vec::new() };
-    collector.visit_program(&parsed.program);
-    let ast_spans = collector.spans;
+    let mut recorder = OffsetRecorder { offsets: Vec::new(), last_offset: 0 };
+    AstOffsetVisitor(&mut recorder).visit_program(&mut parsed.program);
+    let ast_offsets = recorder.offsets;
     let comment_spans: Vec<Span> = parsed.program.comments.iter().map(|c| c.span).collect();
 
     // Collect valid UTF-8 and UTF-16 char boundary offsets (stride-sampled to ~4,096 points for
@@ -120,7 +118,7 @@ pub fn build_workload(fixture: &Fixture) -> FixtureWorkload {
     rng.shuffle(&mut random_utf16_offsets);
 
     FixtureWorkload {
-        ast_spans,
+        ast_offsets,
         comment_spans,
         ascending_utf8_offsets,
         random_utf8_offsets,
@@ -181,12 +179,12 @@ pub fn verify_equivalence(fixture: &Fixture, workload: &FixtureWorkload) {
             }
             bc.reset();
             ec.reset();
-            for &sp in &workload.ast_spans {
-                let mut sa = sp;
-                let mut sb = sp;
-                bc.convert_span(&mut sa);
-                ec.convert_span(&mut sb);
-                assert_eq!(sa, sb, "AST span mismatch on {} at {sp:?}", fixture.id);
+            for &off in &workload.ast_offsets {
+                let mut a = off;
+                let mut b = off;
+                bc.convert_offset(&mut a);
+                ec.convert_offset(&mut b);
+                assert_eq!(a, b, "AST offset mismatch on {} at {off}", fixture.id);
             }
             bc.reset();
             ec.reset();

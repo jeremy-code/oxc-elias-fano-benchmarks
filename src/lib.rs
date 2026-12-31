@@ -1,11 +1,12 @@
 //! `oxc-elias-fano-benchmarks`
 //!
 //! Benchmarks and memory profiling comparing `oxc`'s `main` (`Vec<Translation>`, commit `d791631d40`)
-//! against `jeremy-code/oxc` branch `dev/elias-fano` (`NonAsciiIndex` / `EliasFano`, commit `4ef0c624cb20`).
+//! against `jeremy-code/oxc` branch `dev/elias-fano` (`NonAsciiIndex` / `EliasFano`, commit `8ebcf3752b7f`).
 
 #![allow(clippy::all, dead_code)]
 
 pub mod alloc_tracker;
+pub mod ast_visitor;
 pub mod fixtures;
 pub mod impls;
 pub mod workload;
