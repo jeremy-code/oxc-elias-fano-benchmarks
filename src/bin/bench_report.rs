@@ -39,7 +39,11 @@ struct MemoryMetrics {
 #[derive(Debug, Clone, Serialize)]
 struct TimingPair {
     baseline_ns: f64,
+    /// Interquartile range (Q3 - Q1) of `baseline` sample medians (ns).
+    baseline_iqr_ns: f64,
     elias_fano_ns: f64,
+    /// Interquartile range (Q3 - Q1) of `elias_fano` sample medians (ns).
+    elias_fano_iqr_ns: f64,
     /// `elias_fano_ns / baseline_ns` (< 1.0 means Elias-Fano is faster; > 1.0 means slower).
     ratio: f64,
     /// `baseline_ns / elias_fano_ns` (> 1.0 means Elias-Fano speedup).
@@ -47,10 +51,10 @@ struct TimingPair {
 }
 
 impl TimingPair {
-    fn new(baseline_ns: f64, elias_fano_ns: f64) -> Self {
+    fn new(baseline_ns: f64, baseline_iqr_ns: f64, elias_fano_ns: f64, elias_fano_iqr_ns: f64) -> Self {
         let ratio = if baseline_ns > 0.0 { elias_fano_ns / baseline_ns } else { 1.0 };
         let speedup = if elias_fano_ns > 0.0 { baseline_ns / elias_fano_ns } else { 1.0 };
-        Self { baseline_ns, elias_fano_ns, ratio, speedup }
+        Self { baseline_ns, baseline_iqr_ns, elias_fano_ns, elias_fano_iqr_ns, ratio, speedup }
     }
 }
 
@@ -101,33 +105,77 @@ struct FullReport {
     fixtures: Vec<FixtureReport>,
 }
 
-/// Measure median duration of `f` over `samples` batches, each running `iters` times.
-fn bench_median_ns(min_batch_time: Duration, samples: usize, mut f: impl FnMut()) -> f64 {
-    // Warmup
+fn median_and_iqr(timings: &mut [f64]) -> (f64, f64) {
+    timings.sort_by(|a, b| a.total_cmp(b));
+    let n = timings.len();
+    let median = timings[n / 2];
+    let q1 = timings[n / 4];
+    let q3 = timings[(3 * n) / 4];
+    (median, q3 - q1)
+}
+
+/// Measure `f_base` and `f_ef` over `samples` interleaved batches (alternating which
+/// implementation runs first on each round) and return median + IQR divided by `divisor`.
+fn bench_pair_interleaved(
+    min_batch_time: Duration,
+    samples: usize,
+    divisor: f64,
+    mut f_base: impl FnMut(),
+    mut f_ef: impl FnMut(),
+) -> TimingPair {
+    // Interleaved warmup
     let warm_start = Instant::now();
     let mut iters = 0usize;
-    while warm_start.elapsed() < Duration::from_millis(15) && iters < 200 {
-        f();
+    while warm_start.elapsed() < Duration::from_millis(20) && iters < 200 {
+        f_base();
+        f_ef();
         iters += 1;
     }
 
-    // Calibrate iterations per sample
+    // Calibrate iterations per sample independently for each implementation
     let t0 = Instant::now();
-    f();
-    let single = t0.elapsed().max(Duration::from_nanos(1));
-    let iters_per_sample = ((min_batch_time.as_nanos() / single.as_nanos()) as usize).clamp(1, 50_000);
+    f_base();
+    let single_base = t0.elapsed().max(Duration::from_nanos(1));
+    let iters_base = ((min_batch_time.as_nanos() / single_base.as_nanos()) as usize).clamp(1, 50_000);
 
-    let mut timings = Vec::with_capacity(samples);
-    for _ in 0..samples {
-        let start = Instant::now();
-        for _ in 0..iters_per_sample {
-            f();
+    let t1 = Instant::now();
+    f_ef();
+    let single_ef = t1.elapsed().max(Duration::from_nanos(1));
+    let iters_ef = ((min_batch_time.as_nanos() / single_ef.as_nanos()) as usize).clamp(1, 50_000);
+
+    let mut base_timings = Vec::with_capacity(samples);
+    let mut ef_timings = Vec::with_capacity(samples);
+    for round in 0..samples {
+        if round % 2 == 0 {
+            let start = Instant::now();
+            for _ in 0..iters_base {
+                f_base();
+            }
+            base_timings.push(start.elapsed().as_nanos() as f64 / iters_base as f64 / divisor);
+
+            let start = Instant::now();
+            for _ in 0..iters_ef {
+                f_ef();
+            }
+            ef_timings.push(start.elapsed().as_nanos() as f64 / iters_ef as f64 / divisor);
+        } else {
+            let start = Instant::now();
+            for _ in 0..iters_ef {
+                f_ef();
+            }
+            ef_timings.push(start.elapsed().as_nanos() as f64 / iters_ef as f64 / divisor);
+
+            let start = Instant::now();
+            for _ in 0..iters_base {
+                f_base();
+            }
+            base_timings.push(start.elapsed().as_nanos() as f64 / iters_base as f64 / divisor);
         }
-        let elapsed = start.elapsed().as_nanos() as f64;
-        timings.push(elapsed / iters_per_sample as f64);
     }
-    timings.sort_by(|a, b| a.total_cmp(b));
-    timings[timings.len() / 2]
+
+    let (base_med, base_iqr) = median_and_iqr(&mut base_timings);
+    let (ef_med, ef_iqr) = median_and_iqr(&mut ef_timings);
+    TimingPair::new(base_med, base_iqr, ef_med, ef_iqr)
 }
 
 fn measure_memory(fixture: &Fixture) -> (MemoryMetrics, MemoryMetrics) {
@@ -195,12 +243,17 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
     let e2e_samples = 5usize;
 
     // 1. Build time
-    let build_base = bench_median_ns(batch_short, samples, || {
-        black_box(baseline::Utf8ToUtf16::new(black_box(&fixture.source)));
-    });
-    let build_ef = bench_median_ns(batch_short, samples, || {
-        black_box(elias_fano::Utf8ToUtf16::new(black_box(&fixture.source)));
-    });
+    let build = bench_pair_interleaved(
+        batch_short,
+        samples,
+        1.0,
+        || {
+            black_box(baseline::Utf8ToUtf16::new(black_box(&fixture.source)));
+        },
+        || {
+            black_box(elias_fano::Utf8ToUtf16::new(black_box(&fixture.source)));
+        },
+    );
 
     // Prebuild indices for lookup benchmarks
     let base_idx = baseline::Utf8ToUtf16::new(&fixture.source);
@@ -208,189 +261,217 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
     let n_ops = workload.ascending_utf8_offsets.len().max(1) as f64;
 
     // 2. Ascending iterative lookup via converter
-    let asc_base = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        if let Some(mut conv) = base_idx.converter() {
-            for &off in &workload.ascending_utf8_offsets {
-                let mut v = off;
-                conv.convert_offset(&mut v);
-                acc = acc.wrapping_add(u64::from(v));
+    let ascending_lookup_per_op = bench_pair_interleaved(
+        batch_short,
+        samples,
+        n_ops,
+        || {
+            let mut acc = 0u64;
+            if let Some(mut conv) = base_idx.converter() {
+                for &off in &workload.ascending_utf8_offsets {
+                    let mut v = off;
+                    conv.convert_offset(&mut v);
+                    acc = acc.wrapping_add(u64::from(v));
+                }
+            } else {
+                for &off in &workload.ascending_utf8_offsets {
+                    acc = acc.wrapping_add(u64::from(off));
+                }
             }
-        } else {
-            for &off in &workload.ascending_utf8_offsets {
-                acc = acc.wrapping_add(u64::from(off));
+            black_box(acc);
+        },
+        || {
+            let mut acc = 0u64;
+            if let Some(mut conv) = ef_idx.converter() {
+                for &off in &workload.ascending_utf8_offsets {
+                    let mut v = off;
+                    conv.convert_offset(&mut v);
+                    acc = acc.wrapping_add(u64::from(v));
+                }
+            } else {
+                for &off in &workload.ascending_utf8_offsets {
+                    acc = acc.wrapping_add(u64::from(off));
+                }
             }
-        }
-        black_box(acc);
-    }) / n_ops;
-
-    let asc_ef = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        if let Some(mut conv) = ef_idx.converter() {
-            for &off in &workload.ascending_utf8_offsets {
-                let mut v = off;
-                conv.convert_offset(&mut v);
-                acc = acc.wrapping_add(u64::from(v));
-            }
-        } else {
-            for &off in &workload.ascending_utf8_offsets {
-                acc = acc.wrapping_add(u64::from(off));
-            }
-        }
-        black_box(acc);
-    }) / n_ops;
+            black_box(acc);
+        },
+    );
 
     // 3. Random lookup via stateful converter
-    let rand_conv_base = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        if let Some(mut conv) = base_idx.converter() {
-            for &off in &workload.random_utf8_offsets {
-                let mut v = off;
-                conv.convert_offset(&mut v);
-                acc = acc.wrapping_add(u64::from(v));
+    let random_converter_per_op = bench_pair_interleaved(
+        batch_short,
+        samples,
+        n_ops,
+        || {
+            let mut acc = 0u64;
+            if let Some(mut conv) = base_idx.converter() {
+                for &off in &workload.random_utf8_offsets {
+                    let mut v = off;
+                    conv.convert_offset(&mut v);
+                    acc = acc.wrapping_add(u64::from(v));
+                }
+            } else {
+                for &off in &workload.random_utf8_offsets {
+                    acc = acc.wrapping_add(u64::from(off));
+                }
             }
-        } else {
-            for &off in &workload.random_utf8_offsets {
-                acc = acc.wrapping_add(u64::from(off));
+            black_box(acc);
+        },
+        || {
+            let mut acc = 0u64;
+            if let Some(mut conv) = ef_idx.converter() {
+                for &off in &workload.random_utf8_offsets {
+                    let mut v = off;
+                    conv.convert_offset(&mut v);
+                    acc = acc.wrapping_add(u64::from(v));
+                }
+            } else {
+                for &off in &workload.random_utf8_offsets {
+                    acc = acc.wrapping_add(u64::from(off));
+                }
             }
-        }
-        black_box(acc);
-    }) / n_ops;
-
-    let rand_conv_ef = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        if let Some(mut conv) = ef_idx.converter() {
-            for &off in &workload.random_utf8_offsets {
-                let mut v = off;
-                conv.convert_offset(&mut v);
-                acc = acc.wrapping_add(u64::from(v));
-            }
-        } else {
-            for &off in &workload.random_utf8_offsets {
-                acc = acc.wrapping_add(u64::from(off));
-            }
-        }
-        black_box(acc);
-    }) / n_ops;
+            black_box(acc);
+        },
+    );
 
     // 4. Random lookup via stateless utf16_offset
-    let rand_stateless_base = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        for &off in &workload.random_utf8_offsets {
-            acc = acc.wrapping_add(u64::from(base_idx.utf16_offset(off)));
-        }
-        black_box(acc);
-    }) / n_ops;
-
-    let rand_stateless_ef = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        for &off in &workload.random_utf8_offsets {
-            acc = acc.wrapping_add(u64::from(ef_idx.utf16_offset(off)));
-        }
-        black_box(acc);
-    }) / n_ops;
+    let random_stateless_per_op = bench_pair_interleaved(
+        batch_short,
+        samples,
+        n_ops,
+        || {
+            let mut acc = 0u64;
+            for &off in &workload.random_utf8_offsets {
+                acc = acc.wrapping_add(u64::from(base_idx.utf16_offset(off)));
+            }
+            black_box(acc);
+        },
+        || {
+            let mut acc = 0u64;
+            for &off in &workload.random_utf8_offsets {
+                acc = acc.wrapping_add(u64::from(ef_idx.utf16_offset(off)));
+            }
+            black_box(acc);
+        },
+    );
 
     // 5. Reverse lookup (UTF-16 -> UTF-8): random
-    let rev_rand_base = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        for &off in &workload.random_utf16_offsets {
-            acc = acc.wrapping_add(u64::from(base_idx.utf8_offset(off)));
-        }
-        black_box(acc);
-    }) / n_ops;
-
-    let rev_rand_ef = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        for &off in &workload.random_utf16_offsets {
-            acc = acc.wrapping_add(u64::from(ef_idx.utf8_offset(off)));
-        }
-        black_box(acc);
-    }) / n_ops;
+    let reverse_random_per_op = bench_pair_interleaved(
+        batch_short,
+        samples,
+        n_ops,
+        || {
+            let mut acc = 0u64;
+            for &off in &workload.random_utf16_offsets {
+                acc = acc.wrapping_add(u64::from(base_idx.utf8_offset(off)));
+            }
+            black_box(acc);
+        },
+        || {
+            let mut acc = 0u64;
+            for &off in &workload.random_utf16_offsets {
+                acc = acc.wrapping_add(u64::from(ef_idx.utf8_offset(off)));
+            }
+            black_box(acc);
+        },
+    );
 
     // 6. Reverse lookup (UTF-16 -> UTF-8): ascending
-    let rev_asc_base = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        for &off in &workload.ascending_utf16_offsets {
-            acc = acc.wrapping_add(u64::from(base_idx.utf8_offset(off)));
-        }
-        black_box(acc);
-    }) / n_ops;
-
-    let rev_asc_ef = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        for &off in &workload.ascending_utf16_offsets {
-            acc = acc.wrapping_add(u64::from(ef_idx.utf8_offset(off)));
-        }
-        black_box(acc);
-    }) / n_ops;
+    let reverse_ascending_per_op = bench_pair_interleaved(
+        batch_short,
+        samples,
+        n_ops,
+        || {
+            let mut acc = 0u64;
+            for &off in &workload.ascending_utf16_offsets {
+                acc = acc.wrapping_add(u64::from(base_idx.utf8_offset(off)));
+            }
+            black_box(acc);
+        },
+        || {
+            let mut acc = 0u64;
+            for &off in &workload.ascending_utf16_offsets {
+                acc = acc.wrapping_add(u64::from(ef_idx.utf8_offset(off)));
+            }
+            black_box(acc);
+        },
+    );
 
     // 7. Real AST + comment span conversion (conversion-only, zero parser noise)
-    let ast_base = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        if let Some(mut conv) = base_idx.converter() {
-            for &off in &workload.ast_offsets {
-                let mut v = off;
-                conv.convert_offset(&mut v);
-                acc = acc.wrapping_add(u64::from(v));
+    let ast_spans_convert_total = bench_pair_interleaved(
+        batch_short,
+        samples,
+        1.0,
+        || {
+            let mut acc = 0u64;
+            if let Some(mut conv) = base_idx.converter() {
+                for &off in &workload.ast_offsets {
+                    let mut v = off;
+                    conv.convert_offset(&mut v);
+                    acc = acc.wrapping_add(u64::from(v));
+                }
+                conv.reset();
+                for &sp in &workload.comment_spans {
+                    let mut s = sp;
+                    conv.convert_span(&mut s);
+                    acc = acc.wrapping_add(u64::from(s.start) ^ u64::from(s.end));
+                }
             }
-            conv.reset();
-            for &sp in &workload.comment_spans {
-                let mut s = sp;
-                conv.convert_span(&mut s);
-                acc = acc.wrapping_add(u64::from(s.start) ^ u64::from(s.end));
+            black_box(acc);
+        },
+        || {
+            let mut acc = 0u64;
+            if let Some(mut conv) = ef_idx.converter() {
+                for &off in &workload.ast_offsets {
+                    let mut v = off;
+                    conv.convert_offset(&mut v);
+                    acc = acc.wrapping_add(u64::from(v));
+                }
+                conv.reset();
+                for &sp in &workload.comment_spans {
+                    let mut s = sp;
+                    conv.convert_span(&mut s);
+                    acc = acc.wrapping_add(u64::from(s.start) ^ u64::from(s.end));
+                }
             }
-        }
-        black_box(acc);
-    });
-
-    let ast_ef = bench_median_ns(batch_short, samples, || {
-        let mut acc = 0u64;
-        if let Some(mut conv) = ef_idx.converter() {
-            for &off in &workload.ast_offsets {
-                let mut v = off;
-                conv.convert_offset(&mut v);
-                acc = acc.wrapping_add(u64::from(v));
-            }
-            conv.reset();
-            for &sp in &workload.comment_spans {
-                let mut s = sp;
-                conv.convert_span(&mut s);
-                acc = acc.wrapping_add(u64::from(s.start) ^ u64::from(s.end));
-            }
-        }
-        black_box(acc);
-    });
+            black_box(acc);
+        },
+    );
 
     // 8. End-to-end: Parser::parse + Utf8ToUtf16::new + VisitMut AST + comments conversion
-    let e2e_base = bench_median_ns(batch_e2e, e2e_samples, || {
-        let allocator = Allocator::default();
-        let mut parsed = Parser::new(&allocator, &fixture.source, fixture.source_type).parse();
-        let table = baseline::Utf8ToUtf16::new(&fixture.source);
-        if let Some(mut conv) = table.converter() {
-            let mut visitor = AstOffsetVisitor(&mut conv);
-            visitor.visit_program(&mut parsed.program);
-            conv.reset();
-            for comment in &mut parsed.program.comments {
-                conv.convert_span(&mut comment.span);
+    let e2e_parse_and_convert_total = bench_pair_interleaved(
+        batch_e2e,
+        e2e_samples,
+        1.0,
+        || {
+            let allocator = Allocator::default();
+            let mut parsed = Parser::new(&allocator, &fixture.source, fixture.source_type).parse();
+            let table = baseline::Utf8ToUtf16::new(&fixture.source);
+            if let Some(mut conv) = table.converter() {
+                let mut visitor = AstOffsetVisitor(&mut conv);
+                visitor.visit_program(&mut parsed.program);
+                conv.reset();
+                for comment in &mut parsed.program.comments {
+                    conv.convert_span(&mut comment.span);
+                }
             }
-        }
-        black_box(&parsed.program);
-    });
-
-    let e2e_ef = bench_median_ns(batch_e2e, e2e_samples, || {
-        let allocator = Allocator::default();
-        let mut parsed = Parser::new(&allocator, &fixture.source, fixture.source_type).parse();
-        let table = elias_fano::Utf8ToUtf16::new(&fixture.source);
-        if let Some(mut conv) = table.converter() {
-            let mut visitor = AstOffsetVisitor(&mut conv);
-            visitor.visit_program(&mut parsed.program);
-            conv.reset();
-            for comment in &mut parsed.program.comments {
-                conv.convert_span(&mut comment.span);
+            black_box(&parsed.program);
+        },
+        || {
+            let allocator = Allocator::default();
+            let mut parsed = Parser::new(&allocator, &fixture.source, fixture.source_type).parse();
+            let table = elias_fano::Utf8ToUtf16::new(&fixture.source);
+            if let Some(mut conv) = table.converter() {
+                let mut visitor = AstOffsetVisitor(&mut conv);
+                visitor.visit_program(&mut parsed.program);
+                conv.reset();
+                for comment in &mut parsed.program.comments {
+                    conv.convert_span(&mut comment.span);
+                }
             }
-        }
-        black_box(&parsed.program);
-    });
+            black_box(&parsed.program);
+        },
+    );
 
     let memory_retained_ratio = if mem_base.total_retained_bytes > 0 {
         mem_ef.total_retained_bytes as f64 / mem_base.total_retained_bytes as f64
@@ -415,14 +496,14 @@ fn benchmark_fixture(fixture: &Fixture) -> FixtureReport {
         memory_elias_fano: mem_ef,
         memory_retained_ratio,
         memory_peak_ratio,
-        build: TimingPair::new(build_base, build_ef),
-        ascending_lookup_per_op: TimingPair::new(asc_base, asc_ef),
-        random_converter_per_op: TimingPair::new(rand_conv_base, rand_conv_ef),
-        random_stateless_per_op: TimingPair::new(rand_stateless_base, rand_stateless_ef),
-        reverse_random_per_op: TimingPair::new(rev_rand_base, rev_rand_ef),
-        reverse_ascending_per_op: TimingPair::new(rev_asc_base, rev_asc_ef),
-        ast_spans_convert_total: TimingPair::new(ast_base, ast_ef),
-        e2e_parse_and_convert_total: TimingPair::new(e2e_base, e2e_ef),
+        build,
+        ascending_lookup_per_op,
+        random_converter_per_op,
+        random_stateless_per_op,
+        reverse_random_per_op,
+        reverse_ascending_per_op,
+        ast_spans_convert_total,
+        e2e_parse_and_convert_total,
     }
 }
 

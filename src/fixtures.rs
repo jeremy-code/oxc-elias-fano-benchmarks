@@ -329,14 +329,14 @@ fn generate_synthetic_fixtures() -> Vec<Fixture> {
         Fixture::from_source(
             "synth/latin-dense-small-4kb.js",
             FixtureGroup::Synthetic,
-            "Accented Latin dense (~50% bytes, 4 KB)",
+            "Accented Latin dense (~81% bytes, 4 KB)",
             js,
             gen_dense_js(4 * 1024, "éàüñçöîêôâÉÀÜÑÇÖÎÊÔÂ"),
         ),
         Fixture::from_source(
             "synth/latin-dense-large-2mb.js",
             FixtureGroup::Synthetic,
-            "Accented Latin dense (~50% bytes, 2 MB)",
+            "Accented Latin dense (~77% bytes, 2 MB)",
             js,
             gen_dense_js(2 * 1024 * 1024, "éàüñçöîêôâÉÀÜÑÇÖÎÊÔÂ"),
         ),
@@ -358,14 +358,14 @@ fn generate_synthetic_fixtures() -> Vec<Fixture> {
         Fixture::from_source(
             "synth/cjk-dense-small-4kb.js",
             FixtureGroup::Synthetic,
-            "CJK 3-byte dense (~60% bytes, 4 KB)",
+            "CJK 3-byte dense (~88% bytes, 4 KB)",
             js,
             gen_dense_js(4 * 1024, "日本語のテスト文字列漢字仮名交じり文性能測定"),
         ),
         Fixture::from_source(
             "synth/cjk-dense-large-2mb.js",
             FixtureGroup::Synthetic,
-            "CJK 3-byte dense (~60% bytes, 2 MB)",
+            "CJK 3-byte dense (~85% bytes, 2 MB)",
             js,
             gen_dense_js(
                 2 * 1024 * 1024,
@@ -383,7 +383,7 @@ fn generate_synthetic_fixtures() -> Vec<Fixture> {
         Fixture::from_source(
             "synth/emoji-dense-100kb.js",
             FixtureGroup::Synthetic,
-            "Emoji 4-byte dense (~60% bytes, 100 KB)",
+            "Emoji 4-byte dense (~80% bytes, 100 KB)",
             js,
             gen_dense_js(100 * 1024, "🚀🔥🎉✨🧠⚡🛠️📦🌍🎯"),
         ),

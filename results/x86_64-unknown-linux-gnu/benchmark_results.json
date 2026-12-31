@@ -48,52 +48,68 @@
       "memory_retained_ratio": 0.85,
       "memory_peak_ratio": 0.25,
       "build": {
-        "baseline_ns": 84417.90816326531,
-        "elias_fano_ns": 84168.625,
-        "ratio": 0.9970470345843776,
-        "speedup": 1.0029617112465044
+        "baseline_ns": 76521.4074074074,
+        "baseline_iqr_ns": 1700.722222222219,
+        "elias_fano_ns": 76179.76851851853,
+        "elias_fano_iqr_ns": 2258.8518518518395,
+        "ratio": 0.9955353815296423,
+        "speedup": 1.0044846406799703
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.7123619245310994,
-        "elias_fano_ns": 0.7130038654181184,
-        "ratio": 1.0009011442988642,
-        "speedup": 0.9990996670310579
+        "baseline_ns": 0.6429475659129061,
+        "baseline_iqr_ns": 0.10888165749526468,
+        "elias_fano_ns": 0.654851261314292,
+        "elias_fano_iqr_ns": 0.025369351385014283,
+        "ratio": 1.0185142553335342,
+        "speedup": 0.9818222914047763
       },
       "random_converter_per_op": {
-        "baseline_ns": 2.1145917843388964,
-        "elias_fano_ns": 2.710494357480888,
-        "ratio": 1.2818050167201867,
-        "speedup": 0.7801498566129395
+        "baseline_ns": 2.0597748128471385,
+        "baseline_iqr_ns": 0.34160951460999733,
+        "elias_fano_ns": 2.8066626352213935,
+        "elias_fano_iqr_ns": 0.21864543438822803,
+        "ratio": 1.3626065420917852,
+        "speedup": 0.7338875670337417
       },
       "random_stateless_per_op": {
-        "baseline_ns": 1.1940485124631468,
-        "elias_fano_ns": 1.329718413063959,
-        "ratio": 1.1136217659372525,
-        "speedup": 0.8979709544006393
+        "baseline_ns": 1.0863127437952762,
+        "baseline_iqr_ns": 0.09343306614085489,
+        "elias_fano_ns": 1.1325853658536587,
+        "elias_fano_iqr_ns": 0.13164171572750227,
+        "ratio": 1.0425960408940051,
+        "speedup": 0.9591442522096287
       },
       "reverse_random_per_op": {
-        "baseline_ns": 1.2919186680372552,
-        "elias_fano_ns": 2.714955458622596,
-        "ratio": 2.1014910038781984,
-        "speedup": 0.4758526199515245
+        "baseline_ns": 1.2340045740585535,
+        "baseline_iqr_ns": 0.05374817108683616,
+        "elias_fano_ns": 3.091436685599733,
+        "elias_fano_iqr_ns": 0.2717201247354937,
+        "ratio": 2.505206828717188,
+        "speedup": 0.39916863890717497
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 1.25256409856032,
-        "elias_fano_ns": 1.8861748794012894,
-        "ratio": 1.5058509832504645,
-        "speedup": 0.6640763336631381
+        "baseline_ns": 1.247689861014803,
+        "baseline_iqr_ns": 0.05638216406885954,
+        "elias_fano_ns": 1.9591454438203688,
+        "elias_fano_iqr_ns": 0.3932517760508838,
+        "ratio": 1.5702182930515332,
+        "speedup": 0.6368541268594053
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 356952.25,
-        "elias_fano_ns": 356953.1904761905,
-        "ratio": 1.0000026347394937,
-        "speedup": 0.9999973652674481
+        "baseline_ns": 330129.95238095237,
+        "baseline_iqr_ns": 11386.238095238106,
+        "elias_fano_ns": 330456.4285714286,
+        "elias_fano_iqr_ns": 7355.57142857142,
+        "ratio": 1.0009889323526133,
+        "speedup": 0.9990120446683771
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 14435240.0,
-        "elias_fano_ns": 12731370.0,
-        "ratio": 0.8819645534123437,
-        "speedup": 1.1338324155216604
+        "baseline_ns": 11367317.0,
+        "baseline_iqr_ns": 272115.0,
+        "elias_fano_ns": 11434417.0,
+        "elias_fano_iqr_ns": 254356.0,
+        "ratio": 1.005902888078163,
+        "speedup": 0.9941317515357364
       }
     },
     {
@@ -137,52 +153,68 @@
       "memory_retained_ratio": 0.85,
       "memory_peak_ratio": 0.25,
       "build": {
-        "baseline_ns": 6885.6872909699,
-        "elias_fano_ns": 6790.293257514216,
-        "ratio": 0.9861460404133098,
-        "speedup": 1.0140485881592993
+        "baseline_ns": 6212.765258215963,
+        "baseline_iqr_ns": 115.32003129890381,
+        "elias_fano_ns": 6533.980198019802,
+        "elias_fano_iqr_ns": 76.35726072607213,
+        "ratio": 1.051702410513427,
+        "speedup": 0.9508393153837248
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.6845006597680394,
-        "elias_fano_ns": 0.712377141423288,
-        "ratio": 1.0407252809145506,
-        "speedup": 0.9608683658777245
+        "baseline_ns": 0.6532099192582348,
+        "baseline_iqr_ns": 0.021045663402951886,
+        "elias_fano_ns": 0.6539922381615485,
+        "elias_fano_iqr_ns": 0.010210031063833336,
+        "ratio": 1.0011976531284186,
+        "speedup": 0.998803779528771
       },
       "random_converter_per_op": {
-        "baseline_ns": 2.592058099051679,
-        "elias_fano_ns": 2.956509539842873,
-        "ratio": 1.140603114152623,
-        "speedup": 0.8767291510885626
+        "baseline_ns": 2.05846150663536,
+        "baseline_iqr_ns": 0.6334163112522426,
+        "elias_fano_ns": 2.9219054042030255,
+        "elias_fano_iqr_ns": 0.12612171159100916,
+        "ratio": 1.4194607937940018,
+        "speedup": 0.7044928640312443
       },
       "random_stateless_per_op": {
-        "baseline_ns": 1.1860856520537237,
-        "elias_fano_ns": 1.3976500437310906,
-        "ratio": 1.1783719340260463,
-        "speedup": 0.8486284942169171
+        "baseline_ns": 1.073248938367273,
+        "baseline_iqr_ns": 0.02157555305404224,
+        "elias_fano_ns": 1.1051619746320769,
+        "elias_fano_iqr_ns": 0.1251677400691853,
+        "ratio": 1.0297349805100697,
+        "speedup": 0.9711236569866347
       },
       "reverse_random_per_op": {
-        "baseline_ns": 1.2888865971918426,
-        "elias_fano_ns": 2.8978296106652315,
-        "ratio": 2.248320074845117,
-        "speedup": 0.4447765294578391
+        "baseline_ns": 1.2612757592416746,
+        "baseline_iqr_ns": 0.038037428611670254,
+        "elias_fano_ns": 3.2752615617799967,
+        "elias_fano_iqr_ns": 0.14747369152097578,
+        "ratio": 2.5967846743912726,
+        "speedup": 0.38509161343322235
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 1.2486659134962064,
-        "elias_fano_ns": 2.1653886160828217,
-        "ratio": 1.7341617102526925,
-        "speedup": 0.5766474914581556
+        "baseline_ns": 1.2073390827801578,
+        "baseline_iqr_ns": 0.04188020151571514,
+        "elias_fano_ns": 1.9932833020990741,
+        "elias_fano_iqr_ns": 0.3310228130768271,
+        "ratio": 1.650972233508014,
+        "speedup": 0.6057037057947261
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 63033.78813559322,
-        "elias_fano_ns": 63302.65,
-        "ratio": 1.0042653610445944,
-        "speedup": 0.995752754988823
+        "baseline_ns": 56220.18320610687,
+        "baseline_iqr_ns": 2313.007633587782,
+        "elias_fano_ns": 56342.90151515151,
+        "elias_fano_iqr_ns": 2084.07575757576,
+        "ratio": 1.0021828158865074,
+        "speedup": 0.9978219384209093
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 2319571.125,
-        "elias_fano_ns": 2352823.5,
-        "ratio": 1.0143355703309163,
-        "speedup": 0.9858670338000279
+        "baseline_ns": 2016816.5,
+        "baseline_iqr_ns": 38750.80000000005,
+        "elias_fano_ns": 2014568.6,
+        "elias_fano_iqr_ns": 1553.8000000000466,
+        "ratio": 0.998885421653383,
+        "speedup": 1.0011158220176766
       }
     },
     {
@@ -226,52 +258,68 @@
       "memory_retained_ratio": 0.85,
       "memory_peak_ratio": 0.25,
       "build": {
-        "baseline_ns": 68.87966,
-        "elias_fano_ns": 201.0904778393352,
-        "ratio": 2.919446435120835,
-        "speedup": 0.3425306893697504
+        "baseline_ns": 62.38621657088556,
+        "baseline_iqr_ns": 2.6685144124168474,
+        "elias_fano_ns": 214.13692532043902,
+        "elias_fano_iqr_ns": 6.866221505871522,
+        "ratio": 3.4324396812415867,
+        "speedup": 0.29133796741281076
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.7124147874631443,
-        "elias_fano_ns": 0.714713967323933,
-        "ratio": 1.0032273050773917,
-        "speedup": 0.9967830769148148
+        "baseline_ns": 0.6446829918445639,
+        "baseline_iqr_ns": 0.025719674191289843,
+        "elias_fano_ns": 0.6496154919208443,
+        "elias_fano_iqr_ns": 0.026271256920059827,
+        "ratio": 1.0076510473188809,
+        "speedup": 0.9924070467259093
       },
       "random_converter_per_op": {
-        "baseline_ns": 2.203529384193546,
-        "elias_fano_ns": 2.739913254180168,
-        "ratio": 1.2434203391315017,
-        "speedup": 0.8042332657180719
+        "baseline_ns": 2.0682737123785158,
+        "baseline_iqr_ns": 0.19937565411960034,
+        "elias_fano_ns": 2.6722484408073925,
+        "elias_fano_iqr_ns": 0.21967487251330065,
+        "ratio": 1.2920187617403431,
+        "speedup": 0.7739825686842231
       },
       "random_stateless_per_op": {
-        "baseline_ns": 1.184017355592744,
-        "elias_fano_ns": 1.350807724926919,
-        "ratio": 1.1408681794623494,
-        "speedup": 0.8765254549138748
+        "baseline_ns": 1.1443545075339923,
+        "baseline_iqr_ns": 0.05013895770032706,
+        "elias_fano_ns": 1.149107392950631,
+        "elias_fano_iqr_ns": 0.12628137827636854,
+        "ratio": 1.0041533330671113,
+        "speedup": 0.9958638457590683
       },
       "reverse_random_per_op": {
-        "baseline_ns": 1.2875829658119309,
-        "elias_fano_ns": 1.9792823338772998,
-        "ratio": 1.5372076102522787,
-        "speedup": 0.650530216823403
+        "baseline_ns": 1.25220948554667,
+        "baseline_iqr_ns": 0.01625183940939756,
+        "elias_fano_ns": 2.525513130338552,
+        "elias_fano_iqr_ns": 0.191403297635246,
+        "ratio": 2.0168455513943044,
+        "speedup": 0.4958237874529712
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 1.2430465143523322,
-        "elias_fano_ns": 1.9060445358614362,
-        "ratio": 1.5333654162206052,
-        "speedup": 0.6521602674884707
+        "baseline_ns": 1.267475153435659,
+        "baseline_iqr_ns": 0.09568785502592747,
+        "elias_fano_ns": 2.1625170019328515,
+        "elias_fano_iqr_ns": 0.30233100566839566,
+        "ratio": 1.7061612577343732,
+        "speedup": 0.5861110697871015
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 557.9807852193995,
-        "elias_fano_ns": 496.37458359912114,
-        "ratio": 0.8895908188020226,
-        "speedup": 1.1241123209282455
+        "baseline_ns": 460.5096572361262,
+        "baseline_iqr_ns": 5.703210010881378,
+        "elias_fano_ns": 588.0633759902498,
+        "elias_fano_iqr_ns": 24.49993906154782,
+        "ratio": 1.276983808590838,
+        "speedup": 0.7830952853689728
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 7113.204626334519,
-        "elias_fano_ns": 7461.723891810669,
-        "ratio": 1.0489960972282255,
-        "speedup": 0.953292393215105
+        "baseline_ns": 6732.067608476286,
+        "baseline_iqr_ns": 332.4080053817697,
+        "elias_fano_ns": 7249.43282051282,
+        "elias_fano_iqr_ns": 266.6570940170941,
+        "ratio": 1.0768508639730718,
+        "speedup": 0.9286336979946058
       }
     },
     {
@@ -315,52 +363,68 @@
       "memory_retained_ratio": 0.85,
       "memory_peak_ratio": 0.25,
       "build": {
-        "baseline_ns": 9323.898942420681,
-        "elias_fano_ns": 9214.282079646018,
-        "ratio": 0.9882434522884046,
-        "speedup": 1.0118964084046007
+        "baseline_ns": 8473.325878594249,
+        "baseline_iqr_ns": 87.18317358892455,
+        "elias_fano_ns": 8761.03013392857,
+        "elias_fano_iqr_ns": 150.7734375,
+        "ratio": 1.0339541119339142,
+        "speedup": 0.9671609101970625
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.6789739969038953,
-        "elias_fano_ns": 0.6821187767589288,
-        "ratio": 1.0046316646430846,
-        "speedup": 0.9953896887724218
+        "baseline_ns": 0.6191005969289503,
+        "baseline_iqr_ns": 0.01890286774381178,
+        "elias_fano_ns": 0.6154437049671202,
+        "elias_fano_iqr_ns": 0.01604075115105874,
+        "ratio": 0.994093218485057,
+        "speedup": 1.005941878895366
       },
       "random_converter_per_op": {
-        "baseline_ns": 0.9396569595695868,
-        "elias_fano_ns": 0.9416890827621425,
-        "ratio": 1.0021626224036977,
-        "speedup": 0.997842044439344
+        "baseline_ns": 0.7750914657359135,
+        "baseline_iqr_ns": 0.033445728660332574,
+        "elias_fano_ns": 0.8828374692727124,
+        "elias_fano_iqr_ns": 0.05462874679857044,
+        "ratio": 1.139010695253236,
+        "speedup": 0.8779548815190628
       },
       "random_stateless_per_op": {
-        "baseline_ns": 1.7499665826272592,
-        "elias_fano_ns": 0.7912723629673489,
-        "ratio": 0.45216427034817785,
-        "speedup": 2.2115856240254783
+        "baseline_ns": 1.6319254385824682,
+        "baseline_iqr_ns": 0.04421374081190921,
+        "elias_fano_ns": 0.6970511135292113,
+        "elias_fano_iqr_ns": 0.12588800093726027,
+        "ratio": 0.4271341674376298,
+        "speedup": 2.341184752320289
       },
       "reverse_random_per_op": {
-        "baseline_ns": 2.08156499339445,
-        "elias_fano_ns": 1.9907487996905362,
-        "ratio": 0.9563711947538962,
-        "speedup": 1.0456191126263803
+        "baseline_ns": 1.9648099229556453,
+        "baseline_iqr_ns": 0.05484143580543188,
+        "elias_fano_ns": 1.8974892588614394,
+        "elias_fano_iqr_ns": 0.23423596860411178,
+        "ratio": 0.9657368057298203,
+        "speedup": 1.0354788116875036
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 2.017613843628405,
-        "elias_fano_ns": 1.7908592282010796,
-        "ratio": 0.8876124803844834,
-        "speedup": 1.1266177775765773
+        "baseline_ns": 1.9075301002372416,
+        "baseline_iqr_ns": 0.12043228445723297,
+        "elias_fano_ns": 1.762711245731376,
+        "elias_fano_iqr_ns": 0.18200891296099275,
+        "ratio": 0.9240804354867825,
+        "speedup": 1.0821568789877312
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 127441.2,
-        "elias_fano_ns": 123069.34426229508,
-        "ratio": 0.9656951147846622,
-        "speedup": 1.0355235153312208
+        "baseline_ns": 111191.69230769231,
+        "baseline_iqr_ns": 530.9076923076937,
+        "elias_fano_ns": 115316.40298507463,
+        "elias_fano_iqr_ns": 2991.1492537313316,
+        "ratio": 1.0370954933032974,
+        "speedup": 0.9642313619692406
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 4127161.5,
-        "elias_fano_ns": 4140247.25,
-        "ratio": 1.0031706416140973,
-        "speedup": 0.996839379580531
+        "baseline_ns": 3728033.2,
+        "baseline_iqr_ns": 41181.59999999963,
+        "elias_fano_ns": 3743571.6,
+        "elias_fano_iqr_ns": 57078.0,
+        "ratio": 1.0041679886327193,
+        "speedup": 0.9958493113902243
       }
     },
     {
@@ -404,52 +468,68 @@
       "memory_retained_ratio": 0.2880116959064328,
       "memory_peak_ratio": 0.3330078125,
       "build": {
-        "baseline_ns": 232201.375,
-        "elias_fano_ns": 237747.4411764706,
-        "ratio": 1.023884725818142,
-        "speedup": 0.9766724464035179
+        "baseline_ns": 211668.4411764706,
+        "baseline_iqr_ns": 3022.941176470602,
+        "elias_fano_ns": 212941.94285714286,
+        "elias_fano_iqr_ns": 9399.828571428574,
+        "ratio": 1.0060164929339208,
+        "speedup": 0.994019488769638
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 1.0374945849981412,
-        "elias_fano_ns": 1.7945644592119687,
-        "ratio": 1.7297097114152011,
-        "speedup": 0.5781316907689831
+        "baseline_ns": 0.9983891781847549,
+        "baseline_iqr_ns": 0.025616340402621285,
+        "elias_fano_ns": 1.6913866504144817,
+        "elias_fano_iqr_ns": 0.06447164621755963,
+        "ratio": 1.6941155687301386,
+        "speedup": 0.5902785019262717
       },
       "random_converter_per_op": {
-        "baseline_ns": 33.059917052939745,
-        "elias_fano_ns": 42.67836328643843,
-        "ratio": 1.2909398174864264,
-        "speedup": 0.7746294493782739
+        "baseline_ns": 31.624696652585357,
+        "baseline_iqr_ns": 0.8346580038777169,
+        "elias_fano_ns": 44.07488312904268,
+        "elias_fano_iqr_ns": 3.872803518326812,
+        "ratio": 1.3936855620539053,
+        "speedup": 0.7175219627921507
       },
       "random_stateless_per_op": {
-        "baseline_ns": 11.233035445353206,
-        "elias_fano_ns": 23.590757777270618,
-        "ratio": 2.100123149440382,
-        "speedup": 0.47616255278480657
+        "baseline_ns": 10.20958905966225,
+        "baseline_iqr_ns": 0.12856929874495293,
+        "elias_fano_ns": 22.194271154017432,
+        "elias_fano_iqr_ns": 2.2211960331013785,
+        "ratio": 2.1738652774680487,
+        "speedup": 0.4600101075098468
       },
       "reverse_random_per_op": {
-        "baseline_ns": 12.988755572312536,
-        "elias_fano_ns": 51.97043037756698,
-        "ratio": 4.0011862636286475,
-        "speedup": 0.2499258805045249
+        "baseline_ns": 11.82416840014378,
+        "baseline_iqr_ns": 0.20238591892090874,
+        "elias_fano_ns": 45.622539515414545,
+        "elias_fano_iqr_ns": 3.960240623515368,
+        "ratio": 3.85841422174432,
+        "speedup": 0.2591738321832947
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 12.761056703725647,
-        "elias_fano_ns": 36.600704674686135,
-        "ratio": 2.86815626044514,
-        "speedup": 0.34865603865139455
+        "baseline_ns": 11.946693528712746,
+        "baseline_iqr_ns": 0.1694024506370564,
+        "elias_fano_ns": 32.78706830506371,
+        "elias_fano_iqr_ns": 1.083631865709652,
+        "ratio": 2.7444470912611174,
+        "speedup": 0.3643721182252721
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 732739.875,
-        "elias_fano_ns": 738554.0,
-        "ratio": 1.0079347735784134,
-        "speedup": 0.992127691407805
+        "baseline_ns": 672000.9090909091,
+        "baseline_iqr_ns": 21189.45454545447,
+        "elias_fano_ns": 672147.3636363636,
+        "elias_fano_iqr_ns": 121160.2727272727,
+        "ratio": 1.0002179380168588,
+        "speedup": 0.9997821094697712
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 32301311.0,
-        "elias_fano_ns": 33676050.0,
-        "ratio": 1.042559851518101,
-        "speedup": 0.9591775460601822
+        "baseline_ns": 24307276.0,
+        "baseline_iqr_ns": 767319.0,
+        "elias_fano_ns": 24475225.0,
+        "elias_fano_iqr_ns": 710881.0,
+        "ratio": 1.0069094126384215,
+        "speedup": 0.9931379997528113
       }
     },
     {
@@ -493,52 +573,68 @@
       "memory_retained_ratio": 0.65,
       "memory_peak_ratio": 0.0,
       "build": {
-        "baseline_ns": 3195.985383678441,
-        "elias_fano_ns": 3029.8553811659194,
-        "ratio": 0.9480191607380528,
-        "speedup": 1.0548310006956811
+        "baseline_ns": 2883.253463122426,
+        "baseline_iqr_ns": 166.38786971171885,
+        "elias_fano_ns": 2916.797795515013,
+        "elias_fano_iqr_ns": 144.94108703914844,
+        "ratio": 1.011634194780871,
+        "speedup": 0.9884996030769887
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.12074208434387543,
-        "elias_fano_ns": 0.12011009470070895,
-        "ratio": 0.9947657881955511,
-        "speedup": 1.0052617529337669
+        "baseline_ns": 0.14908926418161705,
+        "baseline_iqr_ns": 0.0478917885070502,
+        "elias_fano_ns": 0.12088347774796522,
+        "elias_fano_iqr_ns": 0.025207854489035064,
+        "ratio": 0.8108127598021263,
+        "speedup": 1.233330368708114
       },
       "random_converter_per_op": {
-        "baseline_ns": 0.1207136579874351,
-        "elias_fano_ns": 0.12236326067063899,
-        "ratio": 1.0136654187331113,
-        "speedup": 0.9865188074086708
+        "baseline_ns": 0.1432339509948085,
+        "baseline_iqr_ns": 0.012951911992186427,
+        "elias_fano_ns": 0.10878721044398722,
+        "elias_fano_iqr_ns": 0.005709108890724193,
+        "ratio": 0.7595071537748072,
+        "speedup": 1.3166432929958929
       },
       "random_stateless_per_op": {
-        "baseline_ns": 0.14530783459309168,
-        "elias_fano_ns": 0.3426783582565589,
-        "ratio": 2.358292374366239,
-        "speedup": 0.4240356331003009
+        "baseline_ns": 0.15478897854671977,
+        "baseline_iqr_ns": 0.005624705882095293,
+        "elias_fano_ns": 0.29704525580537267,
+        "elias_fano_iqr_ns": 0.018423397374645323,
+        "ratio": 1.919033632718985,
+        "speedup": 0.5210956092432569
       },
       "reverse_random_per_op": {
-        "baseline_ns": 0.11933607053710377,
-        "elias_fano_ns": 1.703269840860437,
-        "ratio": 14.272883573209823,
-        "speedup": 0.0700629270091573
+        "baseline_ns": 0.11501806261586144,
+        "baseline_iqr_ns": 0.00551722171532848,
+        "elias_fano_ns": 1.6756446977827373,
+        "elias_fano_iqr_ns": 0.030339708645169106,
+        "ratio": 14.568535234149035,
+        "speedup": 0.06864108051549159
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 0.119781392905143,
-        "elias_fano_ns": 1.7266200909801117,
-        "ratio": 14.414760499132386,
-        "speedup": 0.06937333437209652
+        "baseline_ns": 0.11720959799194258,
+        "baseline_iqr_ns": 0.04323887905233126,
+        "elias_fano_ns": 1.688123877082446,
+        "elias_fano_iqr_ns": 0.27404891636926165,
+        "ratio": 14.402607858091057,
+        "speedup": 0.0694318702455141
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 0.39004,
-        "elias_fano_ns": 0.66758,
-        "ratio": 1.7115680443031482,
-        "speedup": 0.5842595643967765
+        "baseline_ns": 0.6071,
+        "baseline_iqr_ns": 0.0008199999999999319,
+        "elias_fano_ns": 0.60724,
+        "elias_fano_iqr_ns": 0.000520000000000076,
+        "ratio": 1.0002306045132598,
+        "speedup": 0.9997694486529214
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 523099.1842105263,
-        "elias_fano_ns": 523933.8461538461,
-        "ratio": 1.0015956093385607,
-        "speedup": 0.9984069325747
+        "baseline_ns": 492890.63636363635,
+        "baseline_iqr_ns": 14592.04545454547,
+        "elias_fano_ns": 486094.0,
+        "elias_fano_iqr_ns": 6962.204545454588,
+        "ratio": 0.9862106604138813,
+        "speedup": 1.013982144119525
       }
     },
     {
@@ -582,52 +678,68 @@
       "memory_retained_ratio": 0.28488372093023256,
       "memory_peak_ratio": 0.5,
       "build": {
-        "baseline_ns": 18363.14318181818,
-        "elias_fano_ns": 20490.885416666668,
-        "ratio": 1.1158702632649087,
-        "speedup": 0.8961615278411618
+        "baseline_ns": 15938.41237113402,
+        "baseline_iqr_ns": 955.2639175257755,
+        "elias_fano_ns": 19610.575539568345,
+        "elias_fano_iqr_ns": 1179.2302158273378,
+        "ratio": 1.230397048521907,
+        "speedup": 0.812745772757919
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.9000501994306357,
-        "elias_fano_ns": 1.4192657705548803,
-        "ratio": 1.5768740137524508,
-        "speedup": 0.6341660724183811
+        "baseline_ns": 0.8439685406059606,
+        "baseline_iqr_ns": 0.04150963662117435,
+        "elias_fano_ns": 1.287821919397592,
+        "elias_fano_iqr_ns": 0.017684131074218623,
+        "ratio": 1.5259122318385816,
+        "speedup": 0.65534568708129
       },
       "random_converter_per_op": {
-        "baseline_ns": 31.8238572086982,
-        "elias_fano_ns": 40.0160196968728,
-        "ratio": 1.2574220476936873,
-        "speedup": 0.7952779274342768
+        "baseline_ns": 28.659215522478735,
+        "baseline_iqr_ns": 0.812200030376669,
+        "elias_fano_ns": 40.00771278134583,
+        "elias_fano_iqr_ns": 3.695683619741949,
+        "ratio": 1.3959807361079353,
+        "speedup": 0.7163422632808318
       },
       "random_stateless_per_op": {
-        "baseline_ns": 8.516914142142225,
-        "elias_fano_ns": 31.351049484192217,
-        "ratio": 3.681033876937336,
-        "speedup": 0.2716628081760584
+        "baseline_ns": 7.699503810891417,
+        "baseline_iqr_ns": 0.5836703855075669,
+        "elias_fano_ns": 27.666766892518073,
+        "elias_fano_iqr_ns": 1.0631216920320448,
+        "ratio": 3.593318163357715,
+        "speedup": 0.2782943103111045
       },
       "reverse_random_per_op": {
-        "baseline_ns": 10.596987913282598,
-        "elias_fano_ns": 71.8312113687992,
-        "ratio": 6.778455534403668,
-        "speedup": 0.1475262314438085
+        "baseline_ns": 9.901896038348044,
+        "baseline_iqr_ns": 0.18575434286248438,
+        "elias_fano_ns": 67.77133376951116,
+        "elias_fano_iqr_ns": 3.975035050004678,
+        "ratio": 6.844278460109707,
+        "speedup": 0.14610743934927087
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 10.304504700390101,
-        "elias_fano_ns": 48.53393233996291,
-        "ratio": 4.709972361711431,
-        "speedup": 0.21231547092064817
+        "baseline_ns": 9.798464015999349,
+        "baseline_iqr_ns": 0.22577104420168936,
+        "elias_fano_ns": 45.20498177399757,
+        "elias_fano_iqr_ns": 2.76888821385176,
+        "ratio": 4.613476326512497,
+        "speedup": 0.21675628728237956
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 186797.4,
-        "elias_fano_ns": 195189.575,
-        "ratio": 1.0449266156809465,
-        "speedup": 0.9570050039813857
+        "baseline_ns": 172999.9534883721,
+        "baseline_iqr_ns": 6383.0697674418625,
+        "elias_fano_ns": 177443.9756097561,
+        "elias_fano_iqr_ns": 3755.7804878048773,
+        "ratio": 1.0256879960472516,
+        "speedup": 0.9749553508023426
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 6134997.333333333,
-        "elias_fano_ns": 6126066.0,
-        "ratio": 0.9985441993128821,
-        "speedup": 1.0014579231326162
+        "baseline_ns": 5683814.333333333,
+        "baseline_iqr_ns": 254420.66666666698,
+        "elias_fano_ns": 5722340.666666667,
+        "elias_fano_iqr_ns": 59694.333333333954,
+        "ratio": 1.0067782533126377,
+        "speedup": 0.993267382077101
       }
     },
     {
@@ -671,52 +783,68 @@
       "memory_retained_ratio": 0.10435737824972538,
       "memory_peak_ratio": 0.124420166015625,
       "build": {
-        "baseline_ns": 265243.8965517241,
-        "elias_fano_ns": 269907.275862069,
-        "ratio": 1.0175814764108455,
-        "speedup": 0.9827222912185294
+        "baseline_ns": 220230.52777777778,
+        "baseline_iqr_ns": 2714.75,
+        "elias_fano_ns": 269520.5517241379,
+        "elias_fano_iqr_ns": 5084.482758620696,
+        "ratio": 1.223811042200725,
+        "speedup": 0.8171196087606339
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 14.254631375392798,
-        "elias_fano_ns": 12.912534166341272,
-        "ratio": 0.9058483398337235,
-        "speedup": 1.10393755336965
+        "baseline_ns": 13.136809761175243,
+        "baseline_iqr_ns": 0.8670947960288053,
+        "elias_fano_ns": 12.79711790371689,
+        "elias_fano_iqr_ns": 1.3405654319359908,
+        "ratio": 0.9741419824421691,
+        "speedup": 1.0265444032018873
       },
       "random_converter_per_op": {
-        "baseline_ns": 76.83359364831446,
-        "elias_fano_ns": 49.603002342193655,
-        "ratio": 0.6455900340837673,
-        "speedup": 1.5489706271863655
+        "baseline_ns": 67.12523740460652,
+        "baseline_iqr_ns": 1.8220846714320373,
+        "elias_fano_ns": 45.477251363038164,
+        "elias_fano_iqr_ns": 1.747804367093707,
+        "ratio": 0.6774985552589979,
+        "speedup": 1.4760179076953375
       },
       "random_stateless_per_op": {
-        "baseline_ns": 20.258098366250053,
-        "elias_fano_ns": 27.79489393049944,
-        "ratio": 1.3720386498273536,
-        "speedup": 0.7288424419573253
+        "baseline_ns": 17.236379948308883,
+        "baseline_iqr_ns": 0.7295513285361004,
+        "elias_fano_ns": 24.480152974895542,
+        "elias_fano_iqr_ns": 4.176715356193238,
+        "ratio": 1.4202606955932977,
+        "speedup": 0.7040960882060188
       },
       "reverse_random_per_op": {
-        "baseline_ns": 23.685753786471874,
-        "elias_fano_ns": 120.97240926827584,
-        "ratio": 5.107391149922755,
-        "speedup": 0.19579467689979532
+        "baseline_ns": 22.939371699997963,
+        "baseline_iqr_ns": 1.0103153731678027,
+        "elias_fano_ns": 120.46455333402398,
+        "elias_fano_iqr_ns": 1.781967609378782,
+        "ratio": 5.251432118955319,
+        "speedup": 0.19042424568156327
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 21.119804311042447,
-        "elias_fano_ns": 94.79520183708001,
-        "ratio": 4.488450765972132,
-        "speedup": 0.2227940222896518
+        "baseline_ns": 20.055502504565176,
+        "baseline_iqr_ns": 1.050031471602562,
+        "elias_fano_ns": 89.22989869690376,
+        "elias_fano_iqr_ns": 3.9231766541411304,
+        "ratio": 4.449147992008308,
+        "speedup": 0.22476213463706526
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 125295.09615384616,
-        "elias_fano_ns": 177704.77777777778,
-        "ratio": 1.418289966908037,
-        "speedup": 0.7050744370561007
+        "baseline_ns": 119252.91803278688,
+        "baseline_iqr_ns": 7960.213114754093,
+        "elias_fano_ns": 170326.5,
+        "elias_fano_iqr_ns": 8162.54545454547,
+        "ratio": 1.4282795155852803,
+        "speedup": 0.700143066597311
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 1712234.3333333333,
-        "elias_fano_ns": 1803648.2727272727,
-        "ratio": 1.0533886849564436,
-        "speedup": 0.9493172029290868
+        "baseline_ns": 1499982.5384615385,
+        "baseline_iqr_ns": 36504.84615384601,
+        "elias_fano_ns": 1611555.0833333333,
+        "elias_fano_iqr_ns": 35431.333333333256,
+        "ratio": 1.0743825624705134,
+        "speedup": 0.9307671540205634
       }
     },
     {
@@ -760,52 +888,68 @@
       "memory_retained_ratio": 0.23846153846153847,
       "memory_peak_ratio": 0.68359375,
       "build": {
-        "baseline_ns": 8009.5897196261685,
-        "elias_fano_ns": 9119.644943820225,
-        "ratio": 1.1385907721932438,
-        "speedup": 0.8782786795941802
+        "baseline_ns": 7075.165040650407,
+        "baseline_iqr_ns": 628.0682926829268,
+        "elias_fano_ns": 8841.266798418972,
+        "elias_fano_iqr_ns": 77.32312252964402,
+        "ratio": 1.2496198671863366,
+        "speedup": 0.8002433590077401
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.8456935402906418,
-        "elias_fano_ns": 1.1185176909427084,
-        "ratio": 1.3226040375787953,
-        "speedup": 0.7560841881525137
+        "baseline_ns": 0.7827814557829141,
+        "baseline_iqr_ns": 0.019915852742299123,
+        "elias_fano_ns": 1.0122393266021958,
+        "elias_fano_iqr_ns": 0.06824331260277317,
+        "ratio": 1.2931314597760686,
+        "speedup": 0.7733165815741346
       },
       "random_converter_per_op": {
-        "baseline_ns": 23.94364710235889,
-        "elias_fano_ns": 30.60639174821923,
-        "ratio": 1.2782677433131704,
-        "speedup": 0.7823087183660584
+        "baseline_ns": 23.904272162293555,
+        "baseline_iqr_ns": 1.2622226017947895,
+        "elias_fano_ns": 29.973554711140654,
+        "elias_fano_iqr_ns": 3.462145188653974,
+        "ratio": 1.2538994915904926,
+        "speedup": 0.7975120866598031
       },
       "random_stateless_per_op": {
-        "baseline_ns": 7.573455065433675,
-        "elias_fano_ns": 22.9191703127532,
-        "ratio": 3.0262502536470506,
-        "speedup": 0.3304419384334992
+        "baseline_ns": 7.201067545434812,
+        "baseline_iqr_ns": 0.08674995111643025,
+        "elias_fano_ns": 22.19110590117145,
+        "elias_fano_iqr_ns": 2.2851357285116123,
+        "ratio": 3.081641126285466,
+        "speedup": 0.3245024190098914
       },
       "reverse_random_per_op": {
-        "baseline_ns": 9.06291577487494,
-        "elias_fano_ns": 46.13558580456976,
-        "ratio": 5.090589712029669,
-        "speedup": 0.19644089517504842
+        "baseline_ns": 8.139141743767203,
+        "baseline_iqr_ns": 0.4755300701656333,
+        "elias_fano_ns": 43.14871670219264,
+        "elias_fano_iqr_ns": 1.6196103361878755,
+        "ratio": 5.301384109108935,
+        "speedup": 0.18862998406053652
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 8.556959624830268,
-        "elias_fano_ns": 35.20396987736307,
-        "ratio": 4.114074556950052,
-        "speedup": 0.24306803052722137
+        "baseline_ns": 7.911612189844338,
+        "baseline_iqr_ns": 0.3660975911998241,
+        "elias_fano_ns": 32.29557196180055,
+        "elias_fano_iqr_ns": 0.5215304499723992,
+        "ratio": 4.082046893458256,
+        "speedup": 0.24497513774341123
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 25692.063063063062,
-        "elias_fano_ns": 26357.12890625,
-        "ratio": 1.0258860427655998,
-        "speedup": 0.9747671362251739
+        "baseline_ns": 23309.594594594593,
+        "baseline_iqr_ns": 466.65765765765536,
+        "elias_fano_ns": 24423.685185185186,
+        "elias_fano_iqr_ns": 1229.398148148146,
+        "ratio": 1.0477953653835295,
+        "speedup": 0.954384828409663
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 539394.9743589744,
-        "elias_fano_ns": 518339.9736842105,
-        "ratio": 0.960965523084849,
-        "speedup": 1.0406200596977135
+        "baseline_ns": 459553.9767441861,
+        "baseline_iqr_ns": 16292.488372093008,
+        "elias_fano_ns": 464439.4651162791,
+        "elias_fano_iqr_ns": 28722.79069767444,
+        "ratio": 1.010630934817941,
+        "speedup": 0.989480893121626
       }
     },
     {
@@ -849,52 +993,68 @@
       "memory_retained_ratio": 0.07365853658536585,
       "memory_peak_ratio": 0.190185546875,
       "build": {
-        "baseline_ns": 62282.90977443609,
-        "elias_fano_ns": 23770.932153392332,
-        "ratio": 0.38166059099488425,
-        "speedup": 2.6201290455304145
+        "baseline_ns": 40570.64361702128,
+        "baseline_iqr_ns": 876.4414893617068,
+        "elias_fano_ns": 27640.208835341364,
+        "elias_fano_iqr_ns": 3035.9718875502003,
+        "ratio": 0.6812859341414295,
+        "speedup": 1.4678124850180865
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 2.2301181745016123,
-        "elias_fano_ns": 4.8693882234303185,
-        "ratio": 2.183466454426134,
-        "speedup": 0.4579873430035467
+        "baseline_ns": 2.2670104050698687,
+        "baseline_iqr_ns": 0.05535146147611947,
+        "elias_fano_ns": 5.602445509525156,
+        "elias_fano_iqr_ns": 0.30040504819265923,
+        "ratio": 2.47129236680874,
+        "speedup": 0.4046465782158072
       },
       "random_converter_per_op": {
-        "baseline_ns": 40.65720587844482,
-        "elias_fano_ns": 42.919510218182786,
-        "ratio": 1.0556433795893823,
-        "speedup": 0.947289604931709
+        "baseline_ns": 38.07144489622365,
+        "baseline_iqr_ns": 0.9085811475192074,
+        "elias_fano_ns": 44.252700440215385,
+        "elias_fano_iqr_ns": 6.499873947135377,
+        "ratio": 1.162359363056506,
+        "speedup": 0.860319133465256
       },
       "random_stateless_per_op": {
-        "baseline_ns": 12.422453595075977,
-        "elias_fano_ns": 36.92245532511019,
-        "ratio": 2.9722353190955406,
-        "speedup": 0.3364471156019715
+        "baseline_ns": 11.567051922033366,
+        "baseline_iqr_ns": 0.2708103478871404,
+        "elias_fano_ns": 31.418194352603518,
+        "elias_fano_iqr_ns": 0.29501807898476073,
+        "ratio": 2.7161799362858337,
+        "speedup": 0.36816412147106237
       },
       "reverse_random_per_op": {
-        "baseline_ns": 14.319364451978624,
-        "elias_fano_ns": 90.58154614791783,
-        "ratio": 6.325807716654732,
-        "speedup": 0.15808257929926908
+        "baseline_ns": 13.020764068293811,
+        "baseline_iqr_ns": 0.16633588402913801,
+        "elias_fano_ns": 85.44891174360201,
+        "elias_fano_iqr_ns": 2.6281033245634973,
+        "ratio": 6.562511331548833,
+        "speedup": 0.1523806892633567
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 14.109099733413409,
-        "elias_fano_ns": 70.70966643975493,
-        "ratio": 5.01163559516835,
-        "speedup": 0.1995356567752225
+        "baseline_ns": 13.419407569088165,
+        "baseline_iqr_ns": 1.713668424328917,
+        "elias_fano_ns": 66.97426782901302,
+        "elias_fano_iqr_ns": 3.7541587971859656,
+        "ratio": 4.99085130876339,
+        "speedup": 0.2003666184652925
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 5668.834389140272,
-        "elias_fano_ns": 6288.450751252087,
-        "ratio": 1.1093022514996747,
-        "speedup": 0.901467565443135
+        "baseline_ns": 5407.825229960578,
+        "baseline_iqr_ns": 327.54007884362727,
+        "elias_fano_ns": 5860.677655677656,
+        "elias_fano_iqr_ns": 545.727716727717,
+        "ratio": 1.0837402109831826,
+        "speedup": 0.922730364588749
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 174492.9115044248,
-        "elias_fano_ns": 132417.78289473685,
-        "ratio": 0.7588719894296624,
-        "speedup": 1.3177453034622608
+        "baseline_ns": 154729.61538461538,
+        "baseline_iqr_ns": 7195.73076923078,
+        "elias_fano_ns": 142190.03472222222,
+        "elias_fano_iqr_ns": 5519.201388888876,
+        "ratio": 0.9189581087549193,
+        "speedup": 1.0881888852962873
       }
     },
     {
@@ -938,52 +1098,68 @@
       "memory_retained_ratio": 0.08201122772760557,
       "memory_peak_ratio": 0.135986328125,
       "build": {
-        "baseline_ns": 262885.5862068966,
-        "elias_fano_ns": 135563.61666666667,
-        "ratio": 0.5156753499599449,
-        "speedup": 1.9392045791556158
+        "baseline_ns": 220053.0588235294,
+        "baseline_iqr_ns": 2682.029411764699,
+        "elias_fano_ns": 155184.76,
+        "elias_fano_iqr_ns": 5963.960000000021,
+        "ratio": 0.7052151914164018,
+        "speedup": 1.41800688948792
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 11.374246806459388,
-        "elias_fano_ns": 26.646300313328513,
-        "ratio": 2.3426870162687337,
-        "speedup": 0.4268602647539019
+        "baseline_ns": 10.141997479147651,
+        "baseline_iqr_ns": 0.8025556227256043,
+        "elias_fano_ns": 25.78822067635741,
+        "elias_fano_iqr_ns": 1.7273958826804972,
+        "ratio": 2.5427161394369318,
+        "speedup": 0.39328023466333273
       },
       "random_converter_per_op": {
-        "baseline_ns": 69.72261946207475,
-        "elias_fano_ns": 44.16798559224445,
-        "ratio": 0.6334814430813144,
-        "speedup": 1.578578206073258
+        "baseline_ns": 64.30263517313409,
+        "baseline_iqr_ns": 2.5924881497549634,
+        "elias_fano_ns": 44.798610724858015,
+        "elias_fano_iqr_ns": 0.9634141065811335,
+        "ratio": 0.6966839011222212,
+        "speedup": 1.4353711897019523
       },
       "random_stateless_per_op": {
-        "baseline_ns": 17.749044520194193,
-        "elias_fano_ns": 36.5017560169404,
-        "ratio": 2.0565476623493777,
-        "speedup": 0.4862517987342005
+        "baseline_ns": 16.695583322875773,
+        "baseline_iqr_ns": 1.1723924315129217,
+        "elias_fano_ns": 31.96368952183344,
+        "elias_fano_iqr_ns": 1.868024772863027,
+        "ratio": 1.9144997155048653,
+        "speedup": 0.5223296675895791
       },
       "reverse_random_per_op": {
-        "baseline_ns": 22.660763047084345,
-        "elias_fano_ns": 115.04442837631558,
-        "ratio": 5.076811762131629,
-        "speedup": 0.19697401575120138
+        "baseline_ns": 21.121203587421192,
+        "baseline_iqr_ns": 1.2935165100024122,
+        "elias_fano_ns": 108.54434803567125,
+        "elias_fano_iqr_ns": 4.6290069896360535,
+        "ratio": 5.139117550115147,
+        "speedup": 0.19458593625234238
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 18.88894972937683,
-        "elias_fano_ns": 89.58709327548806,
-        "ratio": 4.742830838083005,
-        "speedup": 0.21084454287730572
+        "baseline_ns": 17.754262222767935,
+        "baseline_iqr_ns": 0.7903654892972583,
+        "elias_fano_ns": 85.51912681196846,
+        "elias_fano_iqr_ns": 1.6650713310149285,
+        "ratio": 4.816822334768682,
+        "speedup": 0.2076057472126015
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 1337.8398115429918,
-        "elias_fano_ns": 1436.5950813323007,
-        "ratio": 1.0738169614457878,
-        "speedup": 0.9312574078301012
+        "baseline_ns": 1099.620494585421,
+        "baseline_iqr_ns": 83.81509616938752,
+        "elias_fano_ns": 1430.7259145757519,
+        "elias_fano_iqr_ns": 39.75119708868033,
+        "ratio": 1.301108811285992,
+        "speedup": 0.7685752270108895
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 342531.6666666667,
-        "elias_fano_ns": 218819.53846153847,
-        "ratio": 0.6388300988080083,
-        "speedup": 1.565361434700553
+        "baseline_ns": 301183.73333333334,
+        "baseline_iqr_ns": 15456.283333333326,
+        "elias_fano_ns": 242901.08333333334,
+        "elias_fano_iqr_ns": 8574.236111111095,
+        "ratio": 0.8064880551317956,
+        "speedup": 1.239943968961302
       }
     },
     {
@@ -1027,52 +1203,68 @@
       "memory_retained_ratio": 0.08762509153038808,
       "memory_peak_ratio": 0.10479736328125,
       "build": {
-        "baseline_ns": 75799.1294117647,
-        "elias_fano_ns": 72126.95,
-        "ratio": 0.951553804901686,
-        "speedup": 1.0509127228000728
+        "baseline_ns": 53335.973154362415,
+        "baseline_iqr_ns": 2721.2617449664394,
+        "elias_fano_ns": 86118.78571428571,
+        "elias_fano_iqr_ns": 4348.510204081627,
+        "ratio": 1.614647312519167,
+        "speedup": 0.6193302972398372
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 6.207570921985816,
-        "elias_fano_ns": 14.513557010365522,
-        "ratio": 2.338041271338806,
-        "speedup": 0.42770844649264095
+        "baseline_ns": 6.164493449566588,
+        "baseline_iqr_ns": 0.0982675827423165,
+        "elias_fano_ns": 13.493055262973105,
+        "elias_fano_iqr_ns": 0.6621796222175416,
+        "ratio": 2.188834390589185,
+        "speedup": 0.45686416674530705
       },
       "random_converter_per_op": {
-        "baseline_ns": 59.44776201733649,
-        "elias_fano_ns": 45.940281061203045,
-        "ratio": 0.7727840292424412,
-        "speedup": 1.2940226016061671
+        "baseline_ns": 54.233701849534135,
+        "baseline_iqr_ns": 1.3667779168404905,
+        "elias_fano_ns": 41.07179078014184,
+        "elias_fano_iqr_ns": 2.4516843971631204,
+        "ratio": 0.757311217554194,
+        "speedup": 1.32046109554483
       },
       "random_stateless_per_op": {
-        "baseline_ns": 16.395945328486004,
-        "elias_fano_ns": 27.576625832796047,
-        "ratio": 1.681917405816482,
-        "speedup": 0.5945595167406885
+        "baseline_ns": 14.85428809821801,
+        "baseline_iqr_ns": 0.283862764964141,
+        "elias_fano_ns": 26.151399776035834,
+        "elias_fano_iqr_ns": 2.8503670523827296,
+        "ratio": 1.7605286502537323,
+        "speedup": 0.5680112049615763
       },
       "reverse_random_per_op": {
-        "baseline_ns": 26.296004728132388,
-        "elias_fano_ns": 141.3123658847063,
-        "ratio": 5.373910118502732,
-        "speedup": 0.18608424367890583
+        "baseline_ns": 19.719346658070062,
+        "baseline_iqr_ns": 0.6238770685579205,
+        "elias_fano_ns": 110.8908096926714,
+        "elias_fano_iqr_ns": 4.605762411347527,
+        "ratio": 5.6234525218050155,
+        "speedup": 0.17782669918924113
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 19.191096154773966,
-        "elias_fano_ns": 95.34643026004728,
-        "ratio": 4.968263901711991,
-        "speedup": 0.20127755284002016
+        "baseline_ns": 17.975367807385986,
+        "baseline_iqr_ns": 0.8492804516973074,
+        "elias_fano_ns": 92.48081560283687,
+        "elias_fano_iqr_ns": 3.8868676122931447,
+        "ratio": 5.144863604117018,
+        "speedup": 0.1943686124545228
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 29857.279569892475,
-        "elias_fano_ns": 48284.52352941177,
-        "ratio": 1.6171775937048525,
-        "speedup": 0.6183612757761889
+        "baseline_ns": 26842.829545454544,
+        "baseline_iqr_ns": 1482.53787878788,
+        "elias_fano_ns": 44534.017964071856,
+        "elias_fano_iqr_ns": 771.3053892215539,
+        "ratio": 1.6590657064919248,
+        "speedup": 0.6027488821491516
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 326105.9193548387,
-        "elias_fano_ns": 369153.9428571428,
-        "ratio": 1.1320062622213956,
-        "speedup": 0.8833873392516817
+        "baseline_ns": 292521.41333333333,
+        "baseline_iqr_ns": 14441.986666666693,
+        "elias_fano_ns": 325784.28125,
+        "elias_fano_iqr_ns": 4428.4375,
+        "ratio": 1.1137108820090482,
+        "speedup": 0.8978991012425752
       }
     },
     {
@@ -1116,52 +1308,68 @@
       "memory_retained_ratio": 0.07371247254088358,
       "memory_peak_ratio": 0.0777587890625,
       "build": {
-        "baseline_ns": 55514.205673758865,
-        "elias_fano_ns": 60631.14179104478,
-        "ratio": 1.0921734546173043,
-        "speedup": 0.9156054798552106
+        "baseline_ns": 40689.748299319726,
+        "baseline_iqr_ns": 1409.2925170067974,
+        "elias_fano_ns": 65720.74782608695,
+        "elias_fano_iqr_ns": 4004.8434782608747,
+        "ratio": 1.6151672244968325,
+        "speedup": 0.619130938786556
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 3.903773440010347,
-        "elias_fano_ns": 15.11772872594407,
-        "ratio": 3.8725937758068256,
-        "speedup": 0.2582248637198353
+        "baseline_ns": 3.7542464576604786,
+        "baseline_iqr_ns": 0.1433256487492618,
+        "elias_fano_ns": 13.859508900133413,
+        "elias_fano_iqr_ns": 0.2718765399454348,
+        "ratio": 3.691688613530769,
+        "speedup": 0.2708787508065556
       },
       "random_converter_per_op": {
-        "baseline_ns": 57.4375133518479,
-        "elias_fano_ns": 44.62279648468865,
-        "ratio": 0.7768929029246185,
-        "speedup": 1.2871787040858442
+        "baseline_ns": 52.003129911475895,
+        "baseline_iqr_ns": 1.7837137138481793,
+        "elias_fano_ns": 45.084470138580066,
+        "elias_fano_iqr_ns": 4.775609668153031,
+        "ratio": 0.8669568584684546,
+        "speedup": 1.153459933135054
       },
       "random_stateless_per_op": {
-        "baseline_ns": 16.415387670403206,
-        "elias_fano_ns": 29.898648093171957,
-        "ratio": 1.821379348053957,
-        "speedup": 0.5490344452782143
+        "baseline_ns": 15.115037679835579,
+        "baseline_iqr_ns": 0.3132446393838926,
+        "elias_fano_ns": 29.060169164017072,
+        "elias_fano_iqr_ns": 2.60027754843923,
+        "ratio": 1.9225998492074674,
+        "speedup": 0.5201290327845491
       },
       "reverse_random_per_op": {
-        "baseline_ns": 20.745444696410456,
-        "elias_fano_ns": 109.61562000456725,
-        "ratio": 5.2838404579263525,
-        "speedup": 0.18925628204763223
+        "baseline_ns": 18.931811887490102,
+        "baseline_iqr_ns": 0.9189336922351821,
+        "elias_fano_ns": 101.1475079926924,
+        "elias_fano_iqr_ns": 2.4314769353733823,
+        "ratio": 5.342727288534351,
+        "speedup": 0.187170324441981
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 18.77726554768973,
-        "elias_fano_ns": 82.23683380637024,
-        "ratio": 4.379595825468224,
-        "speedup": 0.22833157210188218
+        "baseline_ns": 17.406768837803323,
+        "baseline_iqr_ns": 1.1221105782649516,
+        "elias_fano_ns": 75.55779477810763,
+        "elias_fano_iqr_ns": 2.462348709751083,
+        "ratio": 4.340713401904565,
+        "speedup": 0.23037687757990016
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 15460.911637931034,
-        "elias_fano_ns": 23867.1826625387,
-        "ratio": 1.543711213249815,
-        "speedup": 0.6477895550779889
+        "baseline_ns": 13877.550505050505,
+        "baseline_iqr_ns": 545.6043771043769,
+        "elias_fano_ns": 20893.50257731959,
+        "elias_fano_iqr_ns": 1155.3737113402058,
+        "ratio": 1.5055612710410056,
+        "speedup": 0.6642041205726286
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 196329.801980198,
-        "elias_fano_ns": 211281.45744680852,
-        "ratio": 1.0761558118828976,
-        "speedup": 0.9292334706164421
+        "baseline_ns": 175390.7247706422,
+        "baseline_iqr_ns": 9343.091743119265,
+        "elias_fano_ns": 195865.85436893205,
+        "elias_fano_iqr_ns": 16350.368932038837,
+        "ratio": 1.1167400934403178,
+        "speedup": 0.8954635065705583
       }
     },
     {
@@ -1205,52 +1413,68 @@
       "memory_retained_ratio": 0.04763212498474308,
       "memory_peak_ratio": 0.048126220703125,
       "build": {
-        "baseline_ns": 90971.54945054946,
-        "elias_fano_ns": 102405.3717948718,
-        "ratio": 1.1256856941909905,
-        "speedup": 0.8883474358432542
+        "baseline_ns": 71916.08730158731,
+        "baseline_iqr_ns": 4851.682539682544,
+        "elias_fano_ns": 102946.08791208791,
+        "elias_fano_iqr_ns": 6355.131868131866,
+        "ratio": 1.431475095139328,
+        "speedup": 0.6985800894444959
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 7.905305550778923,
-        "elias_fano_ns": 26.117238062869248,
-        "ratio": 3.3037607332326164,
-        "speedup": 0.30268535791377793
+        "baseline_ns": 8.368352133089672,
+        "baseline_iqr_ns": 0.48828659650891737,
+        "elias_fano_ns": 24.376523760511407,
+        "elias_fano_iqr_ns": 1.1434137836872722,
+        "ratio": 2.912941923670147,
+        "speedup": 0.34329555006714824
       },
       "random_converter_per_op": {
-        "baseline_ns": 81.01322284537987,
-        "elias_fano_ns": 40.47566324280043,
-        "ratio": 0.49961798606693414,
-        "speedup": 2.001529224102091
+        "baseline_ns": 75.77530158608388,
+        "baseline_iqr_ns": 4.386279511325057,
+        "elias_fano_ns": 39.20318412926891,
+        "elias_fano_iqr_ns": 1.767528382049079,
+        "ratio": 0.5173609779003316,
+        "speedup": 1.9328864037222528
       },
       "random_stateless_per_op": {
-        "baseline_ns": 21.77041438542775,
-        "elias_fano_ns": 28.670955251678674,
-        "ratio": 1.316968742261051,
-        "speedup": 0.7593194643960494
+        "baseline_ns": 19.26527645365245,
+        "baseline_iqr_ns": 0.15243726017520842,
+        "elias_fano_ns": 27.58345831495368,
+        "elias_fano_iqr_ns": 2.2825239603801535,
+        "ratio": 1.4317706979867506,
+        "speedup": 0.6984358608582545
       },
       "reverse_random_per_op": {
-        "baseline_ns": 26.0637239176057,
-        "elias_fano_ns": 119.83820656626125,
-        "ratio": 4.5978927241978695,
-        "speedup": 0.2174909376935183
+        "baseline_ns": 23.545041724323376,
+        "baseline_iqr_ns": 0.2247675100156492,
+        "elias_fano_ns": 109.24372886340244,
+        "elias_fano_iqr_ns": 1.9097338626672666,
+        "ratio": 4.639776397191405,
+        "speedup": 0.21552762771182887
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 20.579275195178596,
-        "elias_fano_ns": 88.92416362918766,
-        "ratio": 4.321054205544674,
-        "speedup": 0.2314250070542563
+        "baseline_ns": 18.84105356023495,
+        "baseline_iqr_ns": 0.727325702876513,
+        "elias_fano_ns": 82.63751129035647,
+        "elias_fano_iqr_ns": 3.936028315163739,
+        "ratio": 4.386034519044484,
+        "speedup": 0.22799638161941646
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 33783.44351464435,
-        "elias_fano_ns": 29580.96282527881,
-        "ratio": 0.8756053186957138,
-        "speedup": 1.1420670690872257
+        "baseline_ns": 31594.509881422924,
+        "baseline_iqr_ns": 1463.806324110672,
+        "elias_fano_ns": 26726.777777777777,
+        "elias_fano_iqr_ns": 1104.4379084967331,
+        "ratio": 0.8459310772056857,
+        "speedup": 1.1821294038555021
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 209398.44897959183,
-        "elias_fano_ns": 221806.87096774194,
-        "ratio": 1.0592574684703584,
-        "speedup": 0.9440575400842532
+        "baseline_ns": 192527.84536082475,
+        "baseline_iqr_ns": 3486.7010309278267,
+        "elias_fano_ns": 212335.53333333333,
+        "elias_fano_iqr_ns": 4912.122222222213,
+        "ratio": 1.1028821983406407,
+        "speedup": 0.9067151519034092
       }
     },
     {
@@ -1294,52 +1518,68 @@
       "memory_retained_ratio": 0.060264860246551935,
       "memory_peak_ratio": 0.05987548828125,
       "build": {
-        "baseline_ns": 62792.84126984127,
-        "elias_fano_ns": 88819.53333333334,
-        "ratio": 1.4144850199029362,
-        "speedup": 0.7069710784696902
+        "baseline_ns": 53222.293706293705,
+        "baseline_iqr_ns": 3800.118881118884,
+        "elias_fano_ns": 83942.33695652174,
+        "elias_fano_iqr_ns": 6215.880434782608,
+        "ratio": 1.5772025425990857,
+        "speedup": 0.6340339766077802
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 7.687129933984132,
-        "elias_fano_ns": 26.419703108664198,
-        "ratio": 3.436874794045693,
-        "speedup": 0.29096201052551496
+        "baseline_ns": 6.765989881046394,
+        "baseline_iqr_ns": 0.24606874570760873,
+        "elias_fano_ns": 23.316642203076235,
+        "elias_fano_iqr_ns": 0.7440059300919799,
+        "ratio": 3.446153868540844,
+        "speedup": 0.29017856954350557
       },
       "random_converter_per_op": {
-        "baseline_ns": 76.12035134002066,
-        "elias_fano_ns": 36.52975712848796,
-        "ratio": 0.47989475200020854,
-        "speedup": 2.083790239072182
+        "baseline_ns": 65.48908453224537,
+        "baseline_iqr_ns": 5.037067854842178,
+        "elias_fano_ns": 34.67995950796036,
+        "elias_fano_iqr_ns": 1.3631144104624866,
+        "ratio": 0.5295532798429137,
+        "speedup": 1.8883841117868996
       },
       "random_stateless_per_op": {
-        "baseline_ns": 20.624748440706913,
-        "elias_fano_ns": 22.93063840473426,
-        "ratio": 1.1118020891579083,
-        "speedup": 0.8994406556273081
+        "baseline_ns": 18.103156050520234,
+        "baseline_iqr_ns": 1.0114661213813037,
+        "elias_fano_ns": 22.220073513622754,
+        "elias_fano_iqr_ns": 1.9511361770389932,
+        "ratio": 1.2274143498301342,
+        "speedup": 0.8147207991648404
       },
       "reverse_random_per_op": {
-        "baseline_ns": 25.098414061781035,
-        "elias_fano_ns": 100.33595930856775,
-        "ratio": 3.997701171938021,
-        "speedup": 0.2501437593733941
+        "baseline_ns": 22.6840840070387,
+        "baseline_iqr_ns": 0.8291860598066307,
+        "elias_fano_ns": 86.64024288406938,
+        "elias_fano_iqr_ns": 4.433135304082256,
+        "ratio": 3.8194287614693003,
+        "speedup": 0.2618192568711005
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 20.372171653388556,
-        "elias_fano_ns": 73.4517441973959,
-        "ratio": 3.6054940753053435,
-        "speedup": 0.27735449819462304
+        "baseline_ns": 19.08513066102042,
+        "baseline_iqr_ns": 0.16615147989273282,
+        "elias_fano_ns": 64.1633065317841,
+        "elias_fano_iqr_ns": 3.56185431727625,
+        "ratio": 3.361952698748435,
+        "speedup": 0.2974461836932665
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 1885.0367682631834,
-        "elias_fano_ns": 2752.3838245373545,
-        "ratio": 1.460122089328432,
-        "speedup": 0.6848742357291092
+        "baseline_ns": 1771.4221478115282,
+        "baseline_iqr_ns": 77.64171250896925,
+        "elias_fano_ns": 2610.521815008726,
+        "elias_fano_iqr_ns": 111.27783595113397,
+        "ratio": 1.473687013699049,
+        "speedup": 0.6785701378272554
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 104340.80319148937,
-        "elias_fano_ns": 131306.95333333334,
-        "ratio": 1.2584429994501278,
-        "speedup": 0.7946327330176627
+        "baseline_ns": 94336.277486911,
+        "baseline_iqr_ns": 4281.115183246075,
+        "elias_fano_ns": 128370.31168831169,
+        "elias_fano_iqr_ns": 2270.8441558441555,
+        "ratio": 1.3607735550740048,
+        "speedup": 0.7348761270905324
       }
     },
     {
@@ -1383,52 +1623,68 @@
       "memory_retained_ratio": 0.04820600439345863,
       "memory_peak_ratio": 0.0482177734375,
       "build": {
-        "baseline_ns": 21852.795454545456,
-        "elias_fano_ns": 39975.05445544554,
-        "ratio": 1.8292879068307297,
-        "speedup": 0.5466608051504128
+        "baseline_ns": 19338.784974093265,
+        "baseline_iqr_ns": 493.6424870466326,
+        "elias_fano_ns": 34369.49779735683,
+        "elias_fano_iqr_ns": 1207.0440528634354,
+        "ratio": 1.7772314984317317,
+        "speedup": 0.5626728993282091
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 3.7159516257132132,
-        "elias_fano_ns": 15.610570156846121,
-        "ratio": 4.200961618775094,
-        "speedup": 0.2380407370376256
+        "baseline_ns": 3.5849093526030935,
+        "baseline_iqr_ns": 0.27326715103956145,
+        "elias_fano_ns": 13.56144700651636,
+        "elias_fano_iqr_ns": 0.8718933919575687,
+        "ratio": 3.7829260582750996,
+        "speedup": 0.264345637370446
       },
       "random_converter_per_op": {
-        "baseline_ns": 59.63589293284079,
-        "elias_fano_ns": 42.97343948707079,
-        "ratio": 0.7205968985065003,
-        "speedup": 1.387738418070612
+        "baseline_ns": 52.51353088378072,
+        "baseline_iqr_ns": 2.506885093464973,
+        "elias_fano_ns": 40.137322109852846,
+        "elias_fano_iqr_ns": 1.7195240113849621,
+        "ratio": 0.7643234312063679,
+        "speedup": 1.3083466490378983
       },
       "random_stateless_per_op": {
-        "baseline_ns": 16.435627904372655,
-        "elias_fano_ns": 31.292420156395153,
-        "ratio": 1.9039382211901918,
-        "speedup": 0.5252271260014303
+        "baseline_ns": 15.099245442984316,
+        "baseline_iqr_ns": 0.8622823230182295,
+        "elias_fano_ns": 28.873663724999037,
+        "elias_fano_iqr_ns": 2.0295348568345624,
+        "ratio": 1.9122587174324557,
+        "speedup": 0.5229417917585316
       },
       "reverse_random_per_op": {
-        "baseline_ns": 21.078193230744088,
-        "elias_fano_ns": 96.44479299138052,
-        "ratio": 4.5755721059957235,
-        "speedup": 0.2185519049496834
+        "baseline_ns": 19.613045782111065,
+        "baseline_iqr_ns": 0.41626483679524995,
+        "elias_fano_ns": 90.84186890631624,
+        "elias_fano_iqr_ns": 5.080330648579903,
+        "ratio": 4.631706360935155,
+        "speedup": 0.21590315146793915
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 18.842145349351792,
-        "elias_fano_ns": 66.33827045358203,
-        "ratio": 3.5207387069574962,
-        "speedup": 0.28403130230137597
+        "baseline_ns": 17.418253497244596,
+        "baseline_iqr_ns": 0.650765154726578,
+        "elias_fano_ns": 58.591705524939954,
+        "elias_fano_iqr_ns": 1.3770508533119852,
+        "ratio": 3.363810587221538,
+        "speedup": 0.29728189922429205
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 5946.860416666666,
-        "elias_fano_ns": 3700.237146827235,
-        "ratio": 0.6222169157454837,
-        "speedup": 1.607156563401834
+        "baseline_ns": 5055.418372993912,
+        "baseline_iqr_ns": 164.3464305478701,
+        "elias_fano_ns": 3256.4316860465115,
+        "elias_fano_iqr_ns": 98.1050145348836,
+        "ratio": 0.6441468234246244,
+        "speedup": 1.5524410951582006
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 52755.31347150259,
-        "elias_fano_ns": 70139.78854625551,
-        "ratio": 1.329530315162352,
-        "speedup": 0.7521453167300571
+        "baseline_ns": 48221.45128205128,
+        "baseline_iqr_ns": 1045.3358974358998,
+        "elias_fano_ns": 62878.773946360154,
+        "elias_fano_iqr_ns": 588.2911877394581,
+        "ratio": 1.303958555261578,
+        "speedup": 0.7668955397124544
       }
     },
     {
@@ -1472,52 +1728,68 @@
       "memory_retained_ratio": 0.07781032588795313,
       "memory_peak_ratio": 0.081451416015625,
       "build": {
-        "baseline_ns": 105290.26470588235,
-        "elias_fano_ns": 155926.32,
-        "ratio": 1.4809186816612565,
-        "speedup": 0.6752565231186265
+        "baseline_ns": 91489.64634146342,
+        "baseline_iqr_ns": 7506.719512195123,
+        "elias_fano_ns": 159871.7,
+        "elias_fano_iqr_ns": 7464.440000000002,
+        "ratio": 1.7474294239078898,
+        "speedup": 0.57226917798124
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 18.93005482733995,
-        "elias_fano_ns": 23.452133318941588,
-        "ratio": 1.2388835390519086,
-        "speedup": 0.8071783734936689
+        "baseline_ns": 16.986956002161442,
+        "baseline_iqr_ns": 1.609719220217805,
+        "elias_fano_ns": 22.407155189635,
+        "elias_fano_iqr_ns": 1.4986052053309002,
+        "ratio": 1.3190800745456621,
+        "speedup": 0.7581040903407137
       },
       "random_converter_per_op": {
-        "baseline_ns": 76.9663300669216,
-        "elias_fano_ns": 42.59083509896129,
-        "ratio": 0.5533697015555881,
-        "speedup": 1.8071101420783988
+        "baseline_ns": 71.99127151051624,
+        "baseline_iqr_ns": 2.5925239005736245,
+        "elias_fano_ns": 41.69116685116232,
+        "elias_fano_iqr_ns": 1.532875867968201,
+        "ratio": 0.5791141894899331,
+        "speedup": 1.7267751648095016
       },
       "random_stateless_per_op": {
-        "baseline_ns": 20.72991555130656,
-        "elias_fano_ns": 28.803780886895133,
-        "ratio": 1.389478930370254,
-        "speedup": 0.7196942523867781
+        "baseline_ns": 18.77070472548484,
+        "baseline_iqr_ns": 0.656994901210961,
+        "elias_fano_ns": 26.73997769279796,
+        "elias_fano_iqr_ns": 2.724800828553221,
+        "ratio": 1.4245590713753704,
+        "speedup": 0.7019715925395281
       },
       "reverse_random_per_op": {
-        "baseline_ns": 25.4045311762807,
-        "elias_fano_ns": 123.212800464354,
-        "ratio": 4.8500324453691706,
-        "speedup": 0.20618418768616772
+        "baseline_ns": 22.923369920371762,
+        "baseline_iqr_ns": 0.08256589297383599,
+        "elias_fano_ns": 112.22732859874351,
+        "elias_fano_iqr_ns": 1.822077301283798,
+        "ratio": 4.895760483235418,
+        "speedup": 0.20425835851739602
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 21.1377496282133,
-        "elias_fano_ns": 95.42226023950892,
-        "ratio": 4.514305539514266,
-        "speedup": 0.22151801450896008
+        "baseline_ns": 19.328018889694732,
+        "baseline_iqr_ns": 0.3811832432254185,
+        "elias_fano_ns": 89.01566483428937,
+        "elias_fano_iqr_ns": 2.946223709369022,
+        "ratio": 4.605524515590707,
+        "speedup": 0.21713053456013132
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 72927.64912280702,
-        "elias_fano_ns": 75855.40909090909,
-        "ratio": 1.0401460900401691,
-        "speedup": 0.9614034120547252
+        "baseline_ns": 64470.63636363636,
+        "baseline_iqr_ns": 1892.9818181818118,
+        "elias_fano_ns": 66782.00900900901,
+        "elias_fano_iqr_ns": 2623.288288288284,
+        "ratio": 1.0358515562392734,
+        "speedup": 0.9653892915221997
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 313597.3538461538,
-        "elias_fano_ns": 385535.78846153844,
-        "ratio": 1.229397454197514,
-        "speedup": 0.8134065973422302
+        "baseline_ns": 290304.84057971014,
+        "baseline_iqr_ns": 6229.2173913043225,
+        "elias_fano_ns": 378190.51851851854,
+        "elias_fano_iqr_ns": 18022.24074074073,
+        "ratio": 1.3027358336957433,
+        "speedup": 0.7676153323909812
       }
     },
     {
@@ -1561,52 +1833,68 @@
       "memory_retained_ratio": 0.07085316733797144,
       "memory_peak_ratio": 0.07537841796875,
       "build": {
-        "baseline_ns": 98055.5243902439,
-        "elias_fano_ns": 129127.01612903226,
-        "ratio": 1.3168765037156829,
-        "speedup": 0.7593726497347413
+        "baseline_ns": 96032.25609756098,
+        "baseline_iqr_ns": 2528.6097560975613,
+        "elias_fano_ns": 139431.83636363636,
+        "elias_fano_iqr_ns": 4527.636363636353,
+        "ratio": 1.4519271131356628,
+        "speedup": 0.6887398072210004
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 16.37320804598879,
-        "elias_fano_ns": 19.369350171524342,
-        "ratio": 1.1829905365594842,
-        "speedup": 0.8453152997388471
+        "baseline_ns": 14.722397485298252,
+        "baseline_iqr_ns": 1.5511586766580816,
+        "elias_fano_ns": 18.851825541986305,
+        "elias_fano_iqr_ns": 1.4850308544645188,
+        "ratio": 1.2804861138147974,
+        "speedup": 0.7809534123105958
       },
       "random_converter_per_op": {
-        "baseline_ns": 73.96939076125383,
-        "elias_fano_ns": 37.41420827581563,
-        "ratio": 0.5058066301583451,
-        "speedup": 1.977040118447924
+        "baseline_ns": 67.39316016295747,
+        "baseline_iqr_ns": 1.537633413016394,
+        "elias_fano_ns": 36.26951877959419,
+        "elias_fano_iqr_ns": 1.12229233175497,
+        "ratio": 0.5381780390160376,
+        "speedup": 1.858121156018037
       },
       "random_stateless_per_op": {
-        "baseline_ns": 20.37700121650157,
-        "elias_fano_ns": 25.577669301781196,
-        "ratio": 1.255222445639747,
-        "speedup": 0.7966715409477336
+        "baseline_ns": 18.8816594834124,
+        "baseline_iqr_ns": 0.4110626004858311,
+        "elias_fano_ns": 24.731707499560436,
+        "elias_fano_iqr_ns": 2.4551623776229015,
+        "ratio": 1.309827005475198,
+        "speedup": 0.7634595987255627
       },
       "reverse_random_per_op": {
-        "baseline_ns": 24.972853684142866,
-        "elias_fano_ns": 120.93161846402478,
-        "ratio": 4.842523004922474,
-        "speedup": 0.2065039234678885
+        "baseline_ns": 22.558376119118012,
+        "baseline_iqr_ns": 1.192650888880273,
+        "elias_fano_ns": 113.4498860868882,
+        "elias_fano_iqr_ns": 2.188954356194529,
+        "ratio": 5.02916900967621,
+        "speedup": 0.19884000678362218
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 20.950488587537844,
-        "elias_fano_ns": 94.23773273627151,
-        "ratio": 4.4981162297249595,
-        "speedup": 0.22231528687313307
+        "baseline_ns": 19.599627621965592,
+        "baseline_iqr_ns": 0.822161206693373,
+        "elias_fano_ns": 94.10961471555392,
+        "elias_fano_iqr_ns": 2.543741512631442,
+        "ratio": 4.801602179935495,
+        "speedup": 0.20826381747715597
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 66528.89344262295,
-        "elias_fano_ns": 46215.92307692308,
-        "ratio": 0.6946744592525268,
-        "speedup": 1.4395231992205457
+        "baseline_ns": 64390.669565217395,
+        "baseline_iqr_ns": 981.443478260866,
+        "elias_fano_ns": 46925.26470588235,
+        "elias_fano_iqr_ns": 1946.7294117647034,
+        "ratio": 0.7287587630744328,
+        "speedup": 1.3721961925799357
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 269308.8958333333,
-        "elias_fano_ns": 288709.1142857143,
-        "ratio": 1.0720370502145875,
-        "speedup": 0.9328035815551635
+        "baseline_ns": 240325.3780487805,
+        "baseline_iqr_ns": 5061.29268292684,
+        "elias_fano_ns": 272968.1506849315,
+        "elias_fano_iqr_ns": 17872.890410958877,
+        "ratio": 1.135827405749572,
+        "speedup": 0.88041545303273
       }
     },
     {
@@ -1650,52 +1938,68 @@
       "memory_retained_ratio": 0.0871979497193068,
       "memory_peak_ratio": 0.10797119140625,
       "build": {
-        "baseline_ns": 76072.14150943396,
-        "elias_fano_ns": 75774.3275862069,
-        "ratio": 0.9960851118777808,
-        "speedup": 1.0039302747079906
+        "baseline_ns": 64870.88990825688,
+        "baseline_iqr_ns": 1593.1376146789044,
+        "elias_fano_ns": 88493.46428571429,
+        "elias_fano_iqr_ns": 3222.0,
+        "ratio": 1.3641475307470798,
+        "speedup": 0.7330585420275963
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 6.455253312937499,
-        "elias_fano_ns": 17.875185444775422,
-        "ratio": 2.7690912468067377,
-        "speedup": 0.3611293059241658
+        "baseline_ns": 5.943411067342907,
+        "baseline_iqr_ns": 0.30534741187279035,
+        "elias_fano_ns": 16.882805842154628,
+        "elias_fano_iqr_ns": 0.4688838268792743,
+        "ratio": 2.84059198511779,
+        "speedup": 0.3520392950621289
       },
       "random_converter_per_op": {
-        "baseline_ns": 60.98510721860027,
-        "elias_fano_ns": 42.74217816905744,
-        "ratio": 0.7008625567525641,
-        "speedup": 1.426813275107012
+        "baseline_ns": 57.869415337889144,
+        "baseline_iqr_ns": 2.3416628701594604,
+        "elias_fano_ns": 39.90410022779043,
+        "elias_fano_iqr_ns": 2.3143446407683257,
+        "ratio": 0.6895542316230006,
+        "speedup": 1.4502122590797606
       },
       "random_stateless_per_op": {
-        "baseline_ns": 16.642923377749106,
-        "elias_fano_ns": 30.213325740318908,
-        "ratio": 1.8153857381037315,
-        "speedup": 0.5508471169573879
+        "baseline_ns": 15.968270690964312,
+        "baseline_iqr_ns": 1.0739502657555065,
+        "elias_fano_ns": 26.847905141555483,
+        "elias_fano_iqr_ns": 1.850874552554508,
+        "ratio": 1.6813282828896081,
+        "speedup": 0.5947678452665734
       },
       "reverse_random_per_op": {
-        "baseline_ns": 21.44725735082345,
-        "elias_fano_ns": 117.83945655711031,
-        "ratio": 5.494383483610596,
-        "speedup": 0.18200404157862984
+        "baseline_ns": 20.8363133782089,
+        "baseline_iqr_ns": 0.5318906605922571,
+        "elias_fano_ns": 113.08473804100228,
+        "elias_fano_iqr_ns": 4.724422388545392,
+        "ratio": 5.427291094559411,
+        "speedup": 0.18425398280229527
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 18.82538486570377,
-        "elias_fano_ns": 90.80421412300683,
-        "ratio": 4.823498418267912,
-        "speedup": 0.2073184052912147
+        "baseline_ns": 18.166115609283022,
+        "baseline_iqr_ns": 0.7239721238638666,
+        "elias_fano_ns": 89.11645785876993,
+        "elias_fano_iqr_ns": 4.539498861047846,
+        "ratio": 4.905641898107857,
+        "speedup": 0.20384692172204977
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 30520.161016949154,
-        "elias_fano_ns": 78538.0,
-        "ratio": 2.5733153883554047,
-        "speedup": 0.3886037461731793
+        "baseline_ns": 27953.24,
+        "baseline_iqr_ns": 3010.3777777777796,
+        "elias_fano_ns": 68086.63461538461,
+        "elias_fano_iqr_ns": 4430.1538461538585,
+        "ratio": 2.4357331964160363,
+        "speedup": 0.41055399724050673
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 238986.42307692306,
-        "elias_fano_ns": 289251.58490566036,
-        "ratio": 1.2103264326967995,
-        "speedup": 0.8262233832007132
+        "baseline_ns": 220271.23333333334,
+        "baseline_iqr_ns": 5693.600000000006,
+        "elias_fano_ns": 278207.0,
+        "elias_fano_iqr_ns": 10375.536231884034,
+        "ratio": 1.2630201220101822,
+        "speedup": 0.7917530232285074
       }
     },
     {
@@ -1739,52 +2043,68 @@
       "memory_retained_ratio": 0.2189922480620155,
       "memory_peak_ratio": 0.205078125,
       "build": {
-        "baseline_ns": 2147.1495480690223,
-        "elias_fano_ns": 3501.756108202443,
-        "ratio": 1.6308859861911564,
-        "speedup": 0.6131636475309009
+        "baseline_ns": 1991.295778435063,
+        "baseline_iqr_ns": 51.65447700994878,
+        "elias_fano_ns": 3218.4281500210705,
+        "elias_fano_iqr_ns": 51.86936367467342,
+        "ratio": 1.6162481660812824,
+        "speedup": 0.6187168660024386
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.923075439529735,
-        "elias_fano_ns": 1.5959994621518603,
-        "ratio": 1.7290021961422237,
-        "speedup": 0.5783682647894927
+        "baseline_ns": 0.8156983531667701,
+        "baseline_iqr_ns": 0.03305622920309059,
+        "elias_fano_ns": 1.4351182056981209,
+        "elias_fano_iqr_ns": 0.021271194370498403,
+        "ratio": 1.7593736705812744,
+        "speedup": 0.5683840884521211
       },
       "random_converter_per_op": {
-        "baseline_ns": 31.98562693086183,
-        "elias_fano_ns": 29.842896012023527,
-        "ratio": 0.9330095694710033,
-        "speedup": 1.0718003681001673
+        "baseline_ns": 28.916346055772014,
+        "baseline_iqr_ns": 2.355194712470162,
+        "elias_fano_ns": 30.906382687303108,
+        "elias_fano_iqr_ns": 2.5514815322101967,
+        "ratio": 1.0688204736412006,
+        "speedup": 0.9356108202093597
       },
       "random_stateless_per_op": {
-        "baseline_ns": 8.518351510067115,
-        "elias_fano_ns": 17.935684222500285,
-        "ratio": 2.105534644972519,
-        "speedup": 0.47493875362618493
+        "baseline_ns": 8.080254580669408,
+        "baseline_iqr_ns": 0.1932009038481013,
+        "elias_fano_ns": 16.91498272687151,
+        "elias_fano_iqr_ns": 0.9209484241123747,
+        "ratio": 2.0933724993439737,
+        "speedup": 0.47769806869698656
       },
       "reverse_random_per_op": {
-        "baseline_ns": 10.619915627996164,
-        "elias_fano_ns": 38.89402364972835,
-        "ratio": 3.662366539635789,
-        "speedup": 0.27304749242806453
+        "baseline_ns": 9.868424997820972,
+        "baseline_iqr_ns": 0.14611115953397658,
+        "elias_fano_ns": 37.604868435069776,
+        "elias_fano_iqr_ns": 1.8259401299669804,
+        "ratio": 3.81062514467843,
+        "speedup": 0.2624241330576712
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 10.350914669223393,
-        "elias_fano_ns": 25.65456127268208,
-        "ratio": 2.478482539225385,
-        "speedup": 0.4034726830524842
+        "baseline_ns": 9.676411284464976,
+        "baseline_iqr_ns": 0.15123623579999546,
+        "elias_fano_ns": 23.600185667108008,
+        "elias_fano_iqr_ns": 0.7852409867750225,
+        "ratio": 2.4389399099847067,
+        "speedup": 0.41001420162347113
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 4292.795313576844,
-        "elias_fano_ns": 4269.287388392857,
-        "ratio": 0.9945238653448865,
-        "speedup": 1.0055062878287133
+        "baseline_ns": 3884.863,
+        "baseline_iqr_ns": 87.81100000000015,
+        "elias_fano_ns": 3934.527450980392,
+        "elias_fano_iqr_ns": 177.25147058823495,
+        "ratio": 1.012784093282155,
+        "speedup": 0.9873772767888512
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 65864.75,
-        "elias_fano_ns": 68469.94897959183,
-        "ratio": 1.039553767069515,
-        "speedup": 0.9619512060631396
+        "baseline_ns": 60629.30914826498,
+        "baseline_iqr_ns": 325.19873817034386,
+        "elias_fano_ns": 62268.806962025315,
+        "elias_fano_iqr_ns": 920.0759493670921,
+        "ratio": 1.027041340843107,
+        "speedup": 0.9736706403454914
       }
     },
     {
@@ -1828,52 +2148,68 @@
       "memory_retained_ratio": 0.12878048780487805,
       "memory_peak_ratio": 0.141357421875,
       "build": {
-        "baseline_ns": 10292.973848069738,
-        "elias_fano_ns": 19489.143902439024,
-        "ratio": 1.8934415058378742,
-        "speedup": 0.5281388397353665
+        "baseline_ns": 9863.648351648351,
+        "baseline_iqr_ns": 421.68864468864376,
+        "elias_fano_ns": 18114.263616557735,
+        "elias_fano_iqr_ns": 761.7233115468407,
+        "ratio": 1.8364668904209862,
+        "speedup": 0.5445238382548584
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 1.5198255116596728,
-        "elias_fano_ns": 4.3090580583827895,
-        "ratio": 2.8352320877133006,
-        "speedup": 0.35270481183306934
+        "baseline_ns": 1.5648983288662266,
+        "baseline_iqr_ns": 0.12541244858682465,
+        "elias_fano_ns": 4.1571692475503355,
+        "elias_fano_iqr_ns": 0.17227460846113019,
+        "ratio": 2.656510759112521,
+        "speedup": 0.3764336344468926
       },
       "random_converter_per_op": {
-        "baseline_ns": 41.8663035933579,
-        "elias_fano_ns": 43.32544793025331,
-        "ratio": 1.0348524758972728,
-        "speedup": 0.9663213098397877
+        "baseline_ns": 39.74604046327805,
+        "baseline_iqr_ns": 1.896380272435735,
+        "elias_fano_ns": 44.910274892494975,
+        "elias_fano_iqr_ns": 2.406818713882629,
+        "ratio": 1.1299307898100752,
+        "speedup": 0.8850099572630332
       },
       "random_stateless_per_op": {
-        "baseline_ns": 12.456546048555515,
-        "elias_fano_ns": 24.713852145982447,
-        "ratio": 1.984005200931948,
-        "speedup": 0.5040309367789305
+        "baseline_ns": 11.303693650401964,
+        "baseline_iqr_ns": 0.548487278725144,
+        "elias_fano_ns": 24.647741864330673,
+        "elias_fano_iqr_ns": 2.6999235865480813,
+        "ratio": 2.1805033493148667,
+        "speedup": 0.45860970601774537
       },
       "reverse_random_per_op": {
-        "baseline_ns": 14.430100983174148,
-        "elias_fano_ns": 76.3834923685957,
-        "ratio": 5.293344270955603,
-        "speedup": 0.18891648621590046
+        "baseline_ns": 12.965180201826046,
+        "baseline_iqr_ns": 0.02867531635431675,
+        "elias_fano_ns": 68.64543288483101,
+        "elias_fano_iqr_ns": 1.9996095627102335,
+        "ratio": 5.294599212370595,
+        "speedup": 0.18887170867693717
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 14.113875366497433,
-        "elias_fano_ns": 46.70983079996965,
-        "ratio": 3.30949718536174,
-        "speedup": 0.30216070417678764
+        "baseline_ns": 12.994502452017782,
+        "baseline_iqr_ns": 0.31520123730631333,
+        "elias_fano_ns": 43.36570129276497,
+        "elias_fano_iqr_ns": 0.6472029160464601,
+        "ratio": 3.337234453792508,
+        "speedup": 0.2996493095843409
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 13247.2671875,
-        "elias_fano_ns": 11634.045133991538,
-        "ratio": 0.8782222755323692,
-        "speedup": 1.138663898491769
+        "baseline_ns": 10937.040404040405,
+        "baseline_iqr_ns": 382.0144300144311,
+        "elias_fano_ns": 10012.941550190597,
+        "elias_fano_iqr_ns": 157.82083862770014,
+        "ratio": 0.9155074115380955,
+        "speedup": 1.0922904472394745
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 146845.15714285715,
-        "elias_fano_ns": 158302.42519685038,
-        "ratio": 1.078022784522932,
-        "speedup": 0.9276241785952045
+        "baseline_ns": 136780.98507462686,
+        "baseline_iqr_ns": 5476.1044776119525,
+        "elias_fano_ns": 145799.88372093023,
+        "elias_fano_iqr_ns": 8095.054263565893,
+        "ratio": 1.065936786764496,
+        "speedup": 0.9381419352599342
       }
     },
     {
@@ -1917,52 +2253,68 @@
       "memory_retained_ratio": 0.65,
       "memory_peak_ratio": 0.0,
       "build": {
-        "baseline_ns": 74.9878054237895,
-        "elias_fano_ns": 68.63192,
-        "ratio": 0.9152410796946309,
-        "speedup": 1.0926082998084492
+        "baseline_ns": 72.31920062530368,
+        "baseline_iqr_ns": 1.0281809155628707,
+        "elias_fano_ns": 70.3793,
+        "elias_fano_iqr_ns": 3.4240800000000036,
+        "ratio": 0.9731758563627578,
+        "speedup": 1.0275635112213914
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.12030731925676666,
-        "elias_fano_ns": 0.1202518753495797,
-        "ratio": 0.9995391476800458,
-        "speedup": 1.000461064802738
+        "baseline_ns": 0.1174433944865576,
+        "baseline_iqr_ns": 0.003063056930076774,
+        "elias_fano_ns": 0.1460640244132025,
+        "elias_fano_iqr_ns": 0.04085201074438889,
+        "ratio": 1.2436972300721498,
+        "speedup": 0.804054214981236
       },
       "random_converter_per_op": {
-        "baseline_ns": 0.12013630887925551,
-        "elias_fano_ns": 0.12294850068371115,
-        "ratio": 1.0234083419966071,
-        "speedup": 0.9771270752484401
+        "baseline_ns": 0.1603656711851232,
+        "baseline_iqr_ns": 0.009850973490053233,
+        "elias_fano_ns": 0.11439653157214674,
+        "elias_fano_iqr_ns": 0.005526313761453738,
+        "ratio": 0.7133480047615021,
+        "speedup": 1.401840326635996
       },
       "random_stateless_per_op": {
-        "baseline_ns": 0.1214209834593991,
-        "elias_fano_ns": 0.3429204239103704,
-        "ratio": 2.8242270334191173,
-        "speedup": 0.35407918278771017
+        "baseline_ns": 0.16481224642808062,
+        "baseline_iqr_ns": 0.0031579266604385425,
+        "elias_fano_ns": 0.33113931523747286,
+        "elias_fano_iqr_ns": 0.014486356067640427,
+        "ratio": 2.0091912003758328,
+        "speedup": 0.4977127113700992
       },
       "reverse_random_per_op": {
-        "baseline_ns": 0.11927444135297069,
-        "elias_fano_ns": 1.6845167610504723,
-        "ratio": 14.123032075794479,
-        "speedup": 0.07080632506060112
+        "baseline_ns": 0.11845260035683197,
+        "baseline_iqr_ns": 0.0011129608382763612,
+        "elias_fano_ns": 1.7174592521596874,
+        "elias_fano_iqr_ns": 0.5904616994689875,
+        "ratio": 14.49912662943604,
+        "speedup": 0.06896967145385198
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 0.11997010754232211,
-        "elias_fano_ns": 1.7250682645132465,
-        "ratio": 14.379150772242914,
-        "speedup": 0.06954513627678001
+        "baseline_ns": 0.11091204181951496,
+        "baseline_iqr_ns": 0.04612391806077881,
+        "elias_fano_ns": 1.6592351792456015,
+        "elias_fano_iqr_ns": 0.44796614644186783,
+        "ratio": 14.95991915779211,
+        "speedup": 0.06684528101070214
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 0.39006,
-        "elias_fano_ns": 0.66758,
-        "ratio": 1.7114802850843458,
-        "speedup": 0.5842895233530064
+        "baseline_ns": 0.60674,
+        "baseline_iqr_ns": 0.00024000000000001798,
+        "elias_fano_ns": 0.60712,
+        "elias_fano_iqr_ns": 0.0010799999999999699,
+        "ratio": 1.0006262979200318,
+        "speedup": 0.9993740940835419
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 9514.255358807082,
-        "elias_fano_ns": 9501.508945386064,
-        "ratio": 0.9986602826032812,
-        "speedup": 1.0013415146472295
+        "baseline_ns": 8754.474694589879,
+        "baseline_iqr_ns": 115.40270506108209,
+        "elias_fano_ns": 8534.589532871973,
+        "elias_fano_iqr_ns": 286.0125432525965,
+        "ratio": 0.9748831118497845,
+        "speedup": 1.0257639996476682
       }
     },
     {
@@ -2006,52 +2358,68 @@
       "memory_retained_ratio": 0.65,
       "memory_peak_ratio": 0.0,
       "build": {
-        "baseline_ns": 45172.374301675976,
-        "elias_fano_ns": 42619.30256410257,
-        "ratio": 0.9434815686126402,
-        "speedup": 1.0599041181805686
+        "baseline_ns": 42295.125,
+        "baseline_iqr_ns": 1796.304347826088,
+        "elias_fano_ns": 40421.427835051545,
+        "elias_fano_iqr_ns": 845.6597938144332,
+        "ratio": 0.9556994531887906,
+        "speedup": 1.0463540568778145
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.12011422771414508,
-        "elias_fano_ns": 0.12030477379494017,
-        "ratio": 1.0015863739410502,
-        "speedup": 0.9984161386553132
+        "baseline_ns": 0.1182508042548989,
+        "baseline_iqr_ns": 0.0016776410484136,
+        "elias_fano_ns": 0.1480274874106932,
+        "elias_fano_iqr_ns": 0.04648662897449414,
+        "ratio": 1.2518095614099023,
+        "speedup": 0.7988435548245123
       },
       "random_converter_per_op": {
-        "baseline_ns": 0.12028166840170386,
-        "elias_fano_ns": 0.1228148145529158,
-        "ratio": 1.0210601181782082,
-        "speedup": 0.9793742622953641
+        "baseline_ns": 0.1645309197606483,
+        "baseline_iqr_ns": 0.005734338631038616,
+        "elias_fano_ns": 0.11666270390825312,
+        "elias_fano_iqr_ns": 0.0015410958904109456,
+        "ratio": 0.7090624915849765,
+        "speedup": 1.4103129299149462
       },
       "random_stateless_per_op": {
-        "baseline_ns": 0.13375195462353864,
-        "elias_fano_ns": 0.3427160975919849,
-        "ratio": 2.5623259006315204,
-        "speedup": 0.39027041788616207
+        "baseline_ns": 0.15577684195988656,
+        "baseline_iqr_ns": 0.0026839103120411822,
+        "elias_fano_ns": 0.31023144564876626,
+        "elias_fano_iqr_ns": 0.010179784866659491,
+        "ratio": 1.9915119715204694,
+        "speedup": 0.5021310513320817
       },
       "reverse_random_per_op": {
-        "baseline_ns": 0.11940136288290515,
-        "elias_fano_ns": 1.7015232291496707,
-        "ratio": 14.250450648694228,
-        "speedup": 0.07017321940563544
+        "baseline_ns": 0.11085892875202821,
+        "baseline_iqr_ns": 0.0025154012233034317,
+        "elias_fano_ns": 1.6285015905301374,
+        "elias_fano_iqr_ns": 0.07842933670754348,
+        "ratio": 14.689855015402566,
+        "speedup": 0.06807419126679486
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 0.1198920772985022,
-        "elias_fano_ns": 1.7278266465967054,
-        "ratio": 14.411516469890133,
-        "speedup": 0.0693889502946683
+        "baseline_ns": 0.11023560208392523,
+        "baseline_iqr_ns": 0.046524032878448335,
+        "elias_fano_ns": 1.578769436542062,
+        "elias_fano_iqr_ns": 0.48276313886134425,
+        "ratio": 14.321774514735301,
+        "speedup": 0.06982374977144949
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 0.38986,
-        "elias_fano_ns": 0.66746,
-        "ratio": 1.7120504796593652,
-        "speedup": 0.5840949270368261
+        "baseline_ns": 0.5641,
+        "baseline_iqr_ns": 0.05059999999999998,
+        "elias_fano_ns": 0.59112,
+        "elias_fano_iqr_ns": 0.05074000000000001,
+        "ratio": 1.047899308633221,
+        "speedup": 0.9542901610502099
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 4760494.333333333,
-        "elias_fano_ns": 4701837.75,
-        "ratio": 0.9876784679854327,
-        "speedup": 1.0124752461595115
+        "baseline_ns": 4284954.0,
+        "baseline_iqr_ns": 88553.5,
+        "elias_fano_ns": 4181006.25,
+        "elias_fano_iqr_ns": 300381.0,
+        "ratio": 0.9757412214926928,
+        "speedup": 1.0248618977787942
       }
     },
     {
@@ -2095,52 +2463,68 @@
       "memory_retained_ratio": 0.9,
       "memory_peak_ratio": 0.6875,
       "build": {
-        "baseline_ns": 255.09786986485278,
-        "elias_fano_ns": 445.9603919403809,
-        "ratio": 1.7481933195939439,
-        "speedup": 0.5720191175609067
+        "baseline_ns": 190.11189486189485,
+        "baseline_iqr_ns": 10.440377190377205,
+        "elias_fano_ns": 410.3317347789825,
+        "elias_fano_iqr_ns": 14.799763691965495,
+        "ratio": 2.158369601634156,
+        "speedup": 0.4633126778856017
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.7316199960281259,
-        "elias_fano_ns": 0.7479757140990302,
-        "ratio": 1.0223554825725067,
-        "speedup": 0.978133356788722
+        "baseline_ns": 0.6937212938808692,
+        "baseline_iqr_ns": 0.04521217299781011,
+        "elias_fano_ns": 0.7196642597900457,
+        "elias_fano_iqr_ns": 0.03032231104610772,
+        "ratio": 1.0373968135878378,
+        "speedup": 0.9639512931811495
       },
       "random_converter_per_op": {
-        "baseline_ns": 6.702266228952663,
-        "elias_fano_ns": 21.058900773059406,
-        "ratio": 3.1420567392695467,
-        "speedup": 0.31826287141857157
+        "baseline_ns": 9.265557184003983,
+        "baseline_iqr_ns": 1.685434691987468,
+        "elias_fano_ns": 23.33425159778014,
+        "elias_fano_iqr_ns": 1.4281382939648353,
+        "ratio": 2.5183862270111814,
+        "speedup": 0.39707968113643916
       },
       "random_stateless_per_op": {
-        "baseline_ns": 3.3996011220875166,
-        "elias_fano_ns": 18.440919199406967,
-        "ratio": 5.424436143285941,
-        "speedup": 0.18435095806920745
+        "baseline_ns": 3.2725562960862704,
+        "baseline_iqr_ns": 0.09898553744652405,
+        "elias_fano_ns": 15.879866694544233,
+        "elias_fano_iqr_ns": 1.9281360678692039,
+        "ratio": 4.852434995094004,
+        "speedup": 0.20608210125659343
       },
       "reverse_random_per_op": {
-        "baseline_ns": 4.083564325402206,
-        "elias_fano_ns": 30.318075117370892,
-        "ratio": 7.42441472729458,
-        "speedup": 0.1346907516256699
+        "baseline_ns": 3.7473355629288125,
+        "baseline_iqr_ns": 0.15462478092748855,
+        "elias_fano_ns": 28.883279911741266,
+        "elias_fano_iqr_ns": 1.0566303678259317,
+        "ratio": 7.70768441382039,
+        "speedup": 0.12974065183661823
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 3.930987453837641,
-        "elias_fano_ns": 19.437964214596143,
-        "ratio": 4.94480443981569,
-        "speedup": 0.2022324668591491
+        "baseline_ns": 4.001579653358749,
+        "baseline_iqr_ns": 0.08685910476710701,
+        "elias_fano_ns": 18.9825784654077,
+        "elias_fano_iqr_ns": 0.6266712660888025,
+        "ratio": 4.743771237809689,
+        "speedup": 0.21080274529884868
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 1099.979706710117,
-        "elias_fano_ns": 1141.1540527729499,
-        "ratio": 1.0374319142541089,
-        "speedup": 0.9639186786720152
+        "baseline_ns": 1049.304818234276,
+        "baseline_iqr_ns": 15.816503173687124,
+        "elias_fano_ns": 1149.6357533177206,
+        "elias_fano_iqr_ns": 28.40936768149868,
+        "ratio": 1.0956165771279667,
+        "speedup": 0.9127280664385212
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 12033.131108462456,
-        "elias_fano_ns": 12959.938736439055,
-        "ratio": 1.0770213188589635,
-        "speedup": 0.9284867276902534
+        "baseline_ns": 11025.36678200692,
+        "baseline_iqr_ns": 827.8001730103806,
+        "elias_fano_ns": 11791.655105973025,
+        "elias_fano_iqr_ns": 222.04624277456605,
+        "ratio": 1.0695022976665651,
+        "speedup": 0.9350143540428059
       }
     },
     {
@@ -2184,58 +2568,74 @@
       "memory_retained_ratio": 0.1675609756097561,
       "memory_peak_ratio": 0.656982421875,
       "build": {
-        "baseline_ns": 88357.65625,
-        "elias_fano_ns": 145070.19642857142,
-        "ratio": 1.6418520203626543,
-        "speedup": 0.6090682884923567
+        "baseline_ns": 79754.56603773584,
+        "baseline_iqr_ns": 4256.65094339622,
+        "elias_fano_ns": 142964.91666666666,
+        "elias_fano_iqr_ns": 6257.133333333331,
+        "ratio": 1.7925608998865703,
+        "speedup": 0.5578611025507016
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 3.429874681864566,
-        "elias_fano_ns": 10.288622208278138,
-        "ratio": 2.999707908478156,
-        "speedup": 0.3333657911070851
+        "baseline_ns": 3.263467172650134,
+        "baseline_iqr_ns": 0.20056246569635805,
+        "elias_fano_ns": 10.159553156956882,
+        "elias_fano_iqr_ns": 0.3169824758532247,
+        "ratio": 3.1131163941528808,
+        "speedup": 0.32122152640300267
       },
       "random_converter_per_op": {
-        "baseline_ns": 42.96113009055908,
-        "elias_fano_ns": 45.05427444281763,
-        "ratio": 1.04872181778846,
-        "speedup": 0.95354171434022
+        "baseline_ns": 38.816419594924355,
+        "baseline_iqr_ns": 1.2557548397592342,
+        "elias_fano_ns": 42.00210859581284,
+        "elias_fano_iqr_ns": 2.006388357047207,
+        "ratio": 1.0820706555146846,
+        "speedup": 0.924154069702918
       },
       "random_stateless_per_op": {
-        "baseline_ns": 12.670855701968438,
-        "elias_fano_ns": 33.77118377528333,
-        "ratio": 2.6652646490194756,
-        "speedup": 0.3751972624436714
+        "baseline_ns": 11.728387530201424,
+        "baseline_iqr_ns": 0.3614470172140578,
+        "elias_fano_ns": 30.167045678743136,
+        "elias_fano_iqr_ns": 2.9203555444794027,
+        "ratio": 2.5721392306539044,
+        "speedup": 0.38878144234275147
       },
       "reverse_random_per_op": {
-        "baseline_ns": 14.898601900496656,
-        "elias_fano_ns": 102.46333936209916,
-        "ratio": 6.877379504897267,
-        "speedup": 0.14540421962869968
+        "baseline_ns": 13.248598725172664,
+        "baseline_iqr_ns": 0.5078323498528476,
+        "elias_fano_ns": 93.31734350517581,
+        "elias_fano_iqr_ns": 3.0026713929773194,
+        "ratio": 7.043563280988393,
+        "speedup": 0.1419735949131239
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 14.08256352458297,
-        "elias_fano_ns": 80.55343053522043,
-        "ratio": 5.720082880833721,
-        "speedup": 0.17482264170519268
+        "baseline_ns": 13.143061428566552,
+        "baseline_iqr_ns": 0.3819379741780917,
+        "elias_fano_ns": 74.70762473251492,
+        "elias_fano_iqr_ns": 3.2356308893644297,
+        "ratio": 5.684187442823426,
+        "speedup": 0.17592664036133265
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 473910.1538461539,
-        "elias_fano_ns": 507982.28571428574,
-        "ratio": 1.0718957625018364,
-        "speedup": 0.9329265353806142
+        "baseline_ns": 461977.625,
+        "baseline_iqr_ns": 19706.875,
+        "elias_fano_ns": 490114.5,
+        "elias_fano_iqr_ns": 27954.125,
+        "ratio": 1.0609052765271911,
+        "speedup": 0.942591221031004
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 5969103.0,
-        "elias_fano_ns": 5995179.666666667,
-        "ratio": 1.0043686072541664,
-        "speedup": 0.9956503944641303
+        "baseline_ns": 5918821.0,
+        "baseline_iqr_ns": 107307.33333333302,
+        "elias_fano_ns": 6007028.333333333,
+        "elias_fano_iqr_ns": 42197.33333333302,
+        "ratio": 1.0149028553715906,
+        "speedup": 0.9853159784774336
       }
     },
     {
       "id": "synth/latin-dense-small-4kb.js",
       "group": "Synthetic",
-      "description": "Accented Latin dense (~50% bytes, 4 KB)",
+      "description": "Accented Latin dense (~81% bytes, 4 KB)",
       "stats": {
         "size_bytes": 4034,
         "total_chars": 2394,
@@ -2273,58 +2673,74 @@
       "memory_retained_ratio": 0.05458089668615984,
       "memory_peak_ratio": 0.048828125,
       "build": {
-        "baseline_ns": 3228.1722943722943,
-        "elias_fano_ns": 5437.394062078272,
-        "ratio": 1.6843568329848244,
-        "speedup": 0.593698425664302
+        "baseline_ns": 3209.81205225453,
+        "baseline_iqr_ns": 136.21576064053943,
+        "elias_fano_ns": 4925.139318885449,
+        "elias_fano_iqr_ns": 194.27987616099108,
+        "ratio": 1.534401154555481,
+        "speedup": 0.6517200518463517
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 3.2677227957535013,
-        "elias_fano_ns": 7.489636669963009,
-        "ratio": 2.2920049031380523,
-        "speedup": 0.43629924117128643
+        "baseline_ns": 2.777762184323348,
+        "baseline_iqr_ns": 0.32266828218728705,
+        "elias_fano_ns": 6.743022913277918,
+        "elias_fano_iqr_ns": 0.15775367052183586,
+        "ratio": 2.4275018759104072,
+        "speedup": 0.41194612862037905
       },
       "random_converter_per_op": {
-        "baseline_ns": 38.36393591065725,
-        "elias_fano_ns": 34.34889605870817,
-        "ratio": 0.8953433802699653,
-        "speedup": 1.116889924062965
+        "baseline_ns": 34.53520383583014,
+        "baseline_iqr_ns": 1.719823808759088,
+        "elias_fano_ns": 34.004634655532364,
+        "elias_fano_iqr_ns": 2.27888458097226,
+        "ratio": 0.9846368597440472,
+        "speedup": 1.0156028490137432
       },
       "random_stateless_per_op": {
-        "baseline_ns": 11.234900342053544,
-        "elias_fano_ns": 24.291816283924845,
-        "ratio": 2.16217461164277,
-        "speedup": 0.462497336993622
+        "baseline_ns": 10.460126433815768,
+        "baseline_iqr_ns": 0.26787431681171014,
+        "elias_fano_ns": 22.529270815700876,
+        "elias_fano_iqr_ns": 1.3737892380898664,
+        "ratio": 2.1538239483289288,
+        "speedup": 0.4642905009835472
       },
       "reverse_random_per_op": {
-        "baseline_ns": 12.995719853624074,
-        "elias_fano_ns": 83.88383888001964,
-        "ratio": 6.454728158565778,
-        "speedup": 0.15492519211253616
+        "baseline_ns": 12.047790874308506,
+        "baseline_iqr_ns": 0.7599587337432876,
+        "elias_fano_ns": 83.51926874682616,
+        "elias_fano_iqr_ns": 3.629329120352068,
+        "ratio": 6.9323305507342505,
+        "speedup": 0.1442516326481407
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 12.76593822681918,
-        "elias_fano_ns": 65.98456930198783,
-        "ratio": 5.168799043956274,
-        "speedup": 0.1934685391124406
+        "baseline_ns": 12.545443939580007,
+        "baseline_iqr_ns": 0.14321503131523983,
+        "elias_fano_ns": 65.22324570746879,
+        "elias_fano_iqr_ns": 0.7815943078692982,
+        "ratio": 5.198958763164527,
+        "speedup": 0.19234620729926988
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 3091.0517974487825,
-        "elias_fano_ns": 2233.9869086581375,
-        "ratio": 0.7227271023093083,
-        "speedup": 1.3836481250042096
+        "baseline_ns": 2799.191320754717,
+        "baseline_iqr_ns": 152.9932075471702,
+        "elias_fano_ns": 2047.4985515643104,
+        "elias_fano_iqr_ns": 84.34617612977968,
+        "ratio": 0.7314607388151892,
+        "speedup": 1.3671273753117457
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 9094.162540868752,
-        "elias_fano_ns": 10843.483429773803,
-        "ratio": 1.1923564573476317,
-        "speedup": 0.8386753758389298
+        "baseline_ns": 8666.834131475838,
+        "baseline_iqr_ns": 166.2485851110141,
+        "elias_fano_ns": 9866.373626373626,
+        "elias_fano_iqr_ns": 63.267080745341445,
+        "ratio": 1.1384057288625558,
+        "speedup": 0.8784214403059579
       }
     },
     {
       "id": "synth/latin-dense-large-2mb.js",
       "group": "Synthetic",
-      "description": "Accented Latin dense (~50% bytes, 2 MB)",
+      "description": "Accented Latin dense (~77% bytes, 2 MB)",
       "stats": {
         "size_bytes": 2097100,
         "total_chars": 1286260,
@@ -2362,52 +2778,68 @@
       "memory_retained_ratio": 0.046729863243624714,
       "memory_peak_ratio": 0.04760265350341797,
       "build": {
-        "baseline_ns": 2090398.6666666667,
-        "elias_fano_ns": 2619501.6666666665,
-        "ratio": 1.2531110493118058,
-        "speedup": 0.7980138715951699
+        "baseline_ns": 1694542.0,
+        "baseline_iqr_ns": 66881.5,
+        "elias_fano_ns": 2333777.0,
+        "elias_fano_iqr_ns": 26901.33333333349,
+        "ratio": 1.3772317239702527,
+        "speedup": 0.7260942240839635
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 415.33687164470473,
-        "elias_fano_ns": 30.054110652646525,
-        "ratio": 0.07236080566031705,
-        "speedup": 13.819636070586261
+        "baseline_ns": 462.8587725719863,
+        "baseline_iqr_ns": 14.66398243045387,
+        "elias_fano_ns": 26.59252597085686,
+        "elias_fano_iqr_ns": 0.5137279509168238,
+        "ratio": 0.05745278591802221,
+        "speedup": 17.405596334821297
       },
       "random_converter_per_op": {
-        "baseline_ns": 467.10608833577356,
-        "elias_fano_ns": 48.81057070522206,
-        "ratio": 0.10449568507900751,
-        "speedup": 9.569773136985665
+        "baseline_ns": 528.6340491296568,
+        "baseline_iqr_ns": 13.363673336586885,
+        "elias_fano_ns": 46.18962908735969,
+        "elias_fano_iqr_ns": 1.6987310883357765,
+        "ratio": 0.0873754332763966,
+        "speedup": 11.444864563208268
       },
       "random_stateless_per_op": {
-        "baseline_ns": 48.899820257353376,
-        "elias_fano_ns": 35.18728919256006,
-        "ratio": 0.7195791110759496,
-        "speedup": 1.389701263707824
+        "baseline_ns": 49.84005856515373,
+        "baseline_iqr_ns": 3.261805758906789,
+        "elias_fano_ns": 35.05503497641126,
+        "elias_fano_iqr_ns": 2.8626430236971956,
+        "ratio": 0.7033505976038399,
+        "speedup": 1.4217660486914763
       },
       "reverse_random_per_op": {
-        "baseline_ns": 65.38225092379557,
-        "elias_fano_ns": 179.2661542215715,
-        "ratio": 2.7418168033173114,
-        "speedup": 0.36472166878184736
+        "baseline_ns": 65.16295754026353,
+        "baseline_iqr_ns": 5.732503660322102,
+        "elias_fano_ns": 166.71649585163493,
+        "elias_fano_iqr_ns": 8.768887262079062,
+        "ratio": 2.558455020225601,
+        "speedup": 0.39086088756480125
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 85.17154709614447,
-        "elias_fano_ns": 136.4049187757094,
-        "ratio": 1.6015315375418862,
-        "speedup": 0.6244023152580885
+        "baseline_ns": 98.66890861395802,
+        "baseline_iqr_ns": 6.254926183504153,
+        "elias_fano_ns": 123.46430314439098,
+        "elias_fano_iqr_ns": 3.149707174231324,
+        "ratio": 1.251298964169604,
+        "speedup": 0.7991695259362955
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 4255508.0,
-        "elias_fano_ns": 1083196.5714285714,
-        "ratio": 0.2545398978050497,
-        "speedup": 3.9286571913605974
+        "baseline_ns": 4200121.0,
+        "baseline_iqr_ns": 203966.0,
+        "elias_fano_ns": 995535.8571428572,
+        "elias_fano_iqr_ns": 32692.28571428568,
+        "ratio": 0.23702551834646124,
+        "speedup": 4.2189550179078
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 7479690.0,
-        "elias_fano_ns": 4966048.75,
-        "ratio": 0.663937776832997,
-        "speedup": 1.506165238510798
+        "baseline_ns": 6983640.0,
+        "baseline_iqr_ns": 291523.5,
+        "elias_fano_ns": 4436583.0,
+        "elias_fano_iqr_ns": 51801.25,
+        "ratio": 0.6352823169579188,
+        "speedup": 1.5741033132931357
       }
     },
     {
@@ -2451,52 +2883,68 @@
       "memory_retained_ratio": 0.9,
       "memory_peak_ratio": 0.4375,
       "build": {
-        "baseline_ns": 150.38473692526466,
-        "elias_fano_ns": 365.5484945852672,
-        "ratio": 2.43075528846342,
-        "speedup": 0.4113947647244002
+        "baseline_ns": 137.7371898975192,
+        "baseline_iqr_ns": 7.996947975583794,
+        "elias_fano_ns": 346.73603810775296,
+        "elias_fano_iqr_ns": 20.085359176522104,
+        "ratio": 2.517374126521207,
+        "speedup": 0.3972393254799649
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.722952474342762,
-        "elias_fano_ns": 0.7327800463702864,
-        "ratio": 1.0135936626214035,
-        "speedup": 0.9865886467894374
+        "baseline_ns": 0.6484240371979709,
+        "baseline_iqr_ns": 0.021938782989295635,
+        "elias_fano_ns": 0.66497823639336,
+        "elias_fano_iqr_ns": 0.0125104724609576,
+        "ratio": 1.0255298974833267,
+        "speedup": 0.9751056526523726
       },
       "random_converter_per_op": {
-        "baseline_ns": 5.20062595238747,
-        "elias_fano_ns": 20.828932338910167,
-        "ratio": 4.005081797768623,
-        "speedup": 0.24968279063791812
+        "baseline_ns": 7.66688690302881,
+        "baseline_iqr_ns": 2.0277068542035286,
+        "elias_fano_ns": 21.258850962389264,
+        "elias_fano_iqr_ns": 1.2704266991453537,
+        "ratio": 2.772813950599811,
+        "speedup": 0.36064446364447983
       },
       "random_stateless_per_op": {
-        "baseline_ns": 2.533972200638867,
-        "elias_fano_ns": 13.356517832558003,
-        "ratio": 5.270980411383577,
-        "speedup": 0.18971802624049414
+        "baseline_ns": 2.4317774272270087,
+        "baseline_iqr_ns": 0.051508594009503916,
+        "elias_fano_ns": 13.531229581070514,
+        "elias_fano_iqr_ns": 1.4962830853604991,
+        "ratio": 5.564337192035034,
+        "speedup": 0.1797159240154301
       },
       "reverse_random_per_op": {
-        "baseline_ns": 2.996693203402309,
-        "elias_fano_ns": 30.444405338714283,
-        "ratio": 10.15933339594093,
-        "speedup": 0.09843165501385563
+        "baseline_ns": 2.868433640021384,
+        "baseline_iqr_ns": 0.16946213270691857,
+        "elias_fano_ns": 27.757693074766244,
+        "elias_fano_iqr_ns": 0.5814591912152878,
+        "ratio": 9.676951450952624,
+        "speedup": 0.10333832974862735
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 2.8609427134733774,
-        "elias_fano_ns": 20.37919803773462,
-        "ratio": 7.123245754541132,
-        "speedup": 0.14038544147694065
+        "baseline_ns": 2.8166736860359967,
+        "baseline_iqr_ns": 0.07021365033355798,
+        "elias_fano_ns": 18.71657304754866,
+        "elias_fano_iqr_ns": 0.5097240699679695,
+        "ratio": 6.6449206169455675,
+        "speedup": 0.15049088734782573
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 1227.3843409688322,
-        "elias_fano_ns": 1098.538392186326,
-        "ratio": 0.8950239590959731,
-        "speedup": 1.117288526007794
+        "baseline_ns": 924.2945074363128,
+        "baseline_iqr_ns": 24.54027389191583,
+        "elias_fano_ns": 993.9664756446991,
+        "elias_fano_iqr_ns": 20.71977077363897,
+        "ratio": 1.075378537520074,
+        "speedup": 0.9299051125811901
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 11770.586060606061,
-        "elias_fano_ns": 12531.444114737884,
-        "ratio": 1.0646406262368082,
-        "speedup": 0.9392840883169244
+        "baseline_ns": 10911.978912319644,
+        "baseline_iqr_ns": 459.54772475027676,
+        "elias_fano_ns": 11766.249580302183,
+        "elias_fano_iqr_ns": 372.97649692221603,
+        "ratio": 1.0782874192524388,
+        "speedup": 0.9273965198381761
       }
     },
     {
@@ -2540,58 +2988,74 @@
       "memory_retained_ratio": 0.21585365853658536,
       "memory_peak_ratio": 0.7001953125,
       "build": {
-        "baseline_ns": 70784.62608695652,
-        "elias_fano_ns": 118524.484375,
-        "ratio": 1.6744382350681162,
-        "speedup": 0.5972152206374576
+        "baseline_ns": 69523.90322580645,
+        "baseline_iqr_ns": 4747.5080645161215,
+        "elias_fano_ns": 120716.71428571429,
+        "elias_fano_iqr_ns": 7281.634920634911,
+        "ratio": 1.7363339611937332,
+        "speedup": 0.5759260731803564
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 2.7233753710517425,
-        "elias_fano_ns": 13.768858905108402,
-        "ratio": 5.05580650080969,
-        "speedup": 0.19779237987843273
+        "baseline_ns": 2.461736102218238,
+        "baseline_iqr_ns": 0.36649165492807434,
+        "elias_fano_ns": 13.597256175502508,
+        "elias_fano_iqr_ns": 0.19066764132553615,
+        "ratio": 5.523441835723252,
+        "speedup": 0.18104653398039408
       },
       "random_converter_per_op": {
-        "baseline_ns": 40.46232010285762,
-        "elias_fano_ns": 36.21113547758284,
-        "ratio": 0.8949347290400548,
-        "speedup": 1.1173999259953211
+        "baseline_ns": 38.44921621182586,
+        "baseline_iqr_ns": 0.644188596491226,
+        "elias_fano_ns": 37.060088852622506,
+        "elias_fano_iqr_ns": 2.099171539961013,
+        "ratio": 0.9638711137425968,
+        "speedup": 1.037483109247998
       },
       "random_stateless_per_op": {
-        "baseline_ns": 12.403177869227253,
-        "elias_fano_ns": 30.048841238899715,
-        "ratio": 2.4226727662635565,
-        "speedup": 0.4127672601621231
+        "baseline_ns": 11.783790167306474,
+        "baseline_iqr_ns": 0.6972353771272086,
+        "elias_fano_ns": 28.391008312185075,
+        "elias_fano_iqr_ns": 1.695019125381588,
+        "ratio": 2.409327381860081,
+        "speedup": 0.41505359858068214
       },
       "reverse_random_per_op": {
-        "baseline_ns": 14.265708485842906,
-        "elias_fano_ns": 104.25971792225663,
-        "ratio": 7.308415002712452,
-        "speedup": 0.13682857358659287
+        "baseline_ns": 13.090074723846653,
+        "baseline_iqr_ns": 0.2250299405012175,
+        "elias_fano_ns": 95.42651585103108,
+        "elias_fano_iqr_ns": 6.543641633323077,
+        "ratio": 7.28999015392855,
+        "speedup": 0.13717439651974064
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 14.054126636034532,
-        "elias_fano_ns": 80.08940464587396,
-        "ratio": 5.698639746174347,
-        "speedup": 0.17548047333073255
+        "baseline_ns": 13.18387314439946,
+        "baseline_iqr_ns": 0.18253213647950517,
+        "elias_fano_ns": 76.97075048732944,
+        "elias_fano_iqr_ns": 1.9589181286549717,
+        "ratio": 5.838250235290438,
+        "speedup": 0.17128419641133324
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 455002.0,
-        "elias_fano_ns": 476981.86666666664,
-        "ratio": 1.048307186928116,
-        "speedup": 0.9539188631629323
+        "baseline_ns": 411816.44444444444,
+        "baseline_iqr_ns": 11447.22222222219,
+        "elias_fano_ns": 440942.1176470588,
+        "elias_fano_iqr_ns": 13452.411764705903,
+        "ratio": 1.0707248911390752,
+        "speedup": 0.933946719905021
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 5937858.0,
-        "elias_fano_ns": 5886466.333333333,
-        "ratio": 0.9913450832494366,
-        "speedup": 1.0087304783135598
+        "baseline_ns": 5870953.666666667,
+        "baseline_iqr_ns": 45048.66666666698,
+        "elias_fano_ns": 5965038.0,
+        "elias_fano_iqr_ns": 52237.33333333302,
+        "ratio": 1.0160253918997033,
+        "speedup": 0.9842273706666524
       }
     },
     {
       "id": "synth/cjk-dense-small-4kb.js",
       "group": "Synthetic",
-      "description": "CJK 3-byte dense (~60% bytes, 4 KB)",
+      "description": "CJK 3-byte dense (~88% bytes, 4 KB)",
       "stats": {
         "size_bytes": 4066,
         "total_chars": 1690,
@@ -2629,58 +3093,74 @@
       "memory_retained_ratio": 0.0682261208576998,
       "memory_peak_ratio": 0.06201171875,
       "build": {
-        "baseline_ns": 2933.5167161961367,
-        "elias_fano_ns": 4568.318931210915,
-        "ratio": 1.557284097271009,
-        "speedup": 0.6421435894403623
+        "baseline_ns": 2904.0276816609,
+        "baseline_iqr_ns": 43.777393310265325,
+        "elias_fano_ns": 4442.730113636364,
+        "elias_fano_iqr_ns": 129.30113636363694,
+        "ratio": 1.529851158682976,
+        "speedup": 0.6536583603733607
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 3.1974089097301466,
-        "elias_fano_ns": 7.642865590943652,
-        "ratio": 2.3903309857195247,
-        "speedup": 0.4183521051997681
+        "baseline_ns": 2.711030019081466,
+        "baseline_iqr_ns": 0.23910642014290096,
+        "elias_fano_ns": 6.914390388138062,
+        "elias_fano_iqr_ns": 0.1657132691965595,
+        "ratio": 2.550466184244154,
+        "speedup": 0.3920851827707553
       },
       "random_converter_per_op": {
-        "baseline_ns": 36.135264425107714,
-        "elias_fano_ns": 26.763734327306178,
-        "ratio": 0.7406541712950645,
-        "speedup": 1.350157791255612
+        "baseline_ns": 33.179417813357816,
+        "baseline_iqr_ns": 0.802293970714139,
+        "elias_fano_ns": 27.457054778018705,
+        "elias_fano_iqr_ns": 2.7281851632827347,
+        "ratio": 0.8275327473336399,
+        "speedup": 1.2084113930500755
       },
       "random_stateless_per_op": {
-        "baseline_ns": 11.242133060087696,
-        "elias_fano_ns": 17.950740245053794,
-        "ratio": 1.5967379276788036,
-        "speedup": 0.6262768502366018
+        "baseline_ns": 10.193375346937007,
+        "baseline_iqr_ns": 0.31098547025780654,
+        "elias_fano_ns": 15.796740009652181,
+        "elias_fano_iqr_ns": 1.5543648932482288,
+        "ratio": 1.549706497798977,
+        "speedup": 0.6452834787879407
       },
       "reverse_random_per_op": {
-        "baseline_ns": 13.004707083039241,
-        "elias_fano_ns": 59.730973934403856,
-        "ratio": 4.593027244135708,
-        "speedup": 0.2177213299304465
+        "baseline_ns": 11.754503563378103,
+        "baseline_iqr_ns": 0.2867937404842831,
+        "elias_fano_ns": 45.23342532360864,
+        "elias_fano_iqr_ns": 1.633279124778234,
+        "ratio": 3.8481782816023156,
+        "speedup": 0.2598632201581932
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 12.761763733363855,
-        "elias_fano_ns": 44.22104234695189,
-        "ratio": 3.465119968593536,
-        "speedup": 0.28859029674689496
+        "baseline_ns": 11.799208033302024,
+        "baseline_iqr_ns": 0.3286154497280869,
+        "elias_fano_ns": 35.280284544676846,
+        "elias_fano_iqr_ns": 0.4995837471938813,
+        "ratio": 2.990055302449279,
+        "speedup": 0.3344419747624261
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 1972.567944250871,
-        "elias_fano_ns": 1427.0611826151837,
-        "ratio": 0.7234534996750865,
-        "speedup": 1.3822588465590593
+        "baseline_ns": 1863.963573085847,
+        "baseline_iqr_ns": 61.276798143851465,
+        "elias_fano_ns": 1335.6653891018163,
+        "elias_fano_iqr_ns": 38.57923679386772,
+        "ratio": 0.7165726886446513,
+        "speedup": 1.3955318362627416
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 6982.348620566106,
-        "elias_fano_ns": 8505.316770186335,
-        "ratio": 1.2181168876521598,
-        "speedup": 0.8209392794212338
+        "baseline_ns": 7055.830413715989,
+        "baseline_iqr_ns": 132.45583302273553,
+        "elias_fano_ns": 8105.805566925911,
+        "elias_fano_iqr_ns": 38.97093737208343,
+        "ratio": 1.148809578978663,
+        "speedup": 0.8704662794412277
       }
     },
     {
       "id": "synth/cjk-dense-large-2mb.js",
       "group": "Synthetic",
-      "description": "CJK 3-byte dense (~60% bytes, 2 MB)",
+      "description": "CJK 3-byte dense (~85% bytes, 2 MB)",
       "stats": {
         "size_bytes": 2097100,
         "total_chars": 907868,
@@ -2718,52 +3198,68 @@
       "memory_retained_ratio": 0.06122565755593279,
       "memory_peak_ratio": 0.06121349334716797,
       "build": {
-        "baseline_ns": 1940403.0,
-        "elias_fano_ns": 2193783.3333333335,
-        "ratio": 1.1305812933361439,
-        "speedup": 0.884500748326711
+        "baseline_ns": 1637573.0,
+        "baseline_iqr_ns": 10486.5,
+        "elias_fano_ns": 2069877.0,
+        "elias_fano_iqr_ns": 71897.33333333326,
+        "ratio": 1.2639906740035407,
+        "speedup": 0.7911450777026847
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 330.71934777318086,
-        "elias_fano_ns": 24.728061951174748,
-        "ratio": 0.07477053313534633,
-        "speedup": 13.374252637597808
+        "baseline_ns": 356.6743246532003,
+        "baseline_iqr_ns": 9.533268435142418,
+        "elias_fano_ns": 23.715544384278413,
+        "elias_fano_iqr_ns": 1.4139046909223651,
+        "ratio": 0.06649075289435927,
+        "speedup": 15.039685316675591
       },
       "random_converter_per_op": {
-        "baseline_ns": 394.52713555609637,
-        "elias_fano_ns": 46.48371580318669,
-        "ratio": 0.11782134006490243,
-        "speedup": 8.487426806121416
+        "baseline_ns": 440.22779265027987,
+        "baseline_iqr_ns": 29.062241421270357,
+        "elias_fano_ns": 45.82967145290825,
+        "elias_fano_iqr_ns": 2.5034412265758164,
+        "ratio": 0.10410444823804132,
+        "speedup": 9.605737477359638
       },
       "random_stateless_per_op": {
-        "baseline_ns": 43.94805981449934,
-        "elias_fano_ns": 28.875686646038314,
-        "ratio": 0.6570412156513824,
-        "speedup": 1.521974537029024
+        "baseline_ns": 41.7326687063241,
+        "baseline_iqr_ns": 3.2112696867503416,
+        "elias_fano_ns": 28.37601741434791,
+        "elias_fano_iqr_ns": 0.7019190034522254,
+        "ratio": 0.6799473480603903,
+        "speedup": 1.470702110762823
       },
       "reverse_random_per_op": {
-        "baseline_ns": 59.68354281317957,
-        "elias_fano_ns": 142.27708407435836,
-        "ratio": 2.383857883901291,
-        "speedup": 0.4194880939645005
+        "baseline_ns": 56.40155755658311,
+        "baseline_iqr_ns": 4.755027766101016,
+        "elias_fano_ns": 133.42681570072662,
+        "elias_fano_iqr_ns": 9.253398463303554,
+        "ratio": 2.365658352021047,
+        "speedup": 0.42271530846610733
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 72.22889231407119,
-        "elias_fano_ns": 111.75320840431573,
-        "ratio": 1.5472092236771664,
-        "speedup": 0.6463249990349433
+        "baseline_ns": 77.75048353421886,
+        "baseline_iqr_ns": 6.329866403658201,
+        "elias_fano_ns": 101.53960141694384,
+        "elias_fano_iqr_ns": 4.835699413212183,
+        "ratio": 1.3059674589966392,
+        "speedup": 0.765715863064681
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 2868232.5,
-        "elias_fano_ns": 676496.3636363636,
-        "ratio": 0.23585827286887087,
-        "speedup": 4.239834320146853
+        "baseline_ns": 2779637.5,
+        "baseline_iqr_ns": 55958.0,
+        "elias_fano_ns": 622748.1666666666,
+        "elias_fano_iqr_ns": 18164.5,
+        "ratio": 0.2240393456580819,
+        "speedup": 4.463501699054915
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 5473266.0,
-        "elias_fano_ns": 3668518.6,
-        "ratio": 0.6702613393904115,
-        "speedup": 1.4919553631266855
+        "baseline_ns": 5047996.0,
+        "baseline_iqr_ns": 163182.5,
+        "elias_fano_ns": 3470728.5,
+        "elias_fano_iqr_ns": 124374.5,
+        "ratio": 0.6875458102581697,
+        "speedup": 1.454448540126374
       }
     },
     {
@@ -2807,58 +3303,74 @@
       "memory_retained_ratio": 0.3712121212121212,
       "memory_peak_ratio": 0.765625,
       "build": {
-        "baseline_ns": 3215.0743801652893,
-        "elias_fano_ns": 4748.705491852746,
-        "ratio": 1.477012638074212,
-        "speedup": 0.6770422772440458
+        "baseline_ns": 2596.5320910973087,
+        "baseline_iqr_ns": 173.4679089026913,
+        "elias_fano_ns": 4196.506792058516,
+        "elias_fano_iqr_ns": 245.43521421107653,
+        "ratio": 1.6161967750936017,
+        "speedup": 0.6187365396407781
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.7779110193098852,
-        "elias_fano_ns": 0.9668811714724759,
-        "ratio": 1.2429200094507382,
-        "speedup": 0.804557004792217
+        "baseline_ns": 0.7281851402013045,
+        "baseline_iqr_ns": 0.009481368997411588,
+        "elias_fano_ns": 0.8581301705736039,
+        "elias_fano_iqr_ns": 0.03243554077366606,
+        "ratio": 1.1784505384666,
+        "speedup": 0.8485718894075946
       },
       "random_converter_per_op": {
-        "baseline_ns": 24.680555963572267,
-        "elias_fano_ns": 36.99212977558683,
-        "ratio": 1.4988369723188597,
-        "speedup": 0.6671839689495342
+        "baseline_ns": 23.784958871915393,
+        "baseline_iqr_ns": 1.2896491522578515,
+        "elias_fano_ns": 34.83854848637458,
+        "elias_fano_iqr_ns": 2.3759722455374614,
+        "ratio": 1.4647302387186782,
+        "speedup": 0.6827195708574867
       },
       "random_stateless_per_op": {
-        "baseline_ns": 6.274061136777039,
-        "elias_fano_ns": 32.450482807949726,
-        "ratio": 5.172165540073046,
-        "speedup": 0.19334261292531582
+        "baseline_ns": 5.796409930080304,
+        "baseline_iqr_ns": 0.2699407771197464,
+        "elias_fano_ns": 31.896466901684295,
+        "elias_fano_iqr_ns": 3.716265831048439,
+        "ratio": 5.5027969530171585,
+        "speedup": 0.18172576755747905
       },
       "reverse_random_per_op": {
-        "baseline_ns": 7.559058840609957,
-        "elias_fano_ns": 69.64709753231493,
-        "ratio": 9.213726073693978,
-        "speedup": 0.10853372370762036
+        "baseline_ns": 7.251110612322142,
+        "baseline_iqr_ns": 0.12214755057940163,
+        "elias_fano_ns": 65.54616216216216,
+        "elias_fano_iqr_ns": 4.755356051703899,
+        "ratio": 9.039465216649239,
+        "speedup": 0.11062601337943766
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 7.328870639080703,
-        "elias_fano_ns": 48.791858748380484,
-        "ratio": 6.657486692178904,
-        "speedup": 0.150206834235926
+        "baseline_ns": 7.033056208382296,
+        "baseline_iqr_ns": 0.3925176263219745,
+        "elias_fano_ns": 46.498478411521894,
+        "elias_fano_iqr_ns": 1.7308686613034396,
+        "ratio": 6.611418568801288,
+        "speedup": 0.15125346997676314
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 26344.2489626556,
-        "elias_fano_ns": 23913.67619047619,
-        "ratio": 0.9077380123599318,
-        "speedup": 1.1016394448440097
+        "baseline_ns": 20663.15877437326,
+        "baseline_iqr_ns": 552.980501392758,
+        "elias_fano_ns": 21198.21387283237,
+        "elias_fano_iqr_ns": 682.8381502890188,
+        "ratio": 1.0258941580182162,
+        "speedup": 0.9747594254087211
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 270821.2837837838,
-        "elias_fano_ns": 271999.4861111111,
-        "ratio": 1.0043504790719033,
-        "speedup": 0.9956683656128451
+        "baseline_ns": 241234.7088607595,
+        "baseline_iqr_ns": 6756.620253164554,
+        "elias_fano_ns": 240233.96296296295,
+        "elias_fano_iqr_ns": 6963.716049382725,
+        "ratio": 0.9958515675355233,
+        "speedup": 1.0041657136462043
       }
     },
     {
       "id": "synth/emoji-dense-100kb.js",
       "group": "Synthetic",
-      "description": "Emoji 4-byte dense (~60% bytes, 100 KB)",
+      "description": "Emoji 4-byte dense (~80% bytes, 100 KB)",
       "stats": {
         "size_bytes": 102344,
         "total_chars": 42674,
@@ -2896,52 +3408,68 @@
       "memory_retained_ratio": 0.07787135359453191,
       "memory_peak_ratio": 0.081787109375,
       "build": {
-        "baseline_ns": 71846.32456140351,
-        "elias_fano_ns": 116819.8,
-        "ratio": 1.6259676568445736,
-        "speedup": 0.6150183835394643
+        "baseline_ns": 71287.8407079646,
+        "baseline_iqr_ns": 3810.814159292029,
+        "elias_fano_ns": 104588.12162162163,
+        "elias_fano_iqr_ns": 3726.635135135133,
+        "ratio": 1.4671242750930535,
+        "speedup": 0.6816055169808803
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 13.104378057638218,
-        "elias_fano_ns": 25.444831359715828,
-        "ratio": 1.9417046156482538,
-        "speedup": 0.5150113935667511
+        "baseline_ns": 12.400785722268918,
+        "baseline_iqr_ns": 0.6388540580595468,
+        "elias_fano_ns": 23.600018332365792,
+        "elias_fano_iqr_ns": 0.7898703494352617,
+        "ratio": 1.9031066950851079,
+        "speedup": 0.525456613957884
       },
       "random_converter_per_op": {
-        "baseline_ns": 78.41831403342601,
-        "elias_fano_ns": 44.397202422782186,
-        "ratio": 0.5661585940735446,
-        "speedup": 1.7662895352430152
+        "baseline_ns": 71.65657603113681,
+        "baseline_iqr_ns": 1.9103555147125064,
+        "elias_fano_ns": 43.3005207488693,
+        "elias_fano_iqr_ns": 2.0594146230126498,
+        "ratio": 0.6042783949103848,
+        "speedup": 1.6548663801695263
       },
       "random_stateless_per_op": {
-        "baseline_ns": 21.314572759688712,
-        "elias_fano_ns": 29.733161251959565,
-        "ratio": 1.3949686717714815,
-        "speedup": 0.7168619770722824
+        "baseline_ns": 19.325361618646053,
+        "baseline_iqr_ns": 0.22994016943858497,
+        "elias_fano_ns": 28.65114780979152,
+        "elias_fano_iqr_ns": 1.5578422514473118,
+        "ratio": 1.4825672282451623,
+        "speedup": 0.6745056689157011
       },
       "reverse_random_per_op": {
-        "baseline_ns": 25.999801050581286,
-        "elias_fano_ns": 127.92150927077141,
-        "ratio": 4.920095696959629,
-        "speedup": 0.20324807922292035
+        "baseline_ns": 23.55909756383228,
+        "baseline_iqr_ns": 0.20110096041227266,
+        "elias_fano_ns": 114.89063793238074,
+        "elias_fano_iqr_ns": 2.775247911298507,
+        "ratio": 4.876699441525291,
+        "speedup": 0.20505672165993252
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 21.076721064001458,
-        "elias_fano_ns": 96.00006164392006,
-        "ratio": 4.55479110590337,
-        "speedup": 0.21954903677227275
+        "baseline_ns": 19.23390182284386,
+        "baseline_iqr_ns": 0.0449023593448139,
+        "elias_fano_ns": 90.97795736706489,
+        "elias_fano_iqr_ns": 0.4142656359803283,
+        "ratio": 4.730083277175281,
+        "speedup": 0.21141276831751293
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 110047.01369863014,
-        "elias_fano_ns": 53263.7987012987,
-        "ratio": 0.4840094875010836,
-        "speedup": 2.0660752027051146
+        "baseline_ns": 100143.46913580247,
+        "baseline_iqr_ns": 2263.6543209876545,
+        "elias_fano_ns": 48273.26875,
+        "elias_fano_iqr_ns": 1488.4749999999985,
+        "ratio": 0.4820411072891596,
+        "speedup": 2.0745118722834044
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 237249.62352941177,
-        "elias_fano_ns": 230094.2808988764,
-        "ratio": 0.969840446850495,
-        "speedup": 1.0310974379831719
+        "baseline_ns": 225896.2,
+        "baseline_iqr_ns": 15046.022222222207,
+        "elias_fano_ns": 207322.45918367346,
+        "elias_fano_iqr_ns": 6776.551020408166,
+        "ratio": 0.9177775420023597,
+        "speedup": 1.089588657637287
       }
     },
     {
@@ -2985,52 +3513,68 @@
       "memory_retained_ratio": 0.20436798438262568,
       "memory_peak_ratio": 0.2042236328125,
       "build": {
-        "baseline_ns": 27199.46405228758,
-        "elias_fano_ns": 44267.13812154696,
-        "ratio": 1.6275003814946096,
-        "speedup": 0.6144391800889493
+        "baseline_ns": 26731.12937062937,
+        "baseline_iqr_ns": 781.8566433566411,
+        "elias_fano_ns": 40854.18378378378,
+        "elias_fano_iqr_ns": 608.0918918918906,
+        "ratio": 1.5283373634288724,
+        "speedup": 0.654305799183283
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 2.155032704316514,
-        "elias_fano_ns": 1.8156752372504465,
-        "ratio": 0.8425279271231769,
-        "speedup": 1.1869042767692148
+        "baseline_ns": 2.002266928055763,
+        "baseline_iqr_ns": 0.05176463571487844,
+        "elias_fano_ns": 1.619356246979748,
+        "elias_fano_iqr_ns": 0.11339646575583173,
+        "ratio": 0.8087614215114525,
+        "speedup": 1.2364585814827216
       },
       "random_converter_per_op": {
-        "baseline_ns": 2.728688038706783,
-        "elias_fano_ns": 2.8778579507964936,
-        "ratio": 1.0546672649909834,
-        "speedup": 0.9481663394649394
+        "baseline_ns": 2.43574119155311,
+        "baseline_iqr_ns": 0.08436698741033144,
+        "elias_fano_ns": 2.5247063193172785,
+        "elias_fano_iqr_ns": 0.2445016929827597,
+        "ratio": 1.036524868928066,
+        "speedup": 0.964762187552877
       },
       "random_stateless_per_op": {
-        "baseline_ns": 13.683523602276532,
-        "elias_fano_ns": 2.293697249484609,
-        "ratio": 0.16762475193911353,
-        "speedup": 5.965706069251818
+        "baseline_ns": 12.40816996514812,
+        "baseline_iqr_ns": 0.18180078416729017,
+        "elias_fano_ns": 2.0283898721328115,
+        "elias_fano_iqr_ns": 0.03747400907022058,
+        "ratio": 0.1634721218221641,
+        "speedup": 6.117250995786711
       },
       "reverse_random_per_op": {
-        "baseline_ns": 17.05146865229554,
-        "elias_fano_ns": 4.04875632435389,
-        "ratio": 0.2374432611591395,
-        "speedup": 4.211532452503585
+        "baseline_ns": 15.376589047330096,
+        "baseline_iqr_ns": 0.11171116504854517,
+        "elias_fano_ns": 3.7249292071197413,
+        "elias_fano_iqr_ns": 0.18054586367313918,
+        "ratio": 0.24224678149713033,
+        "speedup": 4.128021820640147
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 16.576232104656903,
-        "elias_fano_ns": 3.5629645899100604,
-        "ratio": 0.21494417835215315,
-        "speedup": 4.652370711625662
+        "baseline_ns": 15.292810332871012,
+        "baseline_iqr_ns": 0.41944174757281516,
+        "elias_fano_ns": 3.4773861007200466,
+        "elias_fano_iqr_ns": 0.1955440352887754,
+        "ratio": 0.22738698937798282,
+        "speedup": 4.3977889972311095
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 37387.259090909094,
-        "elias_fano_ns": 36867.605504587154,
-        "ratio": 0.9861007840917577,
-        "speedup": 1.0140951271233842
+        "baseline_ns": 33783.40082644628,
+        "baseline_iqr_ns": 633.7768595041343,
+        "elias_fano_ns": 32904.99170124481,
+        "elias_fano_iqr_ns": 99.94605809128552,
+        "ratio": 0.973998795156412,
+        "speedup": 1.026695315202533
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 370506.4259259259,
-        "elias_fano_ns": 394207.7346938776,
-        "ratio": 1.0639700342813763,
-        "speedup": 0.9398760940437738
+        "baseline_ns": 347650.91228070174,
+        "baseline_iqr_ns": 2855.4385964912362,
+        "elias_fano_ns": 378562.7962962963,
+        "elias_fano_iqr_ns": 11274.96296296292,
+        "ratio": 1.0889164472855908,
+        "speedup": 0.9183441048142507
       }
     },
     {
@@ -3074,52 +3618,68 @@
       "memory_retained_ratio": 0.09577842850170815,
       "memory_peak_ratio": 0.09423828125,
       "build": {
-        "baseline_ns": 27124.57654723127,
-        "elias_fano_ns": 33181.444444444445,
-        "ratio": 1.223298154965351,
-        "speedup": 0.8174621991711614
+        "baseline_ns": 24557.371212121212,
+        "baseline_iqr_ns": 2043.265151515152,
+        "elias_fano_ns": 32032.082677165356,
+        "elias_fano_iqr_ns": 2385.3031496063013,
+        "ratio": 1.304377508507699,
+        "speedup": 0.7666492203963801
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 2.1326847373099524,
-        "elias_fano_ns": 1.276030768264451,
-        "ratio": 0.5983213298904946,
-        "speedup": 1.6713427217829941
+        "baseline_ns": 1.8904559158695693,
+        "baseline_iqr_ns": 0.09917269350178559,
+        "elias_fano_ns": 1.139859070155069,
+        "elias_fano_iqr_ns": 0.031918455149619884,
+        "ratio": 0.602954589200647,
+        "speedup": 1.6584996912051482
       },
       "random_converter_per_op": {
-        "baseline_ns": 2.7730948744720973,
-        "elias_fano_ns": 1.4322857917876963,
-        "ratio": 0.5164936133172705,
-        "speedup": 1.936132362948934
+        "baseline_ns": 2.3914253929727227,
+        "baseline_iqr_ns": 0.16826022884882086,
+        "elias_fano_ns": 1.2499143650114009,
+        "elias_fano_iqr_ns": 0.024502440081301646,
+        "ratio": 0.5226650050151315,
+        "speedup": 1.9132713887570287
       },
       "random_stateless_per_op": {
-        "baseline_ns": 13.684658520254436,
-        "elias_fano_ns": 3.147889497220002,
-        "ratio": 0.23003054789864602,
-        "speedup": 4.347248698640717
+        "baseline_ns": 12.412184182138192,
+        "baseline_iqr_ns": 0.4796968148526659,
+        "elias_fano_ns": 2.583925937349139,
+        "elias_fano_iqr_ns": 0.042568926674891205,
+        "ratio": 0.20817657065285486,
+        "speedup": 4.803614531952068
       },
       "reverse_random_per_op": {
-        "baseline_ns": 16.967161016949152,
-        "elias_fano_ns": 3.2814549986880084,
-        "ratio": 0.19340035704323405,
-        "speedup": 5.170621271275384
+        "baseline_ns": 14.98873786407767,
+        "baseline_iqr_ns": 0.6627011095700421,
+        "elias_fano_ns": 3.0153197057038836,
+        "elias_fano_iqr_ns": 0.09266487788228162,
+        "ratio": 0.20117235574120376,
+        "speedup": 4.970861907519939
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 16.581403241731117,
-        "elias_fano_ns": 3.0389063686124094,
-        "ratio": 0.1832719658469113,
-        "speedup": 5.456371875419882
+        "baseline_ns": 15.683504553322797,
+        "baseline_iqr_ns": 0.6712707909987223,
+        "elias_fano_ns": 3.0660577162444227,
+        "elias_fano_iqr_ns": 0.1517569560138643,
+        "ratio": 0.1954957009653069,
+        "speedup": 5.115201997088735
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 36400.01052631579,
-        "elias_fano_ns": 26095.40129449838,
-        "ratio": 0.7169064216515109,
-        "speedup": 1.3948821907555757
+        "baseline_ns": 32826.08713692946,
+        "baseline_iqr_ns": 1009.5477178423207,
+        "elias_fano_ns": 23574.381818181817,
+        "elias_fano_iqr_ns": 223.4030303030304,
+        "ratio": 0.7181599719712117,
+        "speedup": 1.392447419834875
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 373274.16363636364,
-        "elias_fano_ns": 374307.2641509434,
-        "ratio": 1.002767672170277,
-        "speedup": 0.9972399666970846
+        "baseline_ns": 328324.0576923077,
+        "baseline_iqr_ns": 7628.596153846127,
+        "elias_fano_ns": 323924.82692307694,
+        "elias_fano_iqr_ns": 22801.423076923063,
+        "ratio": 0.9866009490740593,
+        "speedup": 1.0135810237548586
       }
     },
     {
@@ -3163,52 +3723,68 @@
       "memory_retained_ratio": 0.85,
       "memory_peak_ratio": 0.25,
       "build": {
-        "baseline_ns": 8392.667024704619,
-        "elias_fano_ns": 8347.587434554975,
-        "ratio": 0.9946286931178197,
-        "speedup": 1.0054003136239145
+        "baseline_ns": 7628.583892617449,
+        "baseline_iqr_ns": 411.0786193672102,
+        "elias_fano_ns": 7843.009027081243,
+        "elias_fano_iqr_ns": 224.58375125376187,
+        "ratio": 1.0281081177689222,
+        "speedup": 0.972660348378613
       },
       "ascending_lookup_per_op": {
-        "baseline_ns": 0.6780123913972369,
-        "elias_fano_ns": 0.6821613948591715,
-        "ratio": 1.0061193622927516,
-        "speedup": 0.9939178565465565
+        "baseline_ns": 0.6092020722045445,
+        "baseline_iqr_ns": 0.029564572162095182,
+        "elias_fano_ns": 0.6059345756702087,
+        "elias_fano_iqr_ns": 0.01025362840283861,
+        "ratio": 0.9946364323376125,
+        "speedup": 1.0053924906508622
       },
       "random_converter_per_op": {
-        "baseline_ns": 0.6797557190535399,
-        "elias_fano_ns": 0.6805281429258866,
-        "ratio": 1.001136325669201,
-        "speedup": 0.9988649641012264
+        "baseline_ns": 0.6262157755975551,
+        "baseline_iqr_ns": 0.022793038721144798,
+        "elias_fano_ns": 0.6199668933070317,
+        "elias_fano_iqr_ns": 0.015191260858626765,
+        "ratio": 0.990021199506575,
+        "speedup": 1.0100793806217467
       },
       "random_stateless_per_op": {
-        "baseline_ns": 1.1823986469339558,
-        "elias_fano_ns": 2.6990704641523373,
-        "ratio": 2.2827076732126006,
-        "speedup": 0.4380762424093647
+        "baseline_ns": 1.0883020671353347,
+        "baseline_iqr_ns": 0.06719294370062978,
+        "elias_fano_ns": 2.1453909941465477,
+        "elias_fano_iqr_ns": 0.026144831801405477,
+        "ratio": 1.9713194148327935,
+        "speedup": 0.5072744642373542
       },
       "reverse_random_per_op": {
-        "baseline_ns": 1.2922540758676353,
-        "elias_fano_ns": 2.0336696116863617,
-        "ratio": 1.5737382064908025,
-        "speedup": 0.6354297022691267
+        "baseline_ns": 1.2561703671064879,
+        "baseline_iqr_ns": 0.04688226551641561,
+        "elias_fano_ns": 2.042092674673338,
+        "elias_fano_iqr_ns": 0.1676448427222681,
+        "ratio": 1.6256494565917634,
+        "speedup": 0.615138765583903
       },
       "reverse_ascending_per_op": {
-        "baseline_ns": 1.242621737960721,
-        "elias_fano_ns": 2.079782082324455,
-        "ratio": 1.6737048924780653,
-        "speedup": 0.5974768936233515
+        "baseline_ns": 1.2348534523771524,
+        "baseline_iqr_ns": 0.052901845087998334,
+        "elias_fano_ns": 2.220852049270328,
+        "elias_fano_iqr_ns": 0.2480762155733709,
+        "ratio": 1.7984741792599608,
+        "speedup": 0.5560268874204698
       },
       "ast_spans_convert_total": {
-        "baseline_ns": 158420.23214285713,
-        "elias_fano_ns": 145637.54545454544,
-        "ratio": 0.9193115265934924,
-        "speedup": 1.0877705446656354
+        "baseline_ns": 144495.90163934426,
+        "baseline_iqr_ns": 15501.819672131154,
+        "elias_fano_ns": 148930.59016393442,
+        "elias_fano_iqr_ns": 19221.8524590164,
+        "ratio": 1.0306907564455285,
+        "speedup": 0.9702231185701425
       },
       "e2e_parse_and_convert_total": {
-        "baseline_ns": 1766736.5454545454,
-        "elias_fano_ns": 1763784.0,
-        "ratio": 0.998328813958062,
-        "speedup": 1.0016739835799313
+        "baseline_ns": 1755717.1,
+        "baseline_iqr_ns": 29466.100000000093,
+        "elias_fano_ns": 1751487.0909090908,
+        "elias_fano_iqr_ns": 35393.0,
+        "ratio": 0.9975907228499915,
+        "speedup": 1.0024150957850986
       }
     }
   ]
