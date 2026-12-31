@@ -31,11 +31,24 @@ just test # Run all unit tests for BitVec, EliasFano, and NonAsciiIndex
 
 ## Executive Summary
 
-Replacing `Vec<Translation>` (8 bytes per non-ASCII character, doubling capacity up to 16 bytes/char) with a quasi-succinct Elias-Fano index (`NonAsciiIndex`) in `crates/oxc_data_structures` is primarily a **memory optimization** delivering **68.8%–100% live heap reduction (up to 21.4× smaller)** and 100% equivalence across all 36 test fixtures (including BOM offset mode). On ascending AST conversion, it matches `main` on `oxc`'s own fixtures (`1.007×` ARM64 / `1.053×` x86-64), delivers large speedups on multi-MB dense files (`0.22×–0.33×`) and random converter lookups (`0.774×–0.842×`), and trades a modest slowdown on L2-resident real-world locale bundles (`1.099×` ARM64 / `1.152×` x86-64 AST Convert across the 14 real-world fixtures, `+50.0 µs` / `1.014×` summed E2E on ARM64 and `+357.0 µs` / `1.086×` on x86-64):
+Replacing `Vec<Translation>` (8 bytes per non-ASCII character, doubling capacity up to 16 bytes/char) with a quasi-succinct Elias-Fano index (`NonAsciiIndex`) in `crates/oxc_data_structures` is primarily a **memory optimization** delivering **68.8%–100% sustained live heap reduction** (**-94.2%** total, up to 21.4× smaller) and **23.4%–100% peak build heap reduction** (**-93.9%** total), with 100% equivalence across all 36 test fixtures (including BOM offset mode). On ascending AST conversion, it matches `main` on `oxc`'s own fixtures (`1.007×` ARM64 / `1.053×` x86-64), delivers large speedups on multi-MB dense files (`0.22×–0.33×`) and random converter lookups (`0.774×–0.842×`), and trades a modest slowdown on L2-resident real-world locale bundles (`1.099×` ARM64 / `1.152×` x86-64 AST Convert across the 14 real-world fixtures, `+50.0 µs` / `1.014×` summed E2E on ARM64 and `+357.0 µs` / `1.086×` on x86-64):
 
 <!--[[[cog
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(cog.inFile).resolve().parent / "scripts"))
 import readme_tables
+cog.outl(readme_tables.memory_summary_table())
+]]]-->
+| Fixture Slice | Sustained (Live) Heap (`main` → `EF`) | Live Reduction | Peak Build Heap (`main` → `EF`) | Peak Reduction |
+| ----- | ----- | ----- | ----- | ----- |
+| **All (36 / 33)** | 19.33 MB → 1.12 MB (**17.3×**) | **-94.2%** (68.8%–100%) | 19.33 MB → 1.19 MB (**16.3×**) | **-93.9%** (23.4%–100%) |
+| ↳ `oxc` existing (7 / 6) | 21.1 KB → 5.8 KB (**3.6×**) | **-72.4%** (71.8%–100%) | 21.1 KB → 7.6 KB (**2.8×**) | **-63.9%** (50.0%–100%) |
+| ↳ Real-world (14) | 2.04 MB → 150.9 KB (**13.5×**) | **-92.6%** (80.5%–95.3%) | 2.04 MB → 177.4 KB (**11.5×**) | **-91.3%** (31.6%–95.2%) |
+| ↳ Synthetic (15 / 13) | 17.27 MB → 959.8 KB (**18.0×**) | **-94.4%** (68.8%–100%) | 17.27 MB → 1.00 MB (**17.3×**) | **-94.2%** (23.4%–100%) |
+<!--[[[end]]]-->
+
+_(Summed heap bytes across each slice and per-fixture reduction ranges; architecture-independent. Peak reduction is narrower on sparse files—e.g. `23.4%` on `emoji-sparse-100kb.js`, `31.6%` on `faker-en.js`—due to the transient `non_ascii_blocks` build buffer. Stack size increases from `32 B` to `104 B` for `Utf8ToUtf16` and `32 B` to `48 B` for `Utf8ToUtf16Converter`.)_
+
+<!--[[[cog
 cog.outl(readme_tables.executive_summary_table())
 ]]]-->
 | Platform & Fixture Slice | Build | AscLookup | AST Convert | RandConv | RandStateless | RevRand | E2E Parse+Conv |

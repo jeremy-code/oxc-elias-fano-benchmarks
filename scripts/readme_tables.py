@@ -106,6 +106,87 @@ def _summary_row(label: str, fixtures: list[dict[str, Any]]) -> list[str]:
     ]
 
 
+def _fmt_bytes(num_bytes: int) -> str:
+    if num_bytes >= 1_000_000:
+        return f"{num_bytes / 1_000_000:.2f} MB"
+    if num_bytes >= 1_000:
+        return f"{num_bytes / 1_000:.1f} KB"
+    return f"{num_bytes:,} B"
+
+
+def _fmt_pct_range(pcts: list[float]) -> str:
+    lo = min(pcts)
+    hi = max(pcts)
+    hi_str = "100%" if hi >= 99.95 else f"{hi:.1f}%"
+    return f"{lo:.1f}%–{hi_str}"
+
+
+def _memory_summary_row(label: str, fixtures: list[dict[str, Any]]) -> list[str]:
+    live_main = sum(fx["memory_baseline"]["live_heap_bytes"] for fx in fixtures)
+    live_ef = sum(fx["memory_elias_fano"]["live_heap_bytes"] for fx in fixtures)
+    peak_main = sum(fx["memory_baseline"]["peak_heap_bytes"] for fx in fixtures)
+    peak_ef = sum(fx["memory_elias_fano"]["peak_heap_bytes"] for fx in fixtures)
+
+    live_pcts = [
+        (1.0 - fx["memory_elias_fano"]["live_heap_bytes"] / fx["memory_baseline"]["live_heap_bytes"]) * 100.0
+        for fx in fixtures
+        if fx["memory_baseline"]["live_heap_bytes"] > 0
+    ]
+    peak_pcts = [
+        (1.0 - fx["memory_elias_fano"]["peak_heap_bytes"] / fx["memory_baseline"]["peak_heap_bytes"]) * 100.0
+        for fx in fixtures
+        if fx["memory_baseline"]["peak_heap_bytes"] > 0
+    ]
+
+    live_red = (1.0 - live_ef / live_main) * 100.0
+    peak_red = (1.0 - peak_ef / peak_main) * 100.0
+    live_factor = live_main / live_ef
+    peak_factor = peak_main / peak_ef
+
+    return [
+        label,
+        f"{_fmt_bytes(live_main)} → {_fmt_bytes(live_ef)} (**{live_factor:.1f}×**)",
+        f"**-{live_red:.1f}%** ({_fmt_pct_range(live_pcts)})",
+        f"{_fmt_bytes(peak_main)} → {_fmt_bytes(peak_ef)} (**{peak_factor:.1f}×**)",
+        f"**-{peak_red:.1f}%** ({_fmt_pct_range(peak_pcts)})",
+    ]
+
+
+def memory_summary_table() -> str:
+    reports = discover_reports()
+    if not reports:
+        raise RuntimeError(f"No benchmark_results.json files found under {RESULTS_DIR}")
+    _, data = reports[0]
+    fixtures = data["fixtures"]
+
+    headers = [
+        "Fixture Slice",
+        "Sustained (Live) Heap (`main` → `EF`)",
+        "Live Reduction",
+        "Peak Build Heap (`main` → `EF`)",
+        "Peak Reduction",
+    ]
+    groups = [
+        ("OxcExisting", "`oxc` existing"),
+        ("RealWorld", "Real-world"),
+        ("Synthetic", "Synthetic"),
+    ]
+    n_all = len(fixtures)
+    n_na = sum(1 for fx in fixtures if fx["stats"]["non_ascii_chars"] > 0)
+    rows: list[list[str]] = [
+        _memory_summary_row(f"**All ({n_all} / {n_na})**", fixtures),
+    ]
+    for group_key, group_label in groups:
+        subset = [fx for fx in fixtures if fx["group"] == group_key]
+        if not subset:
+            continue
+        s_all = len(subset)
+        s_na = sum(1 for fx in subset if fx["stats"]["non_ascii_chars"] > 0)
+        count_str = f"{s_all}" if s_all == s_na else f"{s_all} / {s_na}"
+        rows.append(_memory_summary_row(f"↳ {group_label} ({count_str})", subset))
+    return _render_table(headers, rows)
+
+
 def executive_summary_table() -> str:
     reports = discover_reports()
     if not reports:
