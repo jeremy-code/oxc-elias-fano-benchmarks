@@ -72,6 +72,8 @@ Remaining trade-offs:
 
 3. **Stack footprint increases** from `32 B` to `104 B` for `Utf8ToUtf16` (and `32 B` to `48 B` for `Utf8ToUtf16Converter`), while pure-ASCII heap allocation drops from `128 B` to `0 B`.
 
+4. **Adversarial packed non-ASCII clusters in very large ASCII files**: When a small non-ASCII cluster (e.g., a few KB) sits near the end of a multi-MB ASCII file, Elias-Fano's bucket width (`2^l`) grows with `U / n`, so hundreds or thousands of deltas can share a single upper bucket and get walked linearly on random lookups inside the cluster (ascending conversion is affected far less).
+
 ## Existing `oxc` Benchmarks
 
 In `tasks/benchmark/benches/parser.rs`, both `bench_estree` and `bench_estree_tokens` (the relevant benchmarks for `Utf8ToUtf16`) run exclusively on `checker.ts`. Moreover, since five of seven files in `TestFiles::complicated()` have 0-2 non-ASCII characters (and never populate a second `SKIP_QUANTUM` stride beyond index 0), the existing `oxc` benchmarks will not effectively measure non-ASCII indexing.
@@ -155,7 +157,7 @@ The implementation is panic-safe on edge cases and passes all 31 unit tests plus
 
 - **Memory measurement**: Custom `#[global_allocator]` (`TrackingAllocator`) recording exact live retained heap bytes, peak heap bytes during `Utf8ToUtf16::new`, and allocation count.
 
-- **Timing**: Interleaved warmed-up batches (9 rounds; 5 rounds for end-to-end parse + convert), alternating whether `main` or `dev/elias-fano` runs first on each round, recording median and interquartile range (IQR) with `std::hint::black_box`. `AscLookup` isolates uniform-stride (~4,096-point) stepping, whereas `AST Convert` measures real ascending `convert_program` token/node boundaries.
+- **Timing**: Interleaved warmed-up batches (9 rounds; 5 rounds for end-to-end parse + convert), alternating whether `main` or `dev/elias-fano` runs first on each round, recording median and interquartile range (IQR) with `std::hint::black_box`. `AST Convert` measures ascending AST node boundaries via `convert_program` (not token serialization). `AscLookup` samples ~4,096 evenly spaced characters, so its stride grows with file size. A small non-ASCII cluster in a very large ASCII file is not covered and can make random lookups much slower.
 
 - **Correctness gate**: Every fixture asserts exact equality between `main` and `dev/elias-fano` on `non_ascii_offsets()`, all sampled forward/reverse lookups, all real `oxc_parser` AST + comment spans, and `new_with_offset(source, 3)` (BOM).
 
