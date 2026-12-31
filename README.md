@@ -50,21 +50,15 @@ cog.outl(readme_tables.executive_summary_table())
 | ↳ Synthetic (15 / 13) | 1.467× | **0.944×** | **0.717×** | **0.754×** | 1.467× | 3.071× | **0.970×** |
 <!--[[[end]]]-->
 
-_(Geometric means of `elias_fano / main`; `< 1.00×` = Elias-Fano is faster. Counts shown as `all / non-ASCII`; Build and E2E use all fixtures in each slice, while lookup and AST Convert columns exclude pure-ASCII fixtures. Both implementations use verbatim `oxc` `Utf8ToUtf16Converter` hot paths and ascending `convert_program` traversal.)_ Tihe overall `0.918×–0.940×` `AST Convert` geomean is driven up by the synthetic dense files (`0.717×–0.724×`, especially the two 2 MB dense files at `0.22×–0.33×`; excluding those two gives `0.985×` ARM64 / `1.029×` x86-64). On the 14 real-world fixtures, ARM64 has 5 `> 5%` faster, 3 within ±5%, and 6 `> 5%` slower (x86-64: 4 / 3 / 7), with summed AST Convert `433.6 → 525.9 µs` on ARM64 and `399.8 → 495.8 µs` on x86-64 (summed Build + AST Convert: `1.030×` ARM64 / `1.251×` x86-64).
+_(Geometric means of `elias_fano / main`; `< 1.00×` = Elias-Fano is faster. Counts shown as `all / non-ASCII`; Build and E2E use all fixtures in each slice, while lookup and AST Convert columns exclude pure-ASCII fixtures. Both implementations use verbatim `oxc` `Utf8ToUtf16Converter` hot paths and ascending `convert_program` traversal.)_ The overall `0.918×–0.940×` `AST Convert` geomean is driven by the synthetic dense files (`0.717×–0.724×`, especially the two 2 MB dense files at `0.22×–0.33×`; excluding those two gives `0.985×` ARM64 / `1.029×` x86-64). On the 14 real-world fixtures, ARM64 has 5 `> 5%` faster, 3 within ±5%, and 6 `> 5%` slower (x86-64: 4 / 3 / 7), with summed AST Convert `433.6 → 525.9 µs` on ARM64 and `399.8 → 495.8 µs` on x86-64 (summed Build + AST Convert: `1.030×` ARM64 / `1.251×` x86-64).
 
 Key highlights from the 36-fixture evaluation on `dev/elias-fano` (`8ebcf3752b7f`):
 
 - **Real-world non-ASCII in both strings and TypeScript comments**: Across all 14 real-world JS/TS fixtures — including locale tables (`moment`, `@faker-js/faker`, `@formatjs/intl-displaynames` with 4-byte Adlam surrogate pairs), encoding tables (`iconv-lite`), and Japanese-commented TypeScript (`niconicomments-BaseComment.ts`, `otak-lsp-extension.ts`) — Elias-Fano cuts live heap by **80.5%–95.3%** and speeds up AST span conversion on both `otak-lsp-extension.ts` (`0.87×` ARM64 / `0.92×` SSE2) and `intl-displaynames-ff-Adlm-BF.js` (`0.79×` ARM64 / `0.73×` SSE2), while keeping `niconicomments-BaseComment.ts` at parity (`0.96×` ARM64 / `1.01×` SSE2).
 
-- **Random converter lookups (`RandConv`) are 16%–23% faster overall**: `0.774×` on ARM64 and `0.842×` on x86-64 SSE2. Adding the `seek_range` leading-ASCII fast path (`cursor_after_first()`) keeps single-non-ASCII files fast (`oxc/checker.ts` `3.3 ns` ARM64 / `2.8 ns` SSE2, `oxc/pdf.mjs` `0.9 ns` ARM64 / `0.9 ns` SSE2) while dense files run up to 5×–11× faster (`latin-dense-large-2mb` `0.18×` ARM64 / `0.09×` SSE2).
+- **Random converter lookups (`RandConv`) are 16%–23% faster overall**: `0.774×` on ARM64 and `0.842×` on x86-64 SSE2. The `seek_range` leading-ASCII fast path (`cursor_after_first()`) keeps single-non-ASCII files fast (`oxc/checker.ts` `3.3 ns` ARM64 / `2.8 ns` SSE2, `oxc/pdf.mjs` `0.9 ns` ARM64 / `0.9 ns` SSE2) while dense files run up to 5×–11× faster (`latin-dense-large-2mb` `0.18×` ARM64 / `0.09×` SSE2).
 
-<!--
-- **Reverse lookups (`RevRand`) drop 10%–14% vs. prior `dev/elias-fano` and 10×+ on trailing-ASCII files**: to `3.320×` vs. `main` on ARM64 and `3.675×` vs. `main` on x86-64 SSE2. Adding the `utf8_offset` trailing-ASCII fast path keeps `clustered-head-500kb.js` at **`3.2 ns`** (`0.20×` on ARM64) and **`3.0 ns`** (`0.20×` on x86-64 SSE2), and `single-char-early-500kb.js` at `2.0 ns` on both architectures.
--->
-
-- **`advance_to` `trailing_zeros` fast path**: Avoiding `select_zero_after` when `local_cursor.word` already sits at or past the target bucket brings `AscLookup` to `1.268×` on ARM64 and `1.401×` on x86-64 SSE2, adding only 5 lines with no extra `count_ones()` or loop duplication.
-
-- **Large sparse-file build regression reduced (resolved on ARM64, `BLOCK_SIZE = 512 → 128`)**: Build time averages **`0.846×`** on ARM64 (\~15% faster than `main`) and **`1.382×`** on x86-64 SSE2, with pure-ASCII files **2.3×–2.9× faster on ARM64** (`0.34×–0.44×`) and large sparse files near parity on ARM64 (`0.92×–1.05×` ARM64; `1.74×–1.79×` on the reference x86-64 SSE2 VM).
+- **Index build time**: Build time averages **`0.846×`** on ARM64 (\~15% faster than `main`) and **`1.382×`** on x86-64 SSE2, with pure-ASCII files **2.3×–2.9× faster on ARM64** (`0.34×–0.44×`) and large sparse files near parity on ARM64 (`0.92×–1.05×` ARM64; `1.74×–1.79×` on the reference x86-64 SSE2 VM).
 
 Remaining trade-offs:
 
@@ -102,7 +96,7 @@ cog.outl(readme_tables.oxc_complicated_table())
 | ----- | ----- | ----- |
 | `crates/oxc_data_structures/src/bit_vec.rs` | \~363 lines | Fixed-size `Box<[u64]>` bit array, Vigna 2008 `select_in_word` (2 KiB LUT), `select_from`, `get_negated_unary_bits`, unit tests for both `select_in_word` and `select_in_word_generic`. |
 | `crates/oxc_data_structures/src/elias_fano.rs` | \~765 lines | Quasi-succinct Elias-Fano sequence (`SKIP_QUANTUM = 256`), `skip_pointers`, `forward_pointers`, `Cursor`, `cursor_after_first`, `advance_to` (with `trailing_zeros` fast path), `rank`, `select`, `partition_point_by_index`, `pub(crate) EliasFanoBuilder` with `assert_eq!` length check and debug monotonicity/bounds assertions. |
-| `crates/oxc_data_structures/src/non_ascii_index.rs` | \~680 lines | Two-pass UTF-8/UTF-16 delta index (`BLOCK_SIZE = 128`, simplified single-pass `count_deltas`), SWAR `push_deltas`, `utf16_offset`, `utf8_offset` (with trailing-ASCII fast path), `RangeState`, `seek_range` (with leading-ASCII `cursor_after_first()` fast path) / `seek_range_forward`. |
+| `crates/oxc_data_structures/src/non_ascii_index.rs` | \~680 lines | Two-pass UTF-8/UTF-16 delta index (`BLOCK_SIZE = 128`, single-pass `count_deltas`), SWAR `push_deltas`, `utf16_offset`, `utf8_offset` (with trailing-ASCII fast path), `RangeState`, `seek_range` (with leading-ASCII `cursor_after_first()` fast path) / `seek_range_forward`. |
 | `crates/oxc_data_structures/src/lib.rs`, `Cargo.toml`, `README.md` | +15 lines | Feature flag `non_ascii_index` and module exports. |
 | `crates/oxc_ast_visit/Cargo.toml` | +1 line | Enables `oxc_data_structures/non_ascii_index`. |
 | `crates/oxc_ast_visit/src/utf8_to_utf16/mod.rs` | +45 / -103 lines | Replaces `Vec<Translation>` + offsets with `NonAsciiIndex`. |
@@ -131,11 +125,7 @@ The implementation is panic-safe on edge cases and passes all 31 unit tests plus
 
 1. **Zero heap allocation for pure-ASCII inputs**: Baseline's `Vec::with_capacity(16)` always allocates 128 B on the heap even when a file is pure ASCII (`clear()` keeps capacity). `NonAsciiIndex::build` checks `non_ascii_blocks.is_empty()` and returns `EliasFano::default()` with **0 heap bytes** and **0 allocations**.
 
-2. **`BLOCK_SIZE = 128` + <!-- simplified --> single-pass `count_deltas`**: Reducing `BLOCK_SIZE` from `512` to `128` cuts sparse-file over-scanning by 4× in Pass 2 (`push_deltas`). Because a 128-byte valid UTF-8 block can contain at most 86 UTF-16 deltas (well below `u8::MAX = 255`), `count_deltas` auto-vectorizes cleanly in a single pass across both x86-64 and ARM64.
-
-<!--
-3. **`advance_to` `trailing_zeros` fast path**: When `local_cursor.word != 0` and `next_position - local_cursor.index >= bucket`, `advance_to` skips `select_zero_after` entirely (since `values_before_bucket == local_cursor.index` is a guaranteed no-op), without invoking `count_ones()` or duplicating the stepping loop.
--->
+2. **`BLOCK_SIZE = 128` + single-pass `count_deltas`**: Tracking non-ASCII blocks at 128-byte granularity limits Pass 2 (`push_deltas`) scanning on sparse files. Because a 128-byte valid UTF-8 block can contain at most 86 UTF-16 deltas (well below `u8::MAX = 255`), `count_deltas` auto-vectorizes cleanly in a single pass across both x86-64 and ARM64.
 
 3. **Leading- and trailing-ASCII fast paths (`seek_range` & `utf8_offset`)**: `seek_range` handles offsets before `first_non_ascii_start + 2` via `cursor_after_first()`, and `utf8_offset` short-circuits offsets `>= last_non_ascii_end - total_shift` in O(1) (cutting `clustered-head-500kb.js` `RevRand` by **\~78% vs. `main`**).
 
@@ -170,38 +160,9 @@ The implementation is panic-safe on edge cases and passes all 31 unit tests plus
 
   - **15 synthetic valid-JS fixtures**: Pure ASCII controls (4 KB, 2 MB), accented Latin 2-byte (sparse/dense × 4 KB/2 MB), CJK 3-byte (sparse/dense × 4 KB/2 MB), Emoji 4-byte surrogate pairs (sparse/dense × 100 KB), and adversarial skewed distributions (clustered head, clustered tail, single char early in 500 KB).
 
+## Memory Usage Results
 
-<!--
-
-## Block Size Optimization (`512 → 256 → 128`) & Cross-Platform Impact
-
-To isolate the impact of `BLOCK_SIZE` and simplified `count_deltas` on build latency, a controlled single-binary sweep (`512`, `256`, `128`, and `64` back-to-back in the same process on the initial 30-fixture corpus) was run on default x86-64 SSE2, alongside full `bench-report` runs at `512`, `256`, and `128` (simplified) on ARM64. All ratios are `elias_fano / main` (`< 1.00×` = faster than `main`).
-
-### Build Time Geometric Means by Category
-
-| Target & Configuration | All 30 Fixtures | Real-World (8) | Sparse (5) | Large Sparse (3) | Dense (5) | Sparse vs. `512` |
-| ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| **x86-64 SSE2** — `BLOCK_SIZE = 512` | 1.152× | **0.930×** | 2.651× | 2.565× | 1.184× | 1.000× |
-| **x86-64 SSE2** — `BLOCK_SIZE = 256` *(simplified)* | 1.043× | **0.882×** | 1.762× | 1.702× | 1.132× | **0.665×** |
-| **x86-64 SSE2** — `BLOCK_SIZE = 128` *(simplified)* | 1.044× | 0.948× | 1.199× | 1.070× | 1.200× | **0.452×** |
-| **x86-64 SSE2** — `BLOCK_SIZE = 64` *(simplified)* | 1.104× | 0.974× | 1.009× | **0.895×** | 1.260× | **0.381×** |
-| **ARM64** — `BLOCK_SIZE = 512` | **0.909×** | **0.852×** | 2.573× | 2.179× | 1.075× | 1.000× |
-| **ARM64** — `BLOCK_SIZE = 256` *(unsimplified)* | **0.811×** | **0.808×** | 1.566× | 1.251× | 1.096× | **0.609×** |
-| **ARM64** — `BLOCK_SIZE = 128` *(simplified)* | **0.798×** | **0.852×** | 1.170× | **0.901×** | 1.141× | **0.455×** |
-
-Why **`BLOCK_SIZE = 128` + simplified `count_deltas`** was chosen:
-
-- **`256` still regresses on large sparse files** (`1.52×–1.87×` on `latin-sparse-large-2mb.js`) because one non-ASCII character per \~600 bytes still marks \~43% of 256-byte blocks as non-ASCII.
-
-- **`128` eliminates the sparse regression** across default x86-64 (`1.00×–1.20×`) and ARM64 (`0.78×–0.99×`), achieves the best overall build geometric mean on ARM64 (`0.798×–0.846×`), and ties `256` overall on SSE2 (`1.044×` vs. `1.043×`) while cutting the worst-case sparse slowdown in half.
-
-- **`64` regresses overall build time** (`1.104×` SSE2) because 4× more loop iterations and `non_ascii_blocks` pushes slow down dense and ASCII-heavy files for marginal extra sparse gain.
-
--->
-
-## Memory Usage Results (`BLOCK_SIZE = 128`)
-
-Stack struct sizes: `Utf8ToUtf16` is **32 B** (`main`) vs. **104 B** (`dev/elias-fano`); `Utf8ToUtf16Converter` is **32 B** (`main`) vs. **48 B** (`dev/elias-fano`). Memory usage is 100% unchanged by the `8ebcf3752b7f` lookup optimizations.
+Stack struct sizes: `Utf8ToUtf16` is **32 B** (`main`) vs. **104 B** (`dev/elias-fano`); `Utf8ToUtf16Converter` is **32 B** (`main`) vs. **48 B** (`dev/elias-fano`).
 
 <!--[[[cog
 cog.outl(readme_tables.memory_table())
@@ -247,8 +208,6 @@ cog.outl(readme_tables.memory_table())
 <!--[[[end]]]-->
 
 Key memory observations:
-
-- **Zero retained-memory cost from `BLOCK_SIZE = 128`**: `live_heap_bytes` is 100% identical to `BLOCK_SIZE = 512` across all fixtures. Only transient build-time peak heap (`non_ascii_blocks: Vec<u32>`) increases slightly (up to `+7.4 KB` max on `latin-dense-large-2mb.js`, where peak heap is still 21× smaller than `main`).
 
 - **Dense non-ASCII JS**: Elias-Fano uses **\~0.43–1.13 bytes per non-ASCII character** (3.5–9.0 bits/char) compared to baseline's **8.8–14.8 bytes/char** (due to 8-byte `Translation` + `Vec` doubling). On 2 MB dense files, index memory drops from **8.39 MB (4× the source file itself)** to **392–513 KB** — small enough to fit in L2/L3 cache.
 
@@ -395,8 +354,8 @@ cog.outl(readme_tables.lookup_microbench_table("x86_64-unknown-linux-gnu"))
 
 ## Recommendations Before Merging into `oxc`
 
-1. <!-- With `BLOCK_SIZE = 128`, simplified `count_deltas`, the `trailing_zeros` / leading-ASCII / trailing-ASCII lookup fast paths, and pre-merge hardening landed on `dev/elias-fano` (`8ebcf3752b7f`), --> `NonAsciiIndex` delivers 69%–95% heap savings (100% on pure ASCII), near-parity on `oxc`'s own fixtures (`1.007×` ARM64 / `1.053×` x86-64 AST Convert), large speedups on multi-MB dense files (`0.22×–0.33×`) and random converter lookups (`0.774×–0.842×`), and `0.846×` ARM64 / `1.382×` x86-64 SSE2 build times, in exchange for a `1.10×–1.15×` ascending AST Convert trade-off (`+1.4%` ARM64 / `+8.6%` x86-64 summed E2E) across the 14 locale-heavy real-world fixtures.
+1. `NonAsciiIndex` delivers 69%–95% heap savings (100% on pure ASCII), near-parity on `oxc`'s own fixtures (`1.007×` ARM64 / `1.053×` x86-64 AST Convert), large speedups on multi-MB dense files (`0.22×–0.33×`) and random converter lookups (`0.774×–0.842×`), and `0.846×` ARM64 / `1.382×` x86-64 SSE2 build times, in exchange for a `1.10×–1.15×` ascending AST Convert trade-off (`+1.4%` ARM64 / `+8.6%` x86-64 summed E2E) across the 14 locale-heavy real-world fixtures.
 
-2. **Speed up mid-file reverse lookup (`utf8_offset`) only if hot-path usage grows**: Consider reducing `forward_pointers` stride from 256 to 64 if `convert_offset_back` shows up in `oxlint` autofix profiles.
+2. **Speed up mid-file reverse lookup (`utf8_offset`) only if hot-path usage grows**: Consider reducing `forward_pointers` stride from 256 to 64 if `convert_offset_back` shows up in `oxlint` diagnostic/autofix profiles.
 
 3. **Add non-ASCII fixtures to `oxc`'s `bench_estree`**: Add at least `moment/min/locales.js`, a dense CJK file (such as `faker/zh_CN`), a 4-byte surrogate-pair file (`intl-displaynames/ff-Adlm-BF`), and a non-ASCII-commented TypeScript file (`otak-lsp/extension.ts`) to `tasks/benchmark/benches/parser.rs` so future changes to `utf8_to_utf16` are continuously regression-tested on non-ASCII workloads.
