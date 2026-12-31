@@ -68,65 +68,78 @@ def _render_table(headers: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
+def _summary_row(label: str, fixtures: list[dict[str, Any]]) -> list[str]:
+    non_ascii = [fx for fx in fixtures if fx["stats"]["non_ascii_chars"] > 0]
+    return [
+        label,
+        _fmt_ratio(_geomean([fx["build"]["ratio"] for fx in fixtures]), decimals=3, bold_below=1.00),
+        _fmt_ratio(
+            _geomean([fx["ascending_lookup_per_op"]["ratio"] for fx in non_ascii]),
+            decimals=3,
+            bold_below=1.00,
+        ),
+        _fmt_ratio(
+            _geomean([fx["ast_spans_convert_total"]["ratio"] for fx in non_ascii]),
+            decimals=3,
+            bold_below=1.00,
+        ),
+        _fmt_ratio(
+            _geomean([fx["random_converter_per_op"]["ratio"] for fx in non_ascii]),
+            decimals=3,
+            bold_below=1.00,
+        ),
+        _fmt_ratio(
+            _geomean([fx["random_stateless_per_op"]["ratio"] for fx in non_ascii]),
+            decimals=3,
+            bold_below=1.00,
+        ),
+        _fmt_ratio(
+            _geomean([fx["reverse_random_per_op"]["ratio"] for fx in non_ascii]),
+            decimals=3,
+            bold_below=1.00,
+        ),
+        _fmt_ratio(
+            _geomean([fx["e2e_parse_and_convert_total"]["ratio"] for fx in fixtures]),
+            decimals=3,
+            bold_below=1.00,
+        ),
+    ]
+
+
 def executive_summary_table() -> str:
     reports = discover_reports()
     if not reports:
         raise RuntimeError(f"No benchmark_results.json files found under {RESULTS_DIR}")
 
-    first_fixtures = reports[0][1]["fixtures"]
-    n_all = len(first_fixtures)
-    n_non_ascii = sum(1 for fx in first_fixtures if fx["stats"]["non_ascii_chars"] > 0)
-
     headers = [
-        "Platform & Build",
-        f"Build ({n_all})",
-        f"AscLookup ({n_non_ascii})",
-        f"AST Convert ({n_non_ascii})",
-        f"RandConv ({n_non_ascii})",
-        f"RandStateless ({n_non_ascii})",
-        f"RevRand ({n_non_ascii})",
-        f"E2E Parse+Conv ({n_all})",
+        "Platform & Fixture Slice",
+        "Build",
+        "AscLookup",
+        "AST Convert",
+        "RandConv",
+        "RandStateless",
+        "RevRand",
+        "E2E Parse+Conv",
+    ]
+    groups = [
+        ("OxcExisting", "`oxc` existing"),
+        ("RealWorld", "Real-world"),
+        ("Synthetic", "Synthetic"),
     ]
     rows: list[list[str]] = []
     for triple, data in reports:
         fixtures = data["fixtures"]
-        non_ascii = [fx for fx in fixtures if fx["stats"]["non_ascii_chars"] > 0]
-        rows.append(
-            [
-                _target_label(triple),
-                _fmt_ratio(_geomean([fx["build"]["ratio"] for fx in fixtures]), decimals=3, bold_below=1.00),
-                _fmt_ratio(
-                    _geomean([fx["ascending_lookup_per_op"]["ratio"] for fx in non_ascii]),
-                    decimals=3,
-                    bold_below=1.00,
-                ),
-                _fmt_ratio(
-                    _geomean([fx["ast_spans_convert_total"]["ratio"] for fx in non_ascii]),
-                    decimals=3,
-                    bold_below=1.00,
-                ),
-                _fmt_ratio(
-                    _geomean([fx["random_converter_per_op"]["ratio"] for fx in non_ascii]),
-                    decimals=3,
-                    bold_below=1.00,
-                ),
-                _fmt_ratio(
-                    _geomean([fx["random_stateless_per_op"]["ratio"] for fx in non_ascii]),
-                    decimals=3,
-                    bold_below=1.00,
-                ),
-                _fmt_ratio(
-                    _geomean([fx["reverse_random_per_op"]["ratio"] for fx in non_ascii]),
-                    decimals=3,
-                    bold_below=1.00,
-                ),
-                _fmt_ratio(
-                    _geomean([fx["e2e_parse_and_convert_total"]["ratio"] for fx in fixtures]),
-                    decimals=3,
-                    bold_below=1.00,
-                ),
-            ]
-        )
+        n_all = len(fixtures)
+        n_na = sum(1 for fx in fixtures if fx["stats"]["non_ascii_chars"] > 0)
+        rows.append(_summary_row(f"{_target_label(triple)} — All ({n_all} / {n_na})", fixtures))
+        for group_key, group_label in groups:
+            subset = [fx for fx in fixtures if fx["group"] == group_key]
+            if not subset:
+                continue
+            s_all = len(subset)
+            s_na = sum(1 for fx in subset if fx["stats"]["non_ascii_chars"] > 0)
+            count_str = f"{s_all}" if s_all == s_na else f"{s_all} / {s_na}"
+            rows.append(_summary_row(f"↳ {group_label} ({count_str})", subset))
     return _render_table(headers, rows)
 
 

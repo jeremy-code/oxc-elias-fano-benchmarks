@@ -31,20 +31,26 @@ just test # Run all unit tests for BitVec, EliasFano, and NonAsciiIndex
 
 ## Executive Summary
 
-Replacing `Vec<Translation>` (8 bytes per non-ASCII character, doubling capacity up to 16 bytes/char) with a quasi-succinct Elias-Fano index (`NonAsciiIndex`) in `crates/oxc_data_structures` delivers **68.8%–100% live heap reduction (up to 21.4× smaller)** and AST span conversion and random-lookup speedups on non-ASCII workloads on both ARM64 and x86-64, while matching `main` on ASCII-dominated `oxc` fixtures and passing equivalence checks across all 36 test fixtures (including BOM offset mode):
+Replacing `Vec<Translation>` (8 bytes per non-ASCII character, doubling capacity up to 16 bytes/char) with a quasi-succinct Elias-Fano index (`NonAsciiIndex`) in `crates/oxc_data_structures` is primarily a **memory optimization** delivering **68.8%–100% live heap reduction (up to 21.4× smaller)** and 100% equivalence across all 36 test fixtures (including BOM offset mode). On ascending AST conversion, it matches `main` on `oxc`'s own fixtures (`0.984×–1.007×`), delivers large speedups on multi-MB dense files (`0.24×–0.35×`) and random converter lookups (`0.744×–0.820×`), and trades a modest slowdown on L2-resident real-world locale bundles (`1.167×` ARM64 / `1.131×` x86-64 AST Convert across the 14 real-world fixtures, `+49.5 µs` / `1.015×` summed E2E on ARM64 and `+175.0 µs` / `1.037×` on x86-64):
 
 <!--[[[cog
 import pathlib, sys; sys.path.insert(0, str(pathlib.Path(cog.inFile).resolve().parent / "scripts"))
 import readme_tables
 cog.outl(readme_tables.executive_summary_table())
 ]]]-->
-| Platform & Build | Build (36) | AscLookup (33) | AST Convert (33) | RandConv (33) | RandStateless (33) | RevRand (33) | E2E Parse+Conv (36) |
+| Platform & Fixture Slice | Build | AscLookup | AST Convert | RandConv | RandStateless | RevRand | E2E Parse+Conv |
 | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- |
-| **ARM64 Default** (`aarch64-apple-darwin`) | **0.835×** | 1.288× | **0.944×** | **0.744×** | 1.363× | 3.283× | **0.985×** |
-| **x86-64 Default** (`x86_64-unknown-linux-gnu`, SSE2) | 1.239× | 1.411× | **0.912×** | **0.820×** | 1.569× | 3.599× | 1.009× |
+| **ARM64 Default** (`aarch64-apple-darwin`) — All (36 / 33) | **0.835×** | 1.288× | **0.944×** | **0.744×** | 1.363× | 3.283× | **0.985×** |
+| ↳ `oxc` existing (7 / 6) | **0.560×** | 1.103× | 1.007× | 1.089× | 1.079× | 2.099× | 1.019× |
+| ↳ Real-world (14) | **0.936×** | 2.026× | 1.167× | **0.670×** | 1.600× | 4.564× | 1.016× |
+| ↳ Synthetic (15 / 13) | **0.904×** | **0.849×** | **0.729×** | **0.699×** | 1.279× | 2.830× | **0.942×** |
+| **x86-64 Default** (`x86_64-unknown-linux-gnu`, SSE2) — All (36 / 33) | 1.239× | 1.411× | **0.912×** | **0.820×** | 1.569× | 3.599× | 1.009× |
+| ↳ `oxc` existing (7 / 6) | 1.174× | 1.192× | **0.984×** | 1.198× | 1.318× | 2.394× | **0.997×** |
+| ↳ Real-world (14) | 1.107× | 2.174× | 1.131× | **0.724×** | 1.766× | 4.928× | 1.047× |
+| ↳ Synthetic (15 / 13) | 1.413× | **0.958×** | **0.698×** | **0.787×** | 1.498× | 3.097× | **0.981×** |
 <!--[[[end]]]-->
 
-_(Geometric means of `elias_fano / main`; `< 1.00×` = Elias-Fano is faster. Both implementations use verbatim `oxc` `Utf8ToUtf16Converter` hot paths.)_ Note that while the tight `AscLookup` microbenchmark favors `main`'s linear scan on small/medium L1/L2-resident tables, full ascending `AST Convert` is `0.912×–0.944×` faster overall (`0.985×` ARM64 / `1.009×` x86-64 SSE2 E2E) because Elias-Fano's smaller cache footprint and fast dense-file stepping outweigh per-lookup overhead.
+_(Geometric means of `elias_fano / main`; `< 1.00×` = Elias-Fano is faster. Counts shown as `all / non-ASCII`; Build and E2E use all fixtures in each slice, while lookup and AST Convert columns exclude pure-ASCII fixtures. Both implementations use verbatim `oxc` `Utf8ToUtf16Converter` hot paths and ascending `convert_program` traversal.)_ Notice how the overall `0.912×–0.944×` `AST Convert` geomean is driven by the synthetic dense files (`0.698×–0.729×`, especially the two 2 MB dense files at `0.24×–0.35×`; excluding those two gives `1.014×` ARM64 / `0.993×` x86-64). On the 14 real-world fixtures, 4 are `> 5%` faster, 3 are within ±5%, and 7 are `> 5%` slower (summed AST Convert: `400.2 → 512.5 µs` on ARM64, `432.4 → 536.5 µs` on x86-64; summed Build + AST Convert: `1.024×` ARM64 / `1.057×` x86-64).
 
 Key highlights from the 36-fixture evaluation on `dev/elias-fano` (`8ebcf3752b7f`):
 
@@ -381,7 +387,7 @@ cog.outl(readme_tables.lookup_microbench_table("x86_64-unknown-linux-gnu"))
 
 ## Recommendations Before Merging into `oxc`
 
-1. **Ready to ship**: With `BLOCK_SIZE = 128`, simplified `count_deltas`, the `trailing_zeros` / leading-ASCII / trailing-ASCII lookup fast paths, and pre-merge hardening landed on `dev/elias-fano` (`8ebcf3752b7f`), `NonAsciiIndex` delivers 69%–95% heap savings (100% on pure ASCII), `0.91×–0.94×` ascending AST span conversion geomeans (`0.985×` ARM64 / `1.009×` x86-64 SSE2 E2E), `0.74×–0.82×` random converter geomeans, and `0.835×` ARM64 / `1.239×` x86-64 SSE2 build times across the 36-fixture corpus.
+1. **Ready to ship**: With `BLOCK_SIZE = 128`, simplified `count_deltas`, the `trailing_zeros` / leading-ASCII / trailing-ASCII lookup fast paths, and pre-merge hardening landed on `dev/elias-fano` (`8ebcf3752b7f`), `NonAsciiIndex` delivers 69%–95% heap savings (100% on pure ASCII), parity on `oxc`'s own fixtures (`0.984×–1.007×` AST Convert), large speedups on multi-MB dense files (`0.24×–0.35×`) and random converter lookups (`0.744×–0.820×`), and `0.835×` ARM64 / `1.239×` x86-64 SSE2 build times, in exchange for a `1.13×–1.17×` ascending AST Convert trade-off (`+1.5%–3.7%` summed E2E) across the 14 locale-heavy real-world fixtures.
 
 2. **Speed up mid-file reverse lookup (`utf8_offset`) only if hot-path usage grows**: Consider reducing `forward_pointers` stride from 256 to 64 if `convert_offset_back` shows up in `oxlint` autofix profiles.
 
